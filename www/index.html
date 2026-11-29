@@ -193,6 +193,8 @@ body.nostrike .read .btitle,body.nostrike .read .bauth{text-decoration:none}
 .hero h2{font-family:var(--font-title);font-weight:600;font-size:24px;margin:0;line-height:1.1}
 .hero .hs{opacity:.85;font-size:15px;margin-top:2px;overflow-wrap:anywhere}
 .covbtn[hidden]{display:none}
+#hcov,#hcov img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#hcov img{pointer-events:none;-webkit-user-drag:none}
 .covbtn{margin-top:8px;display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff}
 .notebtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:13px;color:var(--plum2);background:var(--parch3);border:1.5px dashed var(--lilac);border-radius:999px;padding:6px 12px;cursor:pointer}
 .lbl.lblrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -535,7 +537,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const KEY='por-leer-v2',SKEY='por-leer-ajustes';
 /* Versión semántica MAYOR.MENOR.PARCHE · BUILD = versionCode de Android (sube +1 en cada actualización) */
-const VERSION='0.19.45',BUILD=146;
+const VERSION='0.19.47',BUILD=148;
 /* App instalada (Capacitor): plugins nativos para compartir, guardar archivos y botón atrás */
 const CAP=(()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()?C.Plugins:null}catch(e){return null}})();
 async function nativeShareFile(name,text){
@@ -2178,14 +2180,28 @@ function bookForm(b,pre){
     <textarea id="bnote" rows="2" placeholder="${t('notePh')}" style="display:${d.note&&d.note.trim()?'block':'none'}">${esc(d.note||'')}</textarea>
     <div class="f"><span class="lbl">${t('rating')}</span><div class="box" id="brbox"><div class="rate" id="brate"></div><div class="hint" id="bhalf">${t('halfHint')}</div><div class="lockmsg">${t('rateLock')}</div></div></div>
     <div class="btns">${b?`<button type="button" class="btn del" id="bdel">${t('del')}</button>`:''}<button type="button" class="btn" id="bcan">${t('cancel')}</button><button type="button" class="btn main" id="bok">${b?t('save'):t('add')}</button></div>`);
-  let fcCur='';   /* portada del epub enlazado (si la tiene) */
+  /* ¿la portada del libro es la del epub enlazado? Se comprueba UNA vez y el resultado se guarda en el libro (cvf);
+     mientras no cambie ni el archivo ni la portada, abrir el editor no vuelve a leer el epub. */
+  let fcCur=null,fcInfo=null,fcSig='',fcWant='',fcQ=0;   /* fcCur: portada del epub (null = aún sin leer, '' = no tiene) */
+  const covSig=c=>{if(!c)return '0';let h=0;for(let i=0;i<c.length;i+=61)h=(h*31+c.charCodeAt(i))|0;return c.length+'.'+h};
+  const fcKey=()=>d.file?(d.file.uri||d.file.name||''):'';
+  const fcEpub=()=>!!d.file&&(/\.epub$/i.test(d.file.name||'')||/epub/i.test(d.file.type||''));
+  const EPC=window.__EPC||(window.__EPC=new Map());
+  const fcLoad=async()=>{
+    if(fcCur!==null)return fcCur;
+    const key=fcKey();let cv=EPC.get(key);
+    if(cv===undefined){try{const m=await scanRead(d.file,0,false);cv=(m&&m.cover)||''}catch(e){cv=''}EPC.set(key,cv)}
+    return fcCur=cv;
+  };
+  const fcOffer=()=>!!(fcInfo&&fcInfo.has&&!fcInfo.same&&fcSig===covSig(d.cover)&&fcEpub());
   const paintHero=()=>{
     const ti=$('#bt').value.trim(),a=$('#ba').value.trim();
     $('#htt').textContent=ti||(b?t('editBook'):t('newBook'));
     $('#hau').textContent=a;
     $('#hcov').innerHTML=d.cover?`<img src="${d.cover}" alt="">`:initial(ti||'✦');
     $('#covt').textContent=d.cover?t('removeCover'):t('addCover');
-    const bf=$('#covf');if(bf)bf.hidden=!(fcCur&&d.cover!==fcCur);
+    const bf=$('#covf');if(bf)bf.hidden=!fcOffer();
+    if(bf&&fcEpub()&&fcWant!==covSig(d.cover))setTimeout(()=>fcEval(),0);
   };
   $('#bt').oninput=paintHero;$('#ba').oninput=paintHero;paintHero();
   if(b&&b.file2)verBadges(b,$('#bvers'));
@@ -2215,15 +2231,17 @@ function bookForm(b,pre){
     },1100);
   };
   $('#bt').addEventListener('input',covAuto);$('#ba').addEventListener('input',covAuto);covAuto();
-  {const hc=$('#hcov');let lt=0,sx=0,sy=0;
-   const stop=()=>{clearTimeout(lt);lt=0};
+  {const hc=$('#hcov');let lt=0,sx=0,sy=0,off=null;
+   /* la hoja captura el puntero al tocar la cabecera (para arrastrar y cerrar), así que el seguimiento se hace en window */
+   const stop=()=>{clearTimeout(lt);lt=0;if(off){off();off=null}};
    hc.addEventListener('contextmenu',e=>e.preventDefault());
    hc.addEventListener('pointerdown',e=>{stop();if(!d.cover)return;sx=e.clientX;sy=e.clientY;
-     lt=setTimeout(()=>{lt=0;if(!d.cover)return;
-       covView(d.cover,$('#bt').value.trim(),navigator.onLine===false?null:async()=>{const u=await covPick();if(u){d.cover=u;covLock=true;paintHero()}return u});
-     },480)});
-   hc.addEventListener('pointermove',e=>{if(lt&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8))stop()});
-   ['pointerup','pointercancel','pointerleave'].forEach(n=>hc.addEventListener(n,stop));}
+     const mv=ev=>{if(Math.abs(ev.clientX-sx)>10||Math.abs(ev.clientY-sy)>10)stop()};
+     window.addEventListener('pointermove',mv,true);['pointerup','pointercancel'].forEach(n=>window.addEventListener(n,stop,true));
+     off=()=>{window.removeEventListener('pointermove',mv,true);['pointerup','pointercancel'].forEach(n=>window.removeEventListener(n,stop,true))};
+     lt=setTimeout(()=>{lt=0;if(off){off();off=null}if(!d.cover)return;
+       covView(d.cover,$('#bt').value.trim(),navigator.onLine===false?null:async()=>{const u=await covPick();if(u){d.cover=u;covLock=true;paintHero()}return u},fcOffer()?async()=>{const cv=await fcLoad();if(!cv)return null;d.cover=cv;covLock=true;paintHero();return cv}:null);
+     },450)});}
   const noteBtn=$('#bnoteb'),noteArea=$('#bnote');
   const noteSync=()=>{noteBtn.classList.toggle('has',!!(d.note&&d.note.trim()));noteBtn.setAttribute('aria-expanded',noteArea.style.display!=='none'?'true':'false')};
   noteSync();
@@ -2393,19 +2411,23 @@ function bookForm(b,pre){
       catch(err){toast(String(err&&err.message)==='gone'?t('fileGone'):t('fileNoRead'))}}
   };
   /* si el libro está enlazado a un epub y su portada no es la del archivo, se ofrece ponérsela */
-  const EPC=window.__EPC||(window.__EPC=new Map());let fcQ=0;
-  const fileCovSync=()=>{
-    const my=++fcQ,f=d.file;fcCur='';paintHero();
-    if(!f||!(/\.epub$/i.test(f.name||'')||/epub/i.test(f.type||'')))return;
-    setTimeout(async()=>{
-      if(my!==fcQ||!$('#covf'))return;
-      const key=f.uri||f.name;let cv=EPC.get(key);
-      if(cv===undefined){try{const m=await scanRead(f,0,false);cv=(m&&m.cover)||''}catch(e){cv=''}EPC.set(key,cv)}
-      if(my!==fcQ||!$('#covf'))return;
-      fcCur=cv;paintHero();
-    },350);
+  const fcEval=async()=>{
+    const sg=covSig(d.cover);
+    if(fcWant===sg||!$('#covf'))return;
+    fcWant=sg;const my=++fcQ;fcInfo=null;
+    if(!fcEpub()){paintHero();return}
+    const key=fcKey(),st=d.cvf;
+    if(st&&st.f===key&&st.c===sg){fcInfo={has:st.has,same:st.same};fcSig=sg;paintHero();return}
+    await new Promise(r=>setTimeout(r,350));
+    if(my!==fcQ||!$('#covf'))return;
+    const cv=await fcLoad();
+    if(my!==fcQ||!$('#covf'))return;
+    let same=false;if(cv&&d.cover){try{same=cv===d.cover||await sameCover(d.cover,cv)}catch(e){same=false}}
+    if(my!==fcQ||!$('#covf'))return;
+    fcInfo={has:!!cv,same};fcSig=sg;paintHero();
   };
-  $('#covf').onclick=()=>{if(!fcCur)return;d.cover=fcCur;covLock=true;paintHero()};
+  const fileCovSync=()=>{fcCur=null;fcInfo=null;fcWant='';fcSig='';if(d.cvf&&d.cvf.f!==fcKey())delete d.cvf;paintHero()};
+  $('#covf').onclick=async()=>{const cv=await fcLoad();if(!cv)return;d.cover=cv;covLock=true;paintHero()};
   paintFile();fileCovSync();
   const ffl=$('.fromfile[for]');if(ffl)ffl.addEventListener('click',e=>{pickTarget=null;if(NATIVE){e.preventDefault();pickBook(null)}});
   curFill=(m,fname,ref)=>{
@@ -2449,7 +2471,8 @@ function bookForm(b,pre){
     d.read=d.status==='read';d.readAt=d.status==='read'?dateFromInput($('#breadat').value):null;
     /* Object.assign copia claves pero no borra las que ya no están, así que las opcionales
        (nota, páginas) hay que quitarlas a mano del libro que ya existía */
-    if(b){const bk=book(b.id);Object.assign(bk,d);if(!noteV)delete bk.note;
+    if(fcInfo&&fcSig===covSig(d.cover)&&fcEpub())d.cvf={f:fcKey(),c:fcSig,has:fcInfo.has,same:fcInfo.same};else delete d.cvf;
+    if(b){const bk=book(b.id);Object.assign(bk,d);if(!noteV)delete bk.note;if(!d.cvf)delete bk.cvf;
       if(!d.pages)delete bk.pages;if(!d.pagesNo)delete bk.pagesNo;
       if(d.file!==origFile)BROKEN.delete(bk.id)}else{d.id=uid();S.books.push(d)}
     closeSheet();render();toast(b?t('saved'):t('bookAdded'));
@@ -2633,14 +2656,22 @@ async function olCoverImg(id){
     try{return OLI[id]=await shrink(u)}finally{URL.revokeObjectURL(u)}
   }finally{clearTimeout(to)}
 }
-const CV_X='<path d="M6 6l12 12M18 6L6 18"/>',CV_DL='<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',CV_RE='<path d="M20 11a8 8 0 1 0-2.2 5.7M20 4v7h-7"/>';
+const CV_X='<path d="M6 6l12 12M18 6L6 18"/>',CV_DL='<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',CV_FILE='<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',CV_RE='<path d="M20 11a8 8 0 1 0-2.2 5.7M20 4v7h-7"/>';
+/* compara dos portadas por su aspecto (miniatura 16x24 en grises): true si son la misma imagen */
+async function sameCover(a,b){
+  const load=u=>new Promise((ok,ko)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ko;im.src=u});
+  const px=im=>{const c=document.createElement('canvas');c.width=16;c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,16,24);const d=x.getImageData(0,0,16,24).data,o=[];for(let i=0;i<d.length;i+=4)o.push(d[i]*.3+d[i+1]*.59+d[i+2]*.11);return o};
+  const [A,B]=await Promise.all([load(a).then(px),load(b).then(px)]);
+  let s=0;for(let i=0;i<A.length;i++)s+=Math.abs(A[i]-B[i]);
+  return s/A.length<14;
+}
 function closeCovView(){const v=$('#covv');if(v){v.classList.remove('on');setTimeout(()=>v.remove(),160)}}
 /* portada a pantalla completa: guardar en Descargas y (con internet) buscar otra */
-function covView(src,title,other){
+function covView(src,title,other,useFile){
   closeCovView();
   const ic=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const v=document.createElement('div');v.id='covv';v.className='covv';
-  v.innerHTML=`<img alt="" src="${src}"><div class="covvb"><button type="button" data-c="x" aria-label="X">${ic(CV_X)}</button><button type="button" data-c="dl" aria-label="${t('covSave')}">${ic(CV_DL)}</button>${other&&navigator.onLine!==false?`<button type="button" data-c="re" aria-label="${t('covOther')}">${ic(CV_RE)}</button>`:''}</div>`;
+  v.innerHTML=`<img alt="" src="${src}"><div class="covvb"><button type="button" data-c="x" aria-label="X">${ic(CV_X)}</button><button type="button" data-c="dl" aria-label="${t('covSave')}">${ic(CV_DL)}</button>${other&&navigator.onLine!==false?`<button type="button" data-c="re" aria-label="${t('covOther')}">${ic(CV_RE)}</button>`:''}${useFile?`<button type="button" data-c="file" aria-label="${t('covFile')}">${ic(CV_FILE)}</button>`:''}</div>`;
   const t0=performance.now();let cur=src,busy=false;
   v.onclick=async e=>{
     if(performance.now()-t0<400)return;
@@ -2654,6 +2685,7 @@ function covView(src,title,other){
       }catch(err){toast(t('covBad'))}
       return;
     }
+    if(k==='file'){const n=useFile&&await useFile();if(n){cur=n;v.querySelector('img').src=n;b.remove()}return}
     if(k==='re'){
       if(busy)return;busy=true;b.classList.add('spin');
       try{const n=await other();if(n&&$('#covv')===v){cur=n;v.querySelector('img').src=n}else if(!n)toast(t('covNone'))}catch(err){toast(t('covNone'))}
