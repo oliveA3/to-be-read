@@ -245,6 +245,9 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
 .lx-cp{will-change:transform;backface-visibility:hidden}
 .lx-slv{position:absolute;inset:0;overflow:hidden;background:var(--lx-bg);z-index:3;visibility:hidden;will-change:transform;box-shadow:0 0 24px rgba(0,0,0,.45);pointer-events:none}
 .lx-slv.on{visibility:visible}
+/* la copia del capítulo dentro de la capa de deslizar NO es capa propia: al ser enorme (todas las páginas en fila) el móvil la rasterizaba
+   a baja resolución y el texto se veía pálido/borroso durante el pase; así se pinta solo la parte visible, a resolución normal */
+.lx-slv .lx-cp{will-change:auto;backface-visibility:visible}
 .lx-slsh{position:absolute;inset:0;background:#000;opacity:0;z-index:2;visibility:hidden;pointer-events:none}
 .lx-slsh.on{visibility:visible}
 .lx-cpb{opacity:.2}

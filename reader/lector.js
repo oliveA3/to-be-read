@@ -357,6 +357,7 @@ function build() {
     if (hm && !hasSel()) { openHlEditor(hm.dataset.id); return; }
     if (hasSel()) return;
     if (performance.now() - openedAt < 500) return;
+    if (menuEl.classList.contains('on')) { hideMenu(); return; }   /* con el menú abierto, el toque de fuera solo lo cierra */
     hideDock();
     if (tg.closest && tg.closest('[data-x]')) return;
     /* toda la pantalla es el libro; las barras salen al tocar el centro (o en cualquier parte si es desplazar) */
@@ -368,14 +369,14 @@ function build() {
   };
   w.addEventListener('click', e => { if (performance.now() - tapDone < 700) return; tapAt(e.target, e.clientX, e.clientY); });
   /* deslizar para pasar página. Con "pasar hoja" la hoja sigue al dedo mientras arrastras */
-  let x0 = null, y0 = null, lx = 0, lt = 0, t0 = 0, vx = 0, drag = false, bz = null, sd = null, selTouch = false, lateDrag = false;
+  let x0 = null, y0 = null, lx = 0, lt = 0, t0 = 0, vx = 0, drag = false, bz = null, sd = null, selTouch = false, lateDrag = false, menuWas = false;
   w.addEventListener('touchstart', e => {
     if (e.touches.length !== 1) { lpStop(); if (drag) { drag = false; curlSettle(false); } if (sd) slideEnd(0, true); x0 = null; return; }
-    const tch = e.touches[0]; x0 = tch.clientX; y0 = tch.clientY; lx = x0; lt = performance.now(); t0 = lt; vx = 0; drag = false; lpFire = false; lateDrag = false; selTouch = hasSel(); lpStart(e, tch);
+    const tch = e.touches[0]; x0 = tch.clientX; y0 = tch.clientY; lx = x0; lt = performance.now(); t0 = lt; vx = 0; drag = false; lpFire = false; lateDrag = false; selTouch = hasSel(); menuWas = menuEl.classList.contains('on'); lpStart(e, tch);
     bz = null;
   }, { passive: true });
   w.addEventListener('touchmove', e => {
-    if (x0 == null) return;
+    if (x0 == null || menuWas) return;
     if (lpT && (Math.abs(e.touches[0].clientX - x0) > 10 || Math.abs(e.touches[0].clientY - y0) > 10)) lpStop();
     /* un arrastre que empieza mucho después de posar el dedo es de las pinzas de selección, no un pase de página */
     if (!drag && !sd && !bz && !lateDrag && performance.now() - t0 > 350
@@ -428,6 +429,7 @@ function build() {
     realign();
     if (x0 == null) return;
     if (bz) { bz = null; x0 = null; savePrefs(); return; }
+    if (menuWas) { menuWas = false; x0 = null; hideMenu(); tapDone = performance.now(); return; }
     const tch = e.changedTouches[0], dx = tch.clientX - x0, dy = tch.clientY - y0;
     x0 = null;
     if (sd) { slideEnd(dx, false, vx); return; }
@@ -1103,12 +1105,12 @@ function paintHead(label) {
 
 /* fundido real entre páginas: sale la actual, entra la nueva (antes solo se notaba al cambiar de capítulo) */
 function fadeTurn(n) {
-  if (fadeA) { fadeA.cancel(); fadeA = null; page = n; paint(); fadeA = moveEl.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 110 }); const b = fadeA; b.onfinish = () => { if (fadeA === b) fadeA = null; }; return; }
-  const a = fadeA = moveEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, fill: 'forwards' });
+  if (fadeA) { fadeA.cancel(); fadeA = null; page = n; paint(); fadeA = moveEl.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 140 }); const b = fadeA; b.onfinish = () => { if (fadeA === b) fadeA = null; }; return; }
+  const a = fadeA = moveEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' });
   a.onfinish = () => {
     if (fadeA !== a) return;
     page = n; paint(); a.cancel();
-    const b = fadeA = moveEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 130 });
+    const b = fadeA = moveEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 170 });
     b.onfinish = () => { if (fadeA === b) fadeA = null; };
   };
 }
@@ -1145,12 +1147,12 @@ async function chapTurn(d, i, o, from) {
   if (anim === 'curl' && colEl.textContent.length > 60000) anim = 'fade';
   if (anim === 'curl') {
     const g = curlChap(d, snap, oldTx, ty);
-    if (g) { curlRun(curlGone(g), window.__LXDUR || 460, fin, 0.16); return; }
+    if (g) { curlRun(curlGone(g), window.__LXDUR || (from ? 460 : 560), fin, 0.16); return; }
     anim = 'fade';
   }
   if (anim === 'slide') {
     /* en pila: la página vieja (encima) se va; la nueva queda quieta debajo y se descubre */
-    const opt = { duration: 250, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' };
+    const opt = { duration: from ? 250 : 320, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' };
     const top = document.createElement('div'), sh = document.createElement('div');
     top.className = 'lx-slv on'; sh.className = 'lx-slsh on'; sh.style.opacity = SL_SH;
     snap.style.transform = `translate3d(${oldTx}px,0,0)`;
@@ -1160,7 +1162,7 @@ async function chapTurn(d, i, o, from) {
     anims.push(sh.animate([{ opacity: SL_SH * (1 - Math.min(1, Math.abs(from) / W)) }, { opacity: 0 }], opt));
     const a = top.animate([tr(from), tr(-d * W)], opt); anims.push(a); a.onfinish = () => { cl(); f0(); };
   } else {
-    const opt = { duration: 160, easing: 'ease-out', fill: 'forwards' };
+    const opt = { duration: from ? 160 : 210, easing: 'ease-out', fill: 'forwards' };
     anims.push(snap.animate([{ opacity: 1 }, { opacity: 0 }], opt));
     const a = moveEl.animate([{ opacity: 0 }, { opacity: 1 }], opt); anims.push(a); a.onfinish = fin;
   }
@@ -1196,11 +1198,11 @@ function chapTurnA(A, d, i, o, from, W, oldTx, ty, was) {
   if (anim === 'curl') {
     A.el.after(snap);
     const g = curlChap(d, snap, oldTx, ty);
-    if (g) { curlRun(curlGone(g), window.__LXDUR || 460, after, 0.16); return; }
+    if (g) { curlRun(curlGone(g), window.__LXDUR || (from ? 460 : 560), after, 0.16); return; }
     anim = 'fade';
   }
   if (anim === 'slide') {
-    const opt = { duration: 250, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' };
+    const opt = { duration: from ? 250 : 320, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' };
     const top = document.createElement('div'), sh = document.createElement('div');
     top.className = 'lx-slv on'; sh.className = 'lx-slsh on';
     sh.style.opacity = SL_SH * (1 - Math.min(1, Math.abs(from) / W));
@@ -1208,7 +1210,7 @@ function chapTurnA(A, d, i, o, from, W, oldTx, ty, was) {
     anims.push(sh.animate([{ opacity: sh.style.opacity }, { opacity: 0 }], opt));
     const a = top.animate([tr(from), tr(-d * W)], opt); anims.push(a); a.onfinish = after;
   } else {
-    const opt = { duration: 160, easing: 'ease-out', fill: 'forwards' };
+    const opt = { duration: from ? 160 : 210, easing: 'ease-out', fill: 'forwards' };
     A.el.after(snap);
     const a = snap.animate([{ opacity: 1 }, { opacity: 0 }], opt); anims.push(a); a.onfinish = after;
   }
@@ -1223,7 +1225,7 @@ function go(d, keepUi, from) {
   if (n >= 0 && n < pages) {
     if (P.anim === 'curl') return curl(d, n);
     if (P.anim === 'fade' && !REDUCE && moveEl.animate) return fadeTurn(n);
-    if (P.anim === 'slide') { if (stk) stDone(stk.ok); if (stBegin(d, n)) { stFinish(true); return; } }
+    if (P.anim === 'slide') { if (stk) stDone(stk.ok); if (stBegin(d, n)) { stFinish(true, true); return; } }
     page = n; paint(); return;
   }
   if (d > 0 && si < bk.spine.length - 1) return chapTurn(1, si + 1, null, from);
@@ -1326,11 +1328,15 @@ function stMove(dx) {
   s.x = x; slv.style.transform = slX(x);
   slSh.style.opacity = (SL_SH * (1 - Math.abs(x) / W)).toFixed(3);
 }
-function stFinish(ok) {
+function stFinish(ok, tap) {
   const s = stk; if (!s || s.fin) return;
   s.fin = true; s.ok = ok;
+  if (tap) { requestAnimationFrame(() => { if (stk === s && !s.anims.length) stRun(s, ok, 310); }); return; }
+  stRun(s, ok, 0);
+}
+function stRun(s, ok, fixed) {
   const W = s.W, to = ok ? (s.d > 0 ? -W : W) : 0, from = s.x;
-  const dur = Math.max(90, Math.round(240 * Math.abs(to - from) / W));
+  const dur = fixed || Math.max(90, Math.round(240 * Math.abs(to - from) / W));
   const opt = { duration: dur, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' };
   const a1 = slv.animate([{ transform: slX(from) }, { transform: slX(to) }], opt);
   const o0 = parseFloat(slSh.style.opacity) || 0;
@@ -1515,7 +1521,7 @@ function curl(d, n) {
   const g = curlBegin(d, n, tapY);
   if (!g) { page = n; paint(); return; }
   /* toque: la esquina se levanta un poco hacia dentro y la hoja pasa entera */
-  curlRun(curlGone(g), window.__LXDUR || 460, () => { if (curlEnd) curlEnd(); }, 0.16);
+  curlRun(curlGone(g), window.__LXDUR || 560, () => { if (curlEnd) curlEnd(); }, 0.16);
 }
 /* arrastre: la esquina sigue al dedo; al soltar, la hoja termina de pasar o vuelve */
 function curlDragMove(dx, dy) {
@@ -2302,7 +2308,7 @@ function setPanel() {
       <div class="lx-row" id="lxColsRow"${P.mode === 'page' ? '' : ' hidden'}><span>${esc(T('lxCols'))}</span>${seg('cols',[['2',T('colsTwo')],['1',T('colsOne')]],String(P.cols) === '1' ? 1 : 2)}</div>
       <div class="lx-row"><span>${esc(T('lxSbar'))}</span>${seg('sbar',[['hide',T('sbHide')],['show',T('sbShow')]],P.sbar)}</div>
       <div class="lx-row"><span>${esc(T('lxMode'))}</span>${seg('mode',[['page',T('lxModePage')],['scroll',T('lxModeScroll')]],P.mode)}</div>
-      <div class="lx-row" id="lxAnimRow"${P.mode === 'page' ? '' : ' hidden'}><span>${esc(t('lxAnim'))}</span>${seg('anim',[['slide',t('lxAnimSlide')],['curl',T('lxAnimCurl')],['fade',t('lxAnimFade')],['none',t('lxAnimNone')]],P.anim)}</div>
+      <div class="lx-row" id="lxAnimRow"${P.mode === 'page' ? '' : ' hidden'}><span>${esc(t('lxAnim'))}</span>${seg('anim',[['fade',t('lxAnimFade')],['slide',t('lxAnimSlide')],['curl',T('lxAnimCurl')],['none',t('lxAnimNone')]],P.anim)}</div>
     </div>`);
   panelPos = pp;
   const bind = (id, out, fn) => {
