@@ -243,6 +243,10 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
   background:linear-gradient(to right,rgba(0,0,0,.32),rgba(0,0,0,.12) 8%,rgba(255,255,255,.16) 30%,rgba(255,255,255,.05) 60%,rgba(0,0,0,.10));will-change:transform}
 .lx-cv.lx-run,.lx-cf.lx-run,.lx-csh.lx-run{visibility:visible}
 .lx-cp{will-change:transform;backface-visibility:hidden}
+.lx-slv{position:absolute;inset:0;overflow:hidden;background:var(--lx-bg);z-index:3;visibility:hidden;will-change:transform;box-shadow:0 0 24px rgba(0,0,0,.45);pointer-events:none}
+.lx-slv.on{visibility:visible}
+.lx-slsh{position:absolute;inset:0;background:#000;opacity:0;z-index:2;visibility:hidden;pointer-events:none}
+.lx-slsh.on{visibility:visible}
 .lx-cpb{opacity:.2}
 .lx-lite .lx-cpb{visibility:hidden}
 
@@ -370,8 +374,8 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
 .lx-frate{margin:6px 0 12px}
 .lx-frate>span{display:block;font-size:12px;color:var(--lx-soft);margin-bottom:4px}
 .lx-fst{display:inline-flex}
-.lx-st{position:relative;display:inline-block;width:40px;height:40px;font-size:36px;line-height:40px;color:var(--lx-line)}
-.lx-st b{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#e8b84a;font-weight:400}
+.lx-st{position:relative;display:inline-block;height:40px;margin:0 3px;font-size:36px;line-height:40px;text-align:left;letter-spacing:0;font-family:Arial,sans-serif;color:var(--lx-line)}
+.lx-st b{position:absolute;left:0;top:0;height:100%;overflow:hidden;white-space:nowrap;color:#e8b84a;font-weight:400;font-family:inherit;letter-spacing:0;text-align:left}
 .lx-st button{position:absolute;top:0;width:50%;height:100%;border:0;background:none;padding:0;cursor:pointer}
 .lx-st button:first-of-type{left:0}.lx-st button:last-of-type{right:0}
 .lx-fin textarea{display:block;width:100%;max-width:430px;margin:0 auto 14px;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--lx-line);background:var(--lx-sel);color:var(--lx-fg);font:15px/1.4 var(--lx-ui);resize:none}
@@ -379,3 +383,17 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
 .lx-conf{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;overflow:hidden}
 .lx-conf i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;opacity:0;animation:lxConf 2.6s ease-in 1 both}
 @keyframes lxConf{0%{opacity:1;transform:translate3d(0,0,0) rotate(var(--r))}100%{opacity:0;transform:translate3d(18px,520px,0) rotate(calc(var(--r) + 540deg))}}
+
+.lx-wrap img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.lx-iv{position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}
+.lx-iv.on{opacity:1}
+.lx-iv>img{max-width:100%;max-height:100%;object-fit:contain;touch-action:none}
+.lx-ivb{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;display:flex;gap:10px}
+.lx-ivbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lx-ivbtn svg{width:22px;height:22px}
+
+.lx-tg{flex:none;width:48px;background:none;border:0;color:var(--lx-soft);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lx-tg svg{transition:transform .15s}
+.lx-tg.open svg{transform:rotate(180deg)}
+.lx-lv1 .lx-item{padding-left:34px}.lx-lv2 .lx-item{padding-left:52px}.lx-lv3 .lx-item{padding-left:70px}
+.lx-lv1 .lx-item,.lx-lv2 .lx-item,.lx-lv3 .lx-item{font-size:.95em}

@@ -13,6 +13,7 @@ const { FS, lib, book, save, t, esc, norm, toast, CFG } = API;
 const $ = (s, r) => (r || document).querySelector(s);
 const SVG = (d, w) => `<svg width="${w || 21}" height="${w || 21}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I = {
+  dn:   SVG('<path d="M6 9l6 6 6-6"/>', 18),
   back: SVG('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
   toc:  SVG('<path d="M3 6h11M3 12h11M3 18h11"/><circle cx="19" cy="6" r=".9" fill="currentColor"/><circle cx="19" cy="12" r=".9" fill="currentColor"/><circle cx="19" cy="18" r=".9" fill="currentColor"/>'),
   find: SVG('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
@@ -40,7 +41,7 @@ const X = {
     bmAdd: 'Marcador guardado', bmDel: 'Marcador quitado', bm: 'Marcador',
     more: 'Más', listen: 'Escuchar en voz alta', stopListen: 'Detener la lectura',
     noTts: 'Este teléfono no tiene voz para leer en voz alta',
-    swapHere: 'Cambiar de versión desde aquí', addWidget: 'Añadir widget al escritorio', widgetAsk: 'Confirma en el cuadro de Android para colocarlo', widgetNo: 'Tu pantalla de inicio no permite añadirlo sola. Añade el widget «To be read» desde la lista de widgets y mostrará este libro', widgetBad: 'No se pudo crear el widget', qcard: 'Tarjeta', qMeta: 'Mostrar título y autor', qShare: 'Compartir', qSave: 'Guardar', qSaved: 'Imagen guardada en Descargas', qBad: 'No se pudo crear la imagen', markAs: 'Marcar como…', stUnread: 'Por leer', stReading: 'Leyendo', stRead: 'Leído', stDropped: 'Abandonado', markedAs: x => `Marcado como «${x}»`, covSave: 'Guardar portada', covSaved: 'Portada guardada en Descargas', covBad: 'No se pudo guardar la portada', lxFg: 'Color de letra', lxFont: 'Tipo de letra', fgAuto: 'Del tema', lxParas: 'Párrafos', parInd: 'Con sangría', parSp: 'Separados', tr: 'Traducir', tabLooks: 'Búsquedas', noLooks: 'Aquí saldrán las palabras y frases que busques en el diccionario o traduzcas.', kD: 'Diccionario', kT: 'Traducción', noTr: 'No hay ninguna app de traducción. Texto copiado', again: 'Buscar otra vez', lxCols: 'Columnas en horizontal', colsTwo: 'Dos', colsOne: 'Una', bright: 'Brillo', brAuto: 'Auto', noDict: 'No hay ninguna app de diccionario. Palabra copiada', about: 'Acerca del documento', share: 'Compartir archivo', pageOf: (a, b) => `${a} de ${b}`, orient: 'Girar pantalla', needApk: 'Esto necesita la última versión de la app (instala el APK nuevo)', shareBad: 'No se pudo compartir el archivo',
+    swapHere: 'Cambiar de versión desde aquí', addWidget: 'Añadir widget al escritorio', widgetAsk: 'Confirma en el cuadro de Android para colocarlo', widgetNo: 'Tu pantalla de inicio no permite añadirlo sola. Añade el widget «To be read» desde la lista de widgets y mostrará este libro', widgetBad: 'No se pudo crear el widget', qcard: 'Tarjeta', qMeta: 'Mostrar título y autor', qShare: 'Compartir', qSave: 'Guardar', qSaved: 'Imagen guardada en Descargas', qBad: 'No se pudo crear la imagen', markAs: 'Marcar como…', stUnread: 'Por leer', stReading: 'Leyendo', stRead: 'Leído', stDropped: 'Abandonado', markedAs: x => `Marcado como «${x}»`, lxSbar: 'Barra de estado', sbHide: 'Oculta', sbShow: 'Visible', imgSave: 'Descargar imagen', imgSaved: 'Imagen guardada en Descargas', imgBad: 'No se pudo guardar la imagen', covSave: 'Guardar portada', covSaved: 'Portada guardada en Descargas', covBad: 'No se pudo guardar la portada', lxFg: 'Color de letra', lxFont: 'Tipo de letra', fgAuto: 'Del tema', lxParas: 'Párrafos', parInd: 'Con sangría', parSp: 'Separados', tr: 'Traducir', tabLooks: 'Búsquedas', noLooks: 'Aquí saldrán las palabras y frases que busques en el diccionario o traduzcas.', kD: 'Diccionario', kT: 'Traducción', noTr: 'No hay ninguna app de traducción. Texto copiado', again: 'Buscar otra vez', lxCols: 'Columnas en horizontal', colsTwo: 'Dos', colsOne: 'Una', bright: 'Brillo', brAuto: 'Auto', noDict: 'No hay ninguna app de diccionario. Palabra copiada', about: 'Acerca del documento', share: 'Compartir archivo', pageOf: (a, b) => `${a} de ${b}`, orient: 'Girar pantalla', needApk: 'Esto necesita la última versión de la app (instala el APK nuevo)', shareBad: 'No se pudo compartir el archivo',
     aTitle: 'Título', aAuthor: 'Autor', aPub: 'Editorial', aLang: 'Idioma', aDate: 'Fecha', aId: 'Identificador', aSubj: 'Temas', aDesc: 'Descripción', aRights: 'Derechos', aVer: 'Versión de EPUB', aCh: 'Capítulos', aFile: 'Archivo', aSize: 'Tamaño', aNone: 'Este archivo no trae datos', addVer: 'Añadir otra versión (bilingüe)', delVer: 'Quitar la segunda versión',
     verPrep: 'Preparando las dos versiones…', verAdded: 'Versión añadida. Toca ES/EN para cambiar',
     verBad: 'No pude leer ese epub', verDel: 'Segunda versión quitada', verAsk: 'Elige el mismo libro en otro idioma',
@@ -58,7 +59,7 @@ const X = {
     bmAdd: 'Bookmark saved', bmDel: 'Bookmark removed', bm: 'Bookmark',
     more: 'More', listen: 'Read aloud', stopListen: 'Stop reading',
     noTts: 'This phone has no voice to read aloud',
-    swapHere: 'Switch version from here', addWidget: 'Add widget to home screen', widgetAsk: 'Confirm in the Android dialog to place it', widgetNo: 'Your home screen can’t add it automatically. Add the “To be read” widget from the widget list and it will show this book', widgetBad: 'Couldn’t create the widget', qcard: 'Card', qMeta: 'Show title and author', qShare: 'Share', qSave: 'Save', qSaved: 'Image saved to Downloads', qBad: 'Couldn’t create the image', markAs: 'Mark as…', stUnread: 'To read', stReading: 'Reading', stRead: 'Read', stDropped: 'Dropped', markedAs: x => `Marked as “${x}”`, covSave: 'Save cover', covSaved: 'Cover saved to Downloads', covBad: 'Couldn’t save the cover', lxFg: 'Text colour', lxFont: 'Font', fgAuto: 'From theme', lxParas: 'Paragraphs', parInd: 'Indented', parSp: 'Spaced', tr: 'Translate', tabLooks: 'Lookups', noLooks: 'Words and phrases you look up in the dictionary or translate will show up here.', kD: 'Dictionary', kT: 'Translation', noTr: 'No translator app found. Text copied', again: 'Look up again', lxCols: 'Columns in landscape', colsTwo: 'Two', colsOne: 'One', bright: 'Brightness', brAuto: 'Auto', noDict: 'No dictionary app found. Word copied', about: 'About document', share: 'Share file', pageOf: (a, b) => `${a} of ${b}`, orient: 'Rotate screen', needApk: 'This needs the latest app version (install the new APK)', shareBad: 'Could not share the file',
+    swapHere: 'Switch version from here', addWidget: 'Add widget to home screen', widgetAsk: 'Confirm in the Android dialog to place it', widgetNo: 'Your home screen can’t add it automatically. Add the “To be read” widget from the widget list and it will show this book', widgetBad: 'Couldn’t create the widget', qcard: 'Card', qMeta: 'Show title and author', qShare: 'Share', qSave: 'Save', qSaved: 'Image saved to Downloads', qBad: 'Couldn’t create the image', markAs: 'Mark as…', stUnread: 'To read', stReading: 'Reading', stRead: 'Read', stDropped: 'Dropped', markedAs: x => `Marked as “${x}”`, lxSbar: 'Status bar', sbHide: 'Hidden', sbShow: 'Visible', imgSave: 'Download image', imgSaved: 'Image saved to Downloads', imgBad: 'Couldn’t save the image', covSave: 'Save cover', covSaved: 'Cover saved to Downloads', covBad: 'Couldn’t save the cover', lxFg: 'Text colour', lxFont: 'Font', fgAuto: 'From theme', lxParas: 'Paragraphs', parInd: 'Indented', parSp: 'Spaced', tr: 'Translate', tabLooks: 'Lookups', noLooks: 'Words and phrases you look up in the dictionary or translate will show up here.', kD: 'Dictionary', kT: 'Translation', noTr: 'No translator app found. Text copied', again: 'Look up again', lxCols: 'Columns in landscape', colsTwo: 'Two', colsOne: 'One', bright: 'Brightness', brAuto: 'Auto', noDict: 'No dictionary app found. Word copied', about: 'About document', share: 'Share file', pageOf: (a, b) => `${a} of ${b}`, orient: 'Rotate screen', needApk: 'This needs the latest app version (install the new APK)', shareBad: 'Could not share the file',
     aTitle: 'Title', aAuthor: 'Author', aPub: 'Publisher', aLang: 'Language', aDate: 'Date', aId: 'Identifier', aSubj: 'Subjects', aDesc: 'Description', aRights: 'Rights', aVer: 'EPUB version', aCh: 'Chapters', aFile: 'File', aSize: 'Size', aNone: 'This file has no data', addVer: 'Add another version (bilingual)', delVer: 'Remove the second version',
     verPrep: 'Preparing both versions…', verAdded: 'Version added. Tap ES/EN to switch',
     verBad: 'Couldn’t read that epub', verDel: 'Second version removed', verAsk: 'Pick the same book in another language',
@@ -76,7 +77,7 @@ const T = (k, ...a) => {
   return typeof v === 'function' ? v(...a) : v;
 };
 
-const DEF = { theme:'light', fs:18, lh:1.55, pad:22, anim:'slide', dim:0, mode:'page', rate:1, cols:2, bright:null, paras:'indent', fg:'', font:'serif', sch:'off', schA:'20:00', schB:'07:00', schTh:'dark', schBr:25, schS:'', dayTh:'', dayBr:null };
+const DEF = { theme:'light', fs:18, lh:1.55, pad:22, anim:'slide', dim:0, mode:'page', rate:1, cols:2, bright:null, paras:'indent', fg:'', font:'serif', sbar:'hide', sch:'off', schA:'20:00', schB:'07:00', schTh:'dark', schBr:25, schS:'', dayTh:'', dayBr:null };
 const CK = 'por-leer-lector';
 let P = (() => { try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem(CK) || '{}')); } catch (e) { return { ...DEF }; } })();
 const savePrefs = () => { try { localStorage.setItem(CK, JSON.stringify(P)); } catch (e) {} };
@@ -145,9 +146,12 @@ async function openEpub(blob) {
   if (navItem) {
     const d = XML.parseFromString(await grab(navItem.href), 'application/xhtml+xml');
     const nav = [...d.getElementsByTagName('nav')].find(n => (n.getAttribute('epub:type') || n.getAttribute('type') || '').includes('toc')) || d.querySelector('nav');
+    /* nivel de cada entrada = cuántas listas anidadas tiene por encima (capítulo, apéndice > sección…) */
+    const lvl = a => { let n = 0, e = a.parentNode; while (e && e !== nav) { if (/^(ol|ul)$/i.test(e.localName || '')) n++; e = e.parentNode; } return Math.max(0, n - 1); };
     if (nav) toc = [...nav.querySelectorAll('a')].map(a => ({
-      label: (a.textContent || '').trim(),
-      href: resolve(dirOf(navItem.href), a.getAttribute('href') || '')
+      label: (a.textContent || '').trim().replace(/\s+/g, ' '),
+      href: resolve(dirOf(navItem.href), a.getAttribute('href') || ''),
+      d: lvl(a)
     }));
   }
   if (!toc.length) {
@@ -157,9 +161,25 @@ async function openEpub(blob) {
       toc = [...d.getElementsByTagName('navPoint')].map(np => {
         const c = np.getElementsByTagName('content')[0];
         const lb = np.getElementsByTagName('text')[0];
-        return { label: lb ? lb.textContent.trim() : '', href: resolve(dirOf(ncx.href), c ? c.getAttribute('src') : '') };
+        let d = 0, e = np.parentNode; while (e) { if (e.localName === 'navPoint') d++; e = e.parentNode; }
+        return { label: lb ? lb.textContent.trim().replace(/\s+/g, ' ') : '', href: resolve(dirOf(ncx.href), c ? c.getAttribute('src') : ''), d };
       });
     }
+  }
+  /* si el índice nuevo (nav) viene plano pero el NCX antiguo sí trae niveles, se toman los niveles del NCX */
+  if (navItem && toc.length && !toc.some(x => x.d > 0)) {
+    try {
+      const ncx = [...man.values()].find(x => /ncx/.test(x.type));
+      if (ncx) {
+        const d = XML.parseFromString(await grab(ncx.href), 'application/xml'), lv = new Map();
+        [...d.getElementsByTagName('navPoint')].forEach(np => {
+          const c = np.getElementsByTagName('content')[0]; if (!c) return;
+          let n = 0, e = np.parentNode; while (e) { if (e.localName === 'navPoint') n++; e = e.parentNode; }
+          const h = resolve(dirOf(ncx.href), c.getAttribute('src') || ''); if (!lv.has(h)) lv.set(h, n);
+        });
+        if ([...lv.values()].some(n => n > 0)) toc.forEach(x => { x.d = lv.get(x.href) || 0; });
+      }
+    } catch (e) {}
   }
   toc = toc.filter(x => x.label && x.href);
   /* a qué hoja del lomo apunta cada entrada del índice */
@@ -319,44 +339,55 @@ function build() {
   bmEl = $('#lxBm', el); ribEl = $('#lxRib', el); langEl = $('#lxLang', el); srEl = $('#lxSr', el);
   navEl = $('#lxNav', el); cvEl = $('#lxCv', el); cviEl = $('#lxCvi', el); csEl = $('#lxCs', el); flapEl = $('#lxCf', el); flapIn = $('#lxCfi', el); fshEl = $('#lxFsh', el);
   el.addEventListener('click', onTap);
+  /* en modo páginas nada se desplaza: al seleccionar, el sistema movía el contenedor y el texto se iba hacia arriba */
+  el.addEventListener('scroll', () => { if (P.mode !== 'scroll') unscroll(); }, true);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && el.classList.contains('on')) { schTick(); rtLast = Date.now(); } });
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (P.sch === 'sys' && el.classList.contains('on')) schTick(); }); } catch (e) {}
   document.addEventListener('visibilitychange', () => { if (document.hidden && el.classList.contains('on') && bk) { clearTimeout(posT); writePos(); } });
 
   const w = wrapEl;
   /* tocar a los lados pasa página; mantener pulsado selecciona texto (no hay capas encima) */
-  w.addEventListener('click', e => {
-    const hm = e.target.closest && e.target.closest('mark.lx-hl');
+  /* Un toque se atiende al soltar el dedo (no se espera al "click" del sistema, que a veces se pierde justo
+     después de pasar página); el click que llegue después se ignora. */
+  let tapDone = -1e9;
+  const tapAt = (tg, cx, cy) => {
+    const hm = tg.closest && tg.closest('mark.lx-hl');
     if (hm && !hasSel()) { openHlEditor(hm.dataset.id); return; }
     if (hasSel()) return;
     if (performance.now() - openedAt < 500) return;
     hideDock();
-    if (e.target.closest('[data-x]')) return;
+    if (tg.closest && tg.closest('[data-x]')) return;
     /* toda la pantalla es el libro; las barras salen al tocar el centro (o en cualquier parte si es desplazar) */
     if (P.mode === 'scroll') { toggleUi(); return; }
-    const r = w.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
-    tapY = e.clientY - r.top;
+    const r = w.getBoundingClientRect(), x = (cx - r.left) / r.width;
+    tapY = cy - r.top;
     if (x < 0.3) go(-1); else if (x > 0.7) go(1); else toggleUi();
     tapY = null;
-  });
+  };
+  w.addEventListener('click', e => { if (performance.now() - tapDone < 700) return; tapAt(e.target, e.clientX, e.clientY); });
   /* deslizar para pasar página. Con "pasar hoja" la hoja sigue al dedo mientras arrastras */
-  let x0 = null, y0 = null, lx = 0, lt = 0, vx = 0, drag = false, bz = null, sd = null;
+  let x0 = null, y0 = null, lx = 0, lt = 0, t0 = 0, vx = 0, drag = false, bz = null, sd = null, selTouch = false, lateDrag = false;
   w.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1) { if (drag) { drag = false; curlSettle(false); } if (sd) slideEnd(0, true); x0 = null; return; }
-    const tch = e.touches[0]; x0 = tch.clientX; y0 = tch.clientY; lx = x0; lt = performance.now(); vx = 0; drag = false;
+    if (e.touches.length !== 1) { lpStop(); if (drag) { drag = false; curlSettle(false); } if (sd) slideEnd(0, true); x0 = null; return; }
+    const tch = e.touches[0]; x0 = tch.clientX; y0 = tch.clientY; lx = x0; lt = performance.now(); t0 = lt; vx = 0; drag = false; lpFire = false; lateDrag = false; selTouch = hasSel(); lpStart(e, tch);
     bz = null;
   }, { passive: true });
   w.addEventListener('touchmove', e => {
     if (x0 == null) return;
+    if (lpT && (Math.abs(e.touches[0].clientX - x0) > 10 || Math.abs(e.touches[0].clientY - y0) > 10)) lpStop();
+    /* un arrastre que empieza mucho después de posar el dedo es de las pinzas de selección, no un pase de página */
+    if (!drag && !sd && !bz && !lateDrag && performance.now() - t0 > 350
+      && (Math.abs(e.touches[0].clientX - x0) > 10 || Math.abs(e.touches[0].clientY - y0) > 10)) lateDrag = true;
     /* brillo: deslizar arriba/abajo por el lado izquierdo (en modo páginas) */
-    if (P.mode !== 'scroll' && !drag && !hasSel()) {
+    if (P.mode !== 'scroll' && !drag && !selTouch && !hasSel()) {
       const tch = e.touches[0], dy = tch.clientY - y0, dx = tch.clientX - x0;
       if (!bz && x0 - w.getBoundingClientRect().left < w.clientWidth * 0.22 && Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx) * 1.5) {
         bz = { v0: brightNow(), y0: tch.clientY }; hideUi();
       }
       if (bz) { setBright(Math.max(0.02, Math.min(1, bz.v0 - (tch.clientY - bz.y0) / (w.clientHeight * 0.8))), true); return; }
     }
-    if (P.mode === 'scroll' || hasSel() || (P.anim !== 'curl' && P.anim !== 'slide')) return;
+    if (hasSel()) selTouch = true;
+    if (P.mode === 'scroll' || selTouch || lateDrag || (P.anim !== 'curl' && P.anim !== 'slide')) return;
     const tch = e.touches[0], dx = tch.clientX - x0, dy = tch.clientY - y0, now = performance.now();
     vx = (tch.clientX - lx) / Math.max(1, now - lt) * 0.6 + vx * 0.4; lx = tch.clientX; lt = now;
     /* "deslizar": la página sigue al dedo; al soltar se completa o vuelve */
@@ -364,6 +395,13 @@ function build() {
       if (!sd) {
         if (busy || curling || Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
         ttsStop(); hideUi();
+        if (stk && stk.fin) stDone(stk.ok);
+        const d0 = dx < 0 ? 1 : -1, n0 = page + d0;
+        if (n0 >= 0 && n0 < pages) { if (stBegin(d0, n0)) sd = { stk: true, w: wrapEl.clientWidth }; }
+        else if (stBegin(d0, page, true)) sd = { stk: true, w: wrapEl.clientWidth };
+      }
+      if (sd && sd.stk) { stMove(dx); return; }
+      if (!sd) {
         let b0 = -page * wrapEl.clientWidth;
         try { const m = new DOMMatrix(getComputedStyle(moveEl).transform); if (isFinite(m.m41)) b0 = m.m41; } catch (e2) {}
         sd = { b: b0, w: wrapEl.clientWidth };
@@ -383,8 +421,9 @@ function build() {
     }
     curlDragMove(dx, dy);
   }, { passive: true });
-  w.addEventListener('touchcancel', () => { if (drag) { drag = false; curlSettle(false); } if (sd) slideEnd(0, true); if (bz) { bz = null; savePrefs(); } x0 = null; }, { passive: true });
+  w.addEventListener('touchcancel', () => { realign(); lpStop(); selTouch = false; lateDrag = false; if (drag) { drag = false; curlSettle(false); } if (sd) slideEnd(0, true); if (bz) { bz = null; savePrefs(); } x0 = null; }, { passive: true });
   w.addEventListener('touchend', e => {
+    realign();
     if (x0 == null) return;
     if (bz) { bz = null; x0 = null; savePrefs(); return; }
     const tch = e.changedTouches[0], dx = tch.clientX - x0, dy = tch.clientY - y0;
@@ -396,26 +435,46 @@ function build() {
       if (g) { const pr = curlProg(g); curlSettle(pr > 0.2 || (pr > 0.03 && Math.abs(vx) > 0.45 && (vx < 0) === (g.d > 0))); }
       return;
     }
-    if (P.mode === 'scroll' || hasSel()) return;
+    lpStop();
+    if (lpFire) { lpFire = false; tapDone = performance.now(); return; }
+    /* si había texto seleccionado (o se seleccionó con este gesto), el toque solo quita la selección:
+       ni pasa página ni saca las barras, y tampoco lo hace el "click" que llega después */
+    if (selTouch || hasSel()) { selTouch = false; lateDrag = false; tapDone = performance.now(); return; }
+    if (lateDrag) { lateDrag = false; tapDone = performance.now(); return; }
+    if (P.mode === 'scroll') return;
+    if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && performance.now() - t0 < 450) { tapDone = performance.now(); tapAt(e.target, tch.clientX, tch.clientY); return; }
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) { dx < 0 ? go(1) : go(-1); }
   }, { passive: true });
   /* suelta la página arrastrada: si pasó de cierta distancia (o fue un gesto rápido) se completa con la animación normal; si no, vuelve */
   function slideEnd(dx, cancel, v) {
     const s = sd; sd = null; if (!s) return;
+    if (s.stk) {
+      const q = stk; if (!q) return;
+      const fast = Math.abs(v || 0) > 0.4 && Math.abs(q.x) > 12 && (v < 0) === (q.d > 0);
+      const okk = !cancel && (Math.abs(q.x) > s.w * (q.bound ? 0.14 : 0.18) || fast);
+      /* en el borde: se suelta la capa y el cambio de capítulo sigue desde donde quedó, con el vecino ya debajo */
+      if (q.bound && okk) { const x = q.x, d = q.d; stDone(false); go(d, false, x); return; }
+      stFinish(okk);
+      return;
+    }
     const base = -page * wrapEl.clientWidth, d = dx < 0 ? 1 : -1, n = page + d;
     moveEl.style.transition = '';
     if (!cancel && n >= 0 && n < pages && (Math.abs(dx) > s.w * 0.18 || (Math.abs(v || 0) > 0.4 && Math.abs(dx) > 12 && (v < 0) === (d > 0)))) { go(d, true); return; }
     if (!cancel && (n < 0 || n >= pages) && Math.abs(dx) > 48) {
-      /* en el borde del capítulo: se deja la página en su sitio y sigue el cambio de capítulo normal */
-      moveEl.style.transition = 'none'; moveEl.style.transform = `translate3d(${base}px,0,0)`; void moveEl.offsetWidth; moveEl.style.transition = '';
-      go(d); return;
+      /* en el borde del capítulo: el cambio de capítulo sigue desde donde quedó la página arrastrada, sin saltos */
+      const can = !busy && ((d > 0 && si < bk.spine.length - 1) || (d < 0 && si > 0));
+      moveEl.style.transform = `translate3d(${base}px,0,0)`;
+      if (can) { go(d, false, dx * 0.3); return; }
+      if (d > 0 && !busy) go(d);               /* último capítulo: ofrece marcar como leído */
+      return;
     }
     moveEl.style.transform = `translate3d(${base}px,0,0)`;
   }
   /* modo desplazar: el avance se calcula al mover el scroll */
   let raf = 0;
   w.addEventListener('scroll', () => {
-    if (P.mode !== 'scroll' || raf) return;
+    if (P.mode !== 'scroll') { if (w.scrollTop) w.scrollTop = 0; if (w.scrollLeft) w.scrollLeft = 0; return; }
+    if (raf) return;
     hideUi();
     raf = requestAnimationFrame(() => { raf = 0; paint(); });
   }, { passive: true });
@@ -426,8 +485,20 @@ function build() {
     clearTimeout(st);
     st = setTimeout(onSelection, 220);
   });
-  let rzT = 0;
-  addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => relayout(true), 120); });
+  let rzT = 0, rzW = 0, rzH = 0;
+  /* al cambiar el tamaño se vuelve a paginar, salvo que haya texto seleccionado: el teclado o la barra
+     del sistema cambian el alto y el texto saltaría en mitad de la selección (se espera a que se suelte) */
+  const onResize = () => {
+    clearTimeout(rzT);
+    rzT = setTimeout(() => {
+      if (!el || !el.classList.contains('on')) return;
+      const w2 = wrapEl.clientWidth, h2 = wrapEl.clientHeight;
+      if (w2 === rzW && h2 === rzH) return;
+      if (hasSel()) { rzT = setTimeout(onResize, 400); return; }
+      rzW = w2; rzH = h2; ensureOff(); relayout(true);
+    }, 160);
+  };
+  addEventListener('resize', onResize);
   try { if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { if (el && el.classList.contains('on') && bk && !busy) { ensureOff(); relayout(true); } }); } catch (e) {}
 }
 
@@ -435,6 +506,7 @@ function build() {
 const toggleUi = () => { if (!el) return; const on = el.classList.toggle('ui'); if (on) { trkW = trkEl.clientWidth || trkW; showProgress(gdone()); } };
 const hideUi = () => { if (el && el.classList.contains('ui')) el.classList.remove('ui'); };
 
+const unscroll = () => { if (!wrapEl || P.mode === 'scroll') return; if (wrapEl.scrollTop) wrapEl.scrollTop = 0; if (wrapEl.scrollLeft) wrapEl.scrollLeft = 0; if (el.scrollTop) el.scrollTop = 0; if (el.scrollLeft) el.scrollLeft = 0; };
 const hasSel = () => { const s = getSelection(); return !!(s && !s.isCollapsed && s.toString().trim()); };
 
 function applyPrefs() {
@@ -705,6 +777,7 @@ function paint() {
   /* el ancla se calcula con calma (obliga a maquetar): no en el cuadro en que se pasa la página */
   curOff = null; clearTimeout(anchorT); anchorT = setTimeout(() => { curOff = anchorOff(); }, 160);
   rtMark(); savePos();
+  adjSched();
 }
 /* texto y barra de capítulos (solo con las barras visibles) */
 function showProgress(f) {
@@ -718,7 +791,8 @@ function paintSegs(f) {
   wts();
   if (segsFor !== bk) {
     segsFor = bk;
-    let st = [...new Set(bk.toc.map(x => x.i))].sort((a, z) => a - z);
+    const d0 = Math.min(...bk.toc.map(x => x.d || 0)), top0 = bk.toc.filter(x => (x.d || 0) === d0);
+    let st = [...new Set((top0.length > 1 ? top0 : bk.toc).map(x => x.i))].sort((a, z) => a - z);
     if (!st.length || st[0] > 0) st.unshift(0);
     /* con muchos capítulos los tramos quedarían de un pelo: se agrupan para que se vean */
     if (st.length > 60) { const k = Math.ceil(st.length / 60); st = st.filter((_, i) => i % k === 0); }
@@ -868,6 +942,88 @@ function topPara() {
   return 0;
 }
 
+/* ---------- capítulo vecino a mano ----------
+   Se guarda el HTML de los capítulos de al lado y, al llegar a la última (o primera) página, se maqueta en un
+   rato libre la primera (o última) página del capítulo vecino. Así, al pasar de capítulo ya hay "algo debajo"
+   y la animación empieza al instante en vez de esperar a cargar y maquetar el capítulo nuevo. */
+const chCache = new Map();
+let chCacheBk = null, adj = null, adjT = 0, adjBusy = false;
+async function chHtml(i) {
+  if (chCacheBk !== bk) { chCache.clear(); chCacheBk = bk; }
+  const k = ver + '|' + i;
+  if (chCache.has(k)) return chCache.get(k);
+  const h = await chapterHtml(bk, bk.spine[i], ver);
+  if (chCacheBk === bk) { chCache.set(k, h); while (chCache.size > 6) chCache.delete(chCache.keys().next().value); }
+  return h;
+}
+/* red de seguridad: pasado un momento tras soltar el dedo, si no hay ninguna animación en marcha,
+   la página tiene que estar en su sitio y sin capas encima (por si un gesto se cortó a medias) */
+let realT = 0;
+function realign() {
+  clearTimeout(realT);
+  realT = setTimeout(() => {
+    if (!el || !el.classList.contains('on') || !bk || P.mode !== 'page') return;
+    if (busy || stk || chapDone || curling || fadeA) { realign(); return; }
+    const want = `translate3d(${-page * wrapEl.clientWidth}px,0,0)`;
+    if (moveEl.style.transform.replace(/\s/g, '') !== want.replace(/\s/g, '')) { moveEl.style.transition = 'none'; moveEl.style.transform = want; void moveEl.offsetWidth; moveEl.style.transition = ''; }
+    if (moveEl.style.opacity && moveEl.style.opacity !== '1') moveEl.style.opacity = '';
+    if (slv && slv.classList.contains('on')) { slv.classList.remove('on'); slSh.classList.remove('on'); }
+    if (adj && adj.el.style.visibility === 'visible') adj.el.style.visibility = 'hidden';
+    wrapEl.querySelectorAll('.lx-snap').forEach(x => x.remove());
+  }, 700);
+}
+function adjDrop() {
+  clearTimeout(adjT);
+  if (adj) { adj.el.remove(); adj = null; }
+}
+function adjSched() {
+  clearTimeout(adjT);
+  if (!el || !bk || P.mode === 'scroll' || P.anim === 'none' || REDUCE) { if (adj) adjDrop(); return; }
+  if (adj && (adj.si !== si || adj.page !== page)) adjDrop();
+  const d = page >= pages - 1 && si < bk.spine.length - 1 ? 1 : page === 0 && si > 0 ? -1 : 0;
+  /* sin tocar nada se precarga el HTML del siguiente para que abrirlo no espere */
+  adjT = setTimeout(() => {
+    const run = async () => {
+      if (!el || !el.classList.contains('on') || !bk || busy || curling || stk) return;
+      const s0 = si, p0 = page;
+      if (si + 1 < bk.spine.length) { try { await chHtml(si + 1); } catch (e) {} }
+      if (d && !adj) await adjPrep(d, s0, p0);
+    };
+    (window.requestIdleCallback ? requestIdleCallback(() => run(), { timeout: 1200 }) : run());
+  }, 350);
+}
+async function adjPrep(d, s0, p0) {
+  if (adjBusy) return; adjBusy = true;
+  try {
+    const i = s0 + d;
+    let html = ''; try { html = await chHtml(i); } catch (e) { html = ''; }
+    if (si !== s0 || page !== p0 || busy || !hasContent(html)) return;
+    const W = wrapEl.clientWidth; if (!W) return;
+    /* capa opaca del tamaño de la pantalla (tapa la página actual) con el capítulo vecino dentro */
+    const c = document.createElement('div'); c.className = 'lx-adj';
+    c.style.cssText = 'position:absolute;inset:0;overflow:hidden;background:var(--lx-bg);visibility:hidden;pointer-events:none';
+    const mv = document.createElement('div'); mv.className = 'lx-move';
+    mv.style.cssText = 'position:absolute;inset:0;transition:none';
+    const col = colEl.cloneNode(false); col.removeAttribute('id');
+    const tmp = document.createElement('div'); tmp.innerHTML = html;
+    /* del capítulo siguiente solo hace falta la primera página: se recorta el resto para maquetar poco */
+    if (d > 0 && tmp.textContent.length > 9000) {
+      const tw = document.createTreeWalker(tmp, NodeFilter.SHOW_TEXT); let n, acc = 0, cut = null;
+      while ((n = tw.nextNode())) { acc += n.nodeValue.length; if (acc > 9000) { cut = n; break; } }
+      if (cut) { const r = document.createRange(); r.setStart(cut, cut.nodeValue.length); r.setEnd(tmp, tmp.childNodes.length); r.deleteContents(); }
+    }
+    col.innerHTML = tmp.innerHTML;
+    col.lang = colEl.lang;
+    mv.appendChild(col); c.appendChild(mv);
+    moveEl.after(c);
+    let tx = 0;
+    if (d < 0) { const pg = Math.max(1, Math.round((col.scrollWidth + P.pad) / W)); tx = -(pg - 1) * W; }
+    mv.style.transform = `translate3d(${tx}px,0,0)`;
+    adjDrop(); adj = { d, si: s0, page: p0, el: c };
+  } catch (e) { /* sin vecino preparado se usa la carga normal */ }
+  finally { adjBusy = false; }
+}
+
 async function show(i, o) {
   o = o || {};
   if (busy) return;
@@ -880,7 +1036,7 @@ async function show(i, o) {
   /* el aviso de "cargando" solo aparece si el capítulo tarda de verdad */
   const lt = setTimeout(() => { load.hidden = false; }, 180);
   let html = '';
-  try { html = await chapterHtml(bk, bk.spine[si], ver); } catch (e) { html = ''; }
+  try { html = await chHtml(si); } catch (e) { html = ''; }
   clearTimeout(lt); load.hidden = true;
   /* hojas sin nada que leer (portadas vacías, separadores): se saltan en el sentido en que vas */
   if (!hasContent(html) && o.para == null && !o.noSkip) {
@@ -946,17 +1102,19 @@ function fadeTurn(n) {
 /* Cambio de capítulo con la misma animación que entre páginas: se deja una foto de la página que sale encima,
    se carga el capítulo nuevo debajo y la foto sale (deslizar, desvanecer o pasar hoja). */
 let chapDone = null;
-async function chapTurn(d, i, o) {
-  o = o || {};
+async function chapTurn(d, i, o, from) {
+  o = o || {}; from = +from || 0;
   if (P.anim === 'none' || REDUCE || P.mode === 'scroll' || !moveEl.animate || !wrapEl.clientWidth) return show(i, o);
   if (curling && curlEnd) curlEnd();
   const W = wrapEl.clientWidth, H = wrapEl.clientHeight, oldTx = -page * W, ty = tapY, was = si;
+  /* con el capítulo vecino ya preparado la animación empieza al instante y el capítulo se carga al terminar */
+  if (adj && adj.d === d && adj.si === si && adj.page === page) { const A = adj; adj = null; return chapTurnA(A, d, i, o, from, W, oldTx, ty, was); }
   const snap = moveEl.cloneNode(true);
   snap.removeAttribute('id'); snap.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
   const nv = snap.querySelector('.lx-chnav'); if (nv) nv.remove();
   snap.className = 'lx-cp lx-snap';
   snap.style.cssText = 'position:absolute;inset:0;transition:none;pointer-events:none';
-  snap.style.transform = `translate3d(${oldTx}px,0,0)`;
+  snap.style.transform = `translate3d(${oldTx + from}px,0,0)`;
   moveEl.after(snap);
   let done = false; const anims = [];
   const fin = () => {
@@ -978,17 +1136,73 @@ async function chapTurn(d, i, o) {
     anim = 'fade';
   }
   if (anim === 'slide') {
+    /* en pila: la página vieja (encima) se va; la nueva queda quieta debajo y se descubre */
     const opt = { duration: 250, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' };
-    anims.push(snap.animate([tr(oldTx), tr(oldTx - d * W)], opt));
-    const a = moveEl.animate([tr(bx + d * W), tr(bx)], opt); anims.push(a); a.onfinish = fin;
+    const top = document.createElement('div'), sh = document.createElement('div');
+    top.className = 'lx-slv on'; sh.className = 'lx-slsh on'; sh.style.opacity = SL_SH;
+    snap.style.transform = `translate3d(${oldTx}px,0,0)`;
+    moveEl.after(sh); sh.after(top); top.appendChild(snap);
+    const cl = fin0 => { top.remove(); sh.remove(); };
+    const f0 = fin; chapDone = () => { cl(); f0(); };
+    anims.push(sh.animate([{ opacity: SL_SH * (1 - Math.min(1, Math.abs(from) / W)) }, { opacity: 0 }], opt));
+    const a = top.animate([tr(from), tr(-d * W)], opt); anims.push(a); a.onfinish = () => { cl(); f0(); };
   } else {
     const opt = { duration: 160, easing: 'ease-out', fill: 'forwards' };
     anims.push(snap.animate([{ opacity: 1 }, { opacity: 0 }], opt));
     const a = moveEl.animate([{ opacity: 0 }, { opacity: 1 }], opt); anims.push(a); a.onfinish = fin;
   }
 }
-function go(d, keepUi) {
+function chapTurnA(A, d, i, o, from, W, oldTx, ty, was) {
+  const snap = moveEl.cloneNode(true);
+  snap.removeAttribute('id'); snap.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+  const nv = snap.querySelector('.lx-chnav'); if (nv) nv.remove();
+  snap.className = 'lx-cp lx-snap';
+  snap.style.cssText = 'position:absolute;inset:0;transition:none;pointer-events:none';
+  snap.style.transform = `translate3d(${oldTx}px,0,0)`;
+  A.el.style.visibility = 'visible';
+  let done = false; const anims = [], extra = [];
+  busy = true;                                  /* durante la animación no se aceptan más gestos */
+  const finish = () => {
+    if (done) return; done = true; chapDone = null;
+    anims.forEach(a => { try { a.cancel(); } catch (e) {} });
+    if (curlEnd && cg && cg.chap) curlEnd();
+    extra.forEach(x => x.remove()); snap.remove(); A.el.remove();
+  };
+  const after = async () => {
+    if (done) return;
+    busy = false;
+    try { await show(i, { ...o, snap: true }); } catch (e) {}
+    finish();
+  };
+  chapDone = () => {                            /* algo interrumpe (girar, cerrar…): se deja el capítulo nuevo cargado */
+    if (done) return; finish(); busy = false;
+    if (si === was && el && el.classList.contains('on')) show(i, o);
+  };
+  const tr = x => ({ transform: `translate3d(${x}px,0,0)` });
+  let anim = P.anim;
+  if (anim === 'curl') {
+    A.el.after(snap);
+    const g = curlChap(d, snap, oldTx, ty);
+    if (g) { curlRun(curlGone(g), window.__LXDUR || 460, after, 0.16); return; }
+    anim = 'fade';
+  }
+  if (anim === 'slide') {
+    const opt = { duration: 250, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' };
+    const top = document.createElement('div'), sh = document.createElement('div');
+    top.className = 'lx-slv on'; sh.className = 'lx-slsh on';
+    sh.style.opacity = SL_SH * (1 - Math.min(1, Math.abs(from) / W));
+    A.el.after(sh); sh.after(top); top.appendChild(snap); extra.push(sh, top);
+    anims.push(sh.animate([{ opacity: sh.style.opacity }, { opacity: 0 }], opt));
+    const a = top.animate([tr(from), tr(-d * W)], opt); anims.push(a); a.onfinish = after;
+  } else {
+    const opt = { duration: 160, easing: 'ease-out', fill: 'forwards' };
+    A.el.after(snap);
+    const a = snap.animate([{ opacity: 1 }, { opacity: 0 }], opt); anims.push(a); a.onfinish = after;
+  }
+}
+function go(d, keepUi, from) {
   if (busy || P.mode === 'scroll') return;
+  if (stk && stk.fin) stDone(stk.ok);
   if (chapDone) chapDone();
   if (curling && curlEnd) curlEnd();
   ttsStop(); if (!keepUi) hideUi();
@@ -996,11 +1210,12 @@ function go(d, keepUi) {
   if (n >= 0 && n < pages) {
     if (P.anim === 'curl') return curl(d, n);
     if (P.anim === 'fade' && !REDUCE && moveEl.animate) return fadeTurn(n);
+    if (P.anim === 'slide') { if (stk) stDone(stk.ok); if (stBegin(d, n)) { stFinish(true); return; } }
     page = n; paint(); return;
   }
-  if (d > 0 && si < bk.spine.length - 1) return chapTurn(1, si + 1);
+  if (d > 0 && si < bk.spine.length - 1) return chapTurn(1, si + 1, null, from);
   if (d > 0) return askFinish();
-  if (d < 0 && si > 0) return chapTurn(-1, si - 1, { end: true });
+  if (d < 0 && si > 0) return chapTurn(-1, si - 1, { end: true }, from);
 }
 
 /* Al llegar al final del último capítulo se ofrece marcar el libro como leído */
@@ -1037,8 +1252,94 @@ let curlA = null, curlB = null, curlRaf = 0, curlEnd = null, cg = null, dragRaf 
 const REDUCE = (() => { try { return matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; } })();
 const curlHide = () => { if (cvEl) { cvEl.classList.remove('lx-run'); flapEl.classList.remove('lx-run'); csEl.classList.remove('lx-run'); } };
 
+/* ---------- "deslizar" en pila ----------
+   La página que se va queda ENCIMA y se desplaza con el dedo; la de debajo está quieta (tenue) y se va descubriendo.
+   La de encima es una copia del capítulo (maquetada una sola vez, en un rato libre) recortada a una página;
+   la de debajo es el propio texto, colocado ya en la página de destino. Todo son transformaciones. */
+let slv = null, slA = null, slSh = null, stk = null, slT = 0;
+const SL_SH = 0.42;
+function slPrep() {
+  if (slA) return true;
+  if (P.mode === 'scroll' || REDUCE || !moveEl.animate || !wrapEl.clientWidth) return false;
+  /* en capítulos muy largos la copia costaría más que la animación: se usa el deslizar sencillo */
+  if (colEl.textContent.length > 60000) return false;
+  const c = moveEl.cloneNode(true);
+  c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+  const nv = c.querySelector('.lx-chnav'); if (nv) nv.remove();
+  c.className = 'lx-cp lx-sla'; c.style.cssText = 'position:absolute;inset:0;transition:none';
+  slSh = document.createElement('div'); slSh.className = 'lx-slsh';
+  slv = document.createElement('div'); slv.className = 'lx-slv'; slv.appendChild(c);
+  moveEl.after(slSh); slSh.after(slv); slA = c;
+  return true;
+}
+function slWarm() {
+  clearTimeout(slT);
+  if (P.anim !== 'slide' || P.mode === 'scroll' || slA) return;
+  slT = setTimeout(() => {
+    const run = () => { if (el && el.classList.contains('on') && bk && P.anim === 'slide' && !stk && !busy) slPrep(); };
+    (window.requestIdleCallback ? requestIdleCallback(run, { timeout: 1500 }) : run());
+  }, 250);
+}
+function slDrop() {
+  clearTimeout(slT);
+  if (stk) { stk.anims.forEach(a => { try { a.cancel(); } catch (e) {} }); stk = null; if (moveEl) { moveEl.style.transition = ''; } }
+  if (slv) { slv.remove(); slSh.remove(); slv = slA = slSh = null; }
+}
+const slX = (x) => `translate3d(${x.toFixed(1)}px,0,0)`;
+/* d: +1 = la página sale por la izquierda (siguiente), -1 = por la derecha (anterior) */
+function stBegin(d, n, bound) {
+  const W = wrapEl.clientWidth;
+  /* bound: se arrastra la última (o primera) página del capítulo y debajo se ve la del capítulo vecino */
+  if (bound && !(adj && adj.d === d && adj.si === si && adj.page === page)) return false;
+  if (!slPrep()) return false;
+  if (stk) stDone(stk.ok);
+  stk = { d, n, W, x: 0, fin: false, ok: false, anims: [], bound: !!bound };
+  slA.style.transform = slX(-page * W);
+  slv.style.transform = slX(0); slv.classList.add('on');
+  slSh.style.opacity = SL_SH; slSh.classList.add('on');
+  if (bound) adj.el.style.visibility = 'visible';
+  else { moveEl.style.transition = 'none'; moveEl.style.transform = slX(-n * W); }
+  return true;
+}
+function stMove(dx) {
+  const s = stk; if (!s || s.fin) return;
+  const d = dx < 0 ? 1 : -1, W = s.W;
+  if (d !== s.d) {
+    const n = page + d;
+    if (s.bound || n < 0 || n >= pages) { dx = 0; }
+    else { s.d = d; s.n = n; moveEl.style.transform = slX(-n * W); }
+  }
+  const x = s.d > 0 ? Math.max(-W, Math.min(0, dx)) : Math.max(0, Math.min(W, dx));
+  s.x = x; slv.style.transform = slX(x);
+  slSh.style.opacity = (SL_SH * (1 - Math.abs(x) / W)).toFixed(3);
+}
+function stFinish(ok) {
+  const s = stk; if (!s || s.fin) return;
+  s.fin = true; s.ok = ok;
+  const W = s.W, to = ok ? (s.d > 0 ? -W : W) : 0, from = s.x;
+  const dur = Math.max(90, Math.round(240 * Math.abs(to - from) / W));
+  const opt = { duration: dur, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' };
+  const a1 = slv.animate([{ transform: slX(from) }, { transform: slX(to) }], opt);
+  const o0 = parseFloat(slSh.style.opacity) || 0;
+  const a2 = slSh.animate([{ opacity: o0 }, { opacity: ok ? 0 : SL_SH }], opt);
+  s.anims = [a1, a2];
+  a1.onfinish = () => { if (stk === s) stDone(ok); };
+}
+function stDone(ok) {
+  const s = stk; if (!s) return;
+  stk = null;
+  s.anims.forEach(a => { try { a.cancel(); } catch (e) {} });
+  slv.classList.remove('on'); slSh.classList.remove('on');
+  if (s.bound) { if (adj) adj.el.style.visibility = 'hidden'; return; }
+  moveEl.style.transition = 'none';
+  if (ok) { page = s.n; paint(); } else moveEl.style.transform = slX(-page * s.W);
+  void moveEl.offsetWidth; moveEl.style.transition = '';
+}
+
 /* la copia deja de servir cuando cambia el capítulo, la letra o los subrayados */
 function curlDrop() {
+  slDrop(); adjDrop();
+  if (cg && cg.chap) return;      /* una hoja de cambio de capítulo en marcha sigue hasta el final */
   if (curlEnd) curlEnd();
   if (curlA) { curlA.remove(); curlA = null; }
   if (curlB) { curlB.remove(); curlB = null; }
@@ -1069,6 +1370,7 @@ function curlPrep() {
 /* se prepara en un rato libre justo tras maquetar, para que la primera hoja no tenga que esperar */
 function curlWarm() {
   clearTimeout(warmT);
+  if (P.anim !== 'slide') slDrop(); else slWarm();
   if (P.anim !== 'curl' || P.mode === 'scroll' || curlA) return;
   warmT = setTimeout(() => {
     const run = () => { if (el && el.classList.contains('on') && bk && P.anim === 'curl' && !curling) curlPrep(); };
@@ -1306,6 +1608,7 @@ function selOffsets() {
 }
 function onSelection() {
   if (!el || !el.classList.contains('on') || panelEl.classList.contains('on')) return;
+  unscroll();
   const so = selOffsets();
   if (!so) { if (!hlEdit) hideDock(); return; }
   selInfo = so; hlEdit = null;
@@ -1358,21 +1661,29 @@ function hideDock() { const d = dockEl; if (!d) return; if (tts && tts.on) { tts
 
 /* ---------- paneles ---------- */
 function panel(html) {
-  const p = panelEl;
-  if (!p.classList.contains('on')) uiWas = el.classList.contains('ui');
+  const p = panelEl; panelPos = null;
+  if (!p.classList.contains('on')) {
+    uiWas = el.classList.contains('ui');
+  }
   p.innerHTML = html;
   p.classList.add('on');
   hideMenu(); hideUi();
 }
 /* al volver de un panel (ajustes, índice…) las barras vuelven a estar como estaban */
+let panelPos = null;
 const closePanel = () => {
   const p = panelEl; p.classList.remove('on');
+  if (panelPos && bk && !busy && P.mode === 'page' && si === panelPos.si) {
+    try { const pg = pageOfOff(panelPos.o); if (pg != null && pg !== page) { page = Math.max(0, Math.min(pages - 1, pg)); paint(); } } catch (e) {}
+  }
+  panelPos = null;
   if (uiWas) { uiWas = false; el.classList.add('ui'); trkW = trkEl.clientWidth || trkW; showProgress(gdone()); }
   setTimeout(() => { if (!p.classList.contains('on')) p.innerHTML = ''; }, 200);
 };
 /* botón "atrás" de Android: primero cierra lo que esté abierto encima; si no hay nada, devuelve false para que cierre el libro */
 function back() {
   if (!el || !el.classList.contains('on')) return false;
+  if (ivEl) { ivClose(); return true; }
   if (menuEl.classList.contains('on')) { hideMenu(); return true; }
   if (panelEl.classList.contains('on')) { closePanel(); return true; }
   if (dockEl.classList.contains('on') && (selInfo || hlEdit)) { const sl = getSelection(); if (sl) sl.removeAllRanges(); selInfo = null; hideDock(); return true; }
@@ -1403,6 +1714,7 @@ async function markJunk(b) {
   if (changed && panelEl && panelEl.classList.contains('on') && tocTab === 'ch' && bk === b) tocPanel('ch');
 }
 let tocTab = 'ch';
+const tocOpen = new Set();
 function tocPanel(tab) {
   tocTab = tab || tocTab;
   const b = curBook();
@@ -1413,8 +1725,24 @@ function tocPanel(tab) {
   const lks = ((b && b.looks) || []).slice().sort((a, z) => z.ts - a.ts);
   let body;
   if (tocTab === 'ch') {
-    body = tocList.length
-      ? tocList.map(x => `<button type="button" class="lx-item ${x === cuRow ? 'cur' : ''}" data-go="${x.i}">${esc(x.label)}</button>`).join('')
+    /* índice con niveles: lo que cuelga de otra entrada (secciones de un apéndice…) se despliega; cerrado por defecto,
+       salvo el camino hasta el capítulo donde estás */
+    const n = tocList.length, dep = tocList.map(x => x.d || 0), par = new Array(n).fill(-1), kids = new Array(n).fill(0), stack = [];
+    for (let j = 0; j < n; j++) {
+      while (stack.length && dep[stack[stack.length - 1]] >= dep[j]) stack.pop();
+      if (stack.length) { par[j] = stack[stack.length - 1]; kids[par[j]]++; }
+      stack.push(j);
+    }
+    const cj = cuRow ? tocList.indexOf(cuRow) : -1;
+    for (let q = cj >= 0 ? par[cj] : -1; q >= 0; q = par[q]) tocOpen.add(bk.toc.indexOf(tocList[q]));
+    const lv = new Array(n).fill(0); for (let j = 0; j < n; j++) lv[j] = par[j] >= 0 ? lv[par[j]] + 1 : 0;
+    const vis = j => { for (let q = par[j]; q >= 0; q = par[q]) if (!tocOpen.has(bk.toc.indexOf(tocList[q]))) return false; return true; };
+    body = n
+      ? tocList.map((x, j) => {
+        if (!vis(j)) return '';
+        const k = bk.toc.indexOf(x), open = tocOpen.has(k);
+        return `<div class="lx-irow lx-lv${Math.min(lv[j], 3)}"><button type="button" class="lx-item ${x === cuRow ? 'cur' : ''}" data-go="${x.i}">${esc(x.label)}</button>${kids[j] ? `<button type="button" class="lx-tg ${open ? 'open' : ''}" data-tg="${k}" aria-expanded="${open}">${I.dn}</button>` : ''}</div>`;
+      }).join('')
       : `<p class="lx-note">${esc(t('lxNoToc'))}</p>`;
   } else if (tocTab === 'bm') {
     body = marks.length ? marks.map(m => `<div class="lx-irow"><button type="button" class="lx-item" data-go="${m.i}" data-pct="${m.p}">${esc(m.tx || '…')}<small>${esc(chLabel(m.i))} · ${esc(when(m.ts))}</small></button><button type="button" class="lx-rm" data-rmm="${m.id}" aria-label="${esc(T('del'))}">${I.x}</button></div>`).join('')
@@ -1430,6 +1758,11 @@ function tocPanel(tab) {
   panel(`<div class="lx-phead"><button type="button" class="lx-ico" data-x="pclose">${I.back}</button><b>${esc(t('lxToc'))}</b></div>
     <div class="lx-tabs">${tab2('ch', T('tabCh'))}${tab2('bm', T('tabMarks'), marks.length)}${tab2('hl', T('tabNotes'), hls.length)}${tab2('lk', T('tabLooks'), lks.length)}</div>
     <div class="lx-plist">${body}</div>`);
+  /* el índice se abre centrado en el capítulo donde estás */
+  if (tocTab === 'ch') {
+    const c = panelEl.querySelector('.lx-item.cur'), l = panelEl.querySelector('.lx-plist');
+    if (c && l) { const cr = c.getBoundingClientRect(), lr = l.getBoundingClientRect(); l.scrollTop += cr.top - lr.top - (l.clientHeight - cr.height) / 2; }
+  }
 }
 
 /* ---------- pantalla de felicitación al terminar un libro ----------
@@ -1641,6 +1974,47 @@ async function aboutCover() {
     box.hidden = false;
   } catch (e) {}
 }
+/* ---------- imagen a pantalla completa (mantener pulsada una imagen) ---------- */
+let ivEl = null, ivT = 0, lpT = 0, lpImg = null, lpFire = false;
+function lpStart(e, tch) {
+  lpStop();
+  const im = e.target && e.target.closest && e.target.closest('img');
+  if (!im || !colEl.contains(im) || !im.src) return;
+  lpImg = im; lpT = setTimeout(() => { lpT = 0; if (!lpImg) return; lpFire = true; const q = lpImg; lpImg = null; const sl = getSelection(); if (sl) sl.removeAllRanges(); ivOpen(q); }, 480);
+}
+function lpStop() { if (lpT) { clearTimeout(lpT); lpT = 0; } lpImg = null; }
+async function ivOpen(im) {
+  ivClose();
+  ivEl = document.createElement('div'); ivEl.className = 'lx-iv';
+  ivEl.innerHTML = `<img alt=""><div class="lx-ivb"><button type="button" class="lx-ivbtn" data-iv="x" aria-label="X">${I.x}</button><button type="button" class="lx-ivbtn" data-iv="dl" aria-label="${esc(T('imgSave'))}">${I.dl}</button></div>`;
+  ivEl.querySelector('img').src = im.currentSrc || im.src;
+  ivT = performance.now();
+  ivEl.addEventListener('click', e => {
+    if (performance.now() - ivT < 450) return;
+    const b = e.target.closest('[data-iv]');
+    if (b && b.dataset.iv === 'dl') { ivSave(im); return; }
+    ivClose();
+  });
+  el.appendChild(ivEl);
+  requestAnimationFrame(() => ivEl && ivEl.classList.add('on'));
+}
+function ivClose() { if (ivEl) { const e2 = ivEl; ivEl = null; e2.classList.remove('on'); setTimeout(() => e2.remove(), 160); } }
+async function ivSave(im) {
+  try {
+    const bl = await (await fetch(im.currentSrc || im.src)).blob();
+    const ext = ((bl.type || '').split('/')[1] || 'png').replace('jpeg', 'jpg').replace(/\+.*/, '');
+    const name = 'imagen-' + Date.now().toString(36) + '.' + ext;
+    const fo = API.FO && API.FO();
+    if (API.CAP && fo && fo.saveDownload) {
+      const b64 = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = ko; r.readAsDataURL(bl); });
+      await fo.saveDownload({ name, data: b64, mime: bl.type || 'image/png' });
+    } else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+    }
+    toast(T('imgSaved'));
+  } catch (e) { toast(T('imgBad')); }
+}
 async function saveCover() {
   if (!covBlob) return;
   try {
@@ -1681,6 +2055,31 @@ async function toggleOrient() {
   if (!fo || !fo.setOrientation) { toast(T('needApk')); return; }
   try { await fo.setOrientation({ mode: innerWidth > innerHeight ? 'portrait' : 'landscape' }); orientSet = true; }
   catch (e) { toast(T('needApk')); }
+}
+/* barra de estado de Android (hora, batería…): oculta mientras lees; sale con las barras del lector y se vuelve a ocultar pasados unos segundos */
+let sbHide = null, sbT = 0, sbObs = null;
+function sbSet(hide) {
+  if (sbHide === hide) return; sbHide = hide;
+  try { const fo = API.FO && API.FO(); if (fo && fo.immersive) fo.immersive({ hide }).catch(() => {}); } catch (e) {}
+}
+function sbSync() {
+  clearTimeout(sbT);
+  if (!el) return;
+  const on = el.classList.contains('on');
+  /* la barra de acciones de selección y la imagen a pantalla completa NO sacan la barra de estado:
+     hacerlo redimensiona la ventana y el texto se recolocaría en mitad de la selección */
+  const busyUi = el.classList.contains('ui') || panelEl.classList.contains('on') || menuEl.classList.contains('on');
+  if (!on || P.sbar !== 'hide') { sbSet(false); return; }
+  if (busyUi) { sbSet(false); return; }
+  if (sbHide) return;
+  sbT = setTimeout(() => { if (el.classList.contains('on') && P.sbar === 'hide' && !el.classList.contains('ui') && !panelEl.classList.contains('on') && !menuEl.classList.contains('on')) sbSet(true); }, 2500);
+
+}
+function sbWatch() {
+  if (sbObs) return;
+  sbObs = new MutationObserver(sbSync);
+  [el, panelEl, menuEl].forEach(x => x && sbObs.observe(x, { attributes: true, attributeFilter: ['class'] }));
+  sbSync();
 }
 function orientBack() {
   if (!orientSet) return;
@@ -1845,6 +2244,8 @@ const FONTS = {
 const FONT_LB = { serif: 'Georgia', book: 'Noto Serif', sans: 'Roboto', light: 'Roboto Light', cond: 'Roboto Condensed', mono: 'Courier New', casual: 'Casual' };
 const FGS = ['', '#111111', '#3a3a3a', '#4b3621', '#ffffff', '#e8e4dc', '#bdbdbd', '#e0c27a', '#a8c7a0', '#9db8d9', '#c9a6e3'];
 function setPanel() {
+  /* al cerrar los ajustes se vuelve a la misma frase donde estabas */
+  let pp = null; try { const o = P.mode === 'page' && bk ? (curOff != null ? curOff : anchorOff()) : null; pp = o != null && o >= 0 ? { si, o } : null; } catch (e) {}
   const seg = (name, opts, val) => `<div class="lx-seg">${opts.map(([v, lb]) =>
     `<button type="button" data-set="${name}" data-v="${v}" aria-pressed="${String(val) === String(v)}">${esc(lb)}</button>`).join('')}</div>`;
   panel(`<div class="lx-phead"><button type="button" class="lx-ico" data-x="pclose">${I.back}</button><b>${esc(t('lxAa'))}</b></div>
@@ -1876,8 +2277,10 @@ function setPanel() {
       <div class="lx-row"><span>${esc(T('lxMode'))}</span>${seg('mode',[['page',T('lxModePage')],['scroll',T('lxModeScroll')]],P.mode)}</div>
       <div class="lx-row"><span>${esc(T('lxParas'))}</span>${seg('paras',[['indent',T('parInd')],['spaced',T('parSp')]],P.paras === 'spaced' ? 'spaced' : 'indent')}</div>
       <div class="lx-row" id="lxColsRow"${P.mode === 'page' ? '' : ' hidden'}><span>${esc(T('lxCols'))}</span>${seg('cols',[['2',T('colsTwo')],['1',T('colsOne')]],String(P.cols) === '1' ? 1 : 2)}</div>
+      <div class="lx-row"><span>${esc(T('lxSbar'))}</span>${seg('sbar',[['hide',T('sbHide')],['show',T('sbShow')]],P.sbar)}</div>
       <div class="lx-row" id="lxAnimRow"${P.mode === 'page' ? '' : ' hidden'}><span>${esc(t('lxAnim'))}</span>${seg('anim',[['slide',t('lxAnimSlide')],['curl',T('lxAnimCurl')],['fade',t('lxAnimFade')],['none',t('lxAnimNone')]],P.anim)}</div>
     </div>`);
+  panelPos = pp;
   const bind = (id, out, fn) => {
     const r = $('#' + id, el); if (!r) return;
     r.addEventListener('input', () => { ensureOff(); fn(+r.value); applyPrefs(); $('#' + out, el).textContent = fn.label(+r.value); });
@@ -2619,6 +3022,7 @@ function onTap(e) {
       const cr = $('#lxColsRow', el); if (cr) cr.hidden = P.mode !== 'page';
       relayout(false); gotoFrac(f);
     } else applyPrefs();
+    if (s.dataset.set === 'sbar') { sbHide = null; sbSync(); }
     if (s.dataset.set === 'sch') { const bx = $('#lxSchBox', el); if (bx) bx.hidden = P.sch === 'off'; const tm = $('#lxSchTm', el); if (tm) tm.hidden = P.sch !== 'time'; schTick(true); }
     if (s.dataset.set === 'schTh') schTick(true);
     if (s.dataset.set === 'anim') curlWarm();
@@ -2637,6 +3041,13 @@ function onTap(e) {
   if (rh) { const b = curBook(); b.hl = b.hl.filter(h => h.id !== rh.dataset.rmh); if (!b.hl.length) delete b.hl; try { save(); } catch (e2) {} repaintHl(); return tocPanel('hl'); }
   const sg = e.target.closest('[data-sr]');
   if (sg) { srGo(+sg.dataset.sr, true); return; }
+  const tg = e.target.closest('[data-tg]');
+  if (tg) {
+    const k = +tg.dataset.tg; if (tocOpen.has(k)) tocOpen.delete(k); else tocOpen.add(k);
+    const l = panelEl.querySelector('.lx-plist'), st0 = l ? l.scrollTop : 0;
+    tocPanel('ch'); const l2 = panelEl.querySelector('.lx-plist'); if (l2) l2.scrollTop = st0;
+    return;
+  }
   const g = e.target.closest('[data-go]');
   if (g) {
     let pct = g.dataset.pct != null ? +g.dataset.pct : null;
@@ -2837,6 +3248,7 @@ function close() {
   if (chapDone) chapDone();
   if (moveEl) { moveEl.style.transition = ''; moveEl.style.opacity = ''; }
   orientBack(); brightBack();
+  clearTimeout(sbT); sbSet(false); sbHide = null;
   lockPage(false);
   ttsStop();
   if (bk) { rtMark(true); writePos(); }
@@ -2875,6 +3287,7 @@ async function open(b) {
   loadEl.hidden = false;
   loadEl.textContent = t('lxLoading');
   el.classList.add('on');
+  sbHide = null; sbWatch(); sbSync();
   lockPage(true);
   document.addEventListener('keydown', onKey);
   try { bks[ver] = await openEpub(await FS.get(ver ? b.file2 : b.file)); bk = bks[ver]; }
