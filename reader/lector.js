@@ -13,6 +13,8 @@ const { FS, lib, book, save, t, esc, norm, toast, CFG } = API;
 const $ = (s, r) => (r || document).querySelector(s);
 const SVG = (d, w) => `<svg width="${w || 21}" height="${w || 21}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I = {
+  rl:   SVG('<path d="M15 6l-6 6 6 6"/>', 16),
+  rr:   SVG('<path d="M9 6l6 6-6 6"/>', 16),
   dn:   SVG('<path d="M6 9l6 6 6-6"/>', 18),
   back: SVG('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
   toc:  SVG('<path d="M3 6h11M3 12h11M3 18h11"/><circle cx="19" cy="6" r=".9" fill="currentColor"/><circle cx="19" cy="12" r=".9" fill="currentColor"/><circle cx="19" cy="18" r=".9" fill="currentColor"/>'),
@@ -41,7 +43,7 @@ const X = {
     bmAdd: 'Marcador guardado', bmDel: 'Marcador quitado', bm: 'Marcador',
     more: 'Más', listen: 'Escuchar en voz alta', stopListen: 'Detener la lectura',
     noTts: 'Este teléfono no tiene voz para leer en voz alta',
-    swapHere: 'Cambiar de versión desde aquí', addWidget: 'Añadir widget al escritorio', widgetAsk: 'Confirma en el cuadro de Android para colocarlo', widgetNo: 'Tu pantalla de inicio no permite añadirlo sola. Añade el widget «To be read» desde la lista de widgets y mostrará este libro', widgetBad: 'No se pudo crear el widget', qcard: 'Tarjeta', qMeta: 'Mostrar título y autor', qShare: 'Compartir', qSave: 'Guardar', qSaved: 'Imagen guardada en Descargas', qBad: 'No se pudo crear la imagen', markAs: 'Marcar como…', stUnread: 'Por leer', stReading: 'Leyendo', stRead: 'Leído', stDropped: 'Abandonado', markedAs: x => `Marcado como «${x}»`, lxSbar: 'Barra de estado', sbHide: 'Oculta', sbShow: 'Visible', imgSave: 'Descargar imagen', imgSaved: 'Imagen guardada en Descargas', imgBad: 'No se pudo guardar la imagen', covSave: 'Guardar portada', covSaved: 'Portada guardada en Descargas', covBad: 'No se pudo guardar la portada', lxFg: 'Color de letra', lxFont: 'Tipo de letra', fgAuto: 'Del tema', lxParas: 'Párrafos', parInd: 'Con sangría', parSp: 'Separados', tr: 'Traducir', tabLooks: 'Búsquedas', noLooks: 'Aquí saldrán las palabras y frases que busques en el diccionario o traduzcas.', kD: 'Diccionario', kT: 'Traducción', noTr: 'No hay ninguna app de traducción. Texto copiado', again: 'Buscar otra vez', lxCols: 'Columnas en horizontal', colsTwo: 'Dos', colsOne: 'Una', bright: 'Brillo', brAuto: 'Auto', noDict: 'No hay ninguna app de diccionario. Palabra copiada', about: 'Acerca del documento', share: 'Compartir archivo', pageOf: (a, b) => `${a} de ${b}`, orient: 'Girar pantalla', needApk: 'Esto necesita la última versión de la app (instala el APK nuevo)', shareBad: 'No se pudo compartir el archivo',
+    swapHere: 'Cambiar de versión desde aquí', addWidget: 'Añadir widget al escritorio', widgetAsk: 'Confirma en el cuadro de Android para colocarlo', widgetNo: 'Tu pantalla de inicio no permite añadirlo sola. Añade el widget «To be read» desde la lista de widgets y mostrará este libro', widgetBad: 'No se pudo crear el widget', qcard: 'Tarjeta', qMeta: 'Mostrar título y autor', qShare: 'Compartir', qSave: 'Guardar', qSaved: 'Imagen guardada en Descargas', qBad: 'No se pudo crear la imagen', markAs: 'Marcar como…', stUnread: 'Por leer', stReading: 'Leyendo', stRead: 'Leído', stDropped: 'Abandonado', markedAs: x => `Marcado como «${x}»`, lxSbar: 'Barra de estado', sbHide: 'Oculta', sbShow: 'Visible', qSize: 'Tamaño de letra', qAuto: 'Auto', imgSave: 'Descargar imagen', imgSaved: 'Imagen guardada en Descargas', imgBad: 'No se pudo guardar la imagen', covSave: 'Guardar portada', covSaved: 'Portada guardada en Descargas', covBad: 'No se pudo guardar la portada', lxFg: 'Color de letra', lxFont: 'Tipo de letra', fgAuto: 'Del tema', lxParas: 'Párrafos', parInd: 'Con sangría', parSp: 'Separados', tr: 'Traducir', tabLooks: 'Búsquedas', noLooks: 'Aquí saldrán las palabras y frases que busques en el diccionario o traduzcas.', kD: 'Diccionario', kT: 'Traducción', noTr: 'No hay ninguna app de traducción. Texto copiado', again: 'Buscar otra vez', lxCols: 'Columnas en horizontal', colsTwo: 'Dos', colsOne: 'Una', bright: 'Brillo', brAuto: 'Auto', noDict: 'No hay ninguna app de diccionario. Palabra copiada', about: 'Acerca del documento', share: 'Compartir archivo', pageOf: (a, b) => `${a} de ${b}`, orient: 'Girar pantalla', needApk: 'Esto necesita la última versión de la app (instala el APK nuevo)', shareBad: 'No se pudo compartir el archivo',
     aTitle: 'Título', aAuthor: 'Autor', aPub: 'Editorial', aLang: 'Idioma', aDate: 'Fecha', aId: 'Identificador', aSubj: 'Temas', aDesc: 'Descripción', aRights: 'Derechos', aVer: 'Versión de EPUB', aCh: 'Capítulos', aFile: 'Archivo', aSize: 'Tamaño', aNone: 'Este archivo no trae datos', addVer: 'Añadir otra versión (bilingüe)', delVer: 'Quitar la segunda versión',
     verPrep: 'Preparando las dos versiones…', verAdded: 'Versión añadida. Toca ES/EN para cambiar',
     verBad: 'No pude leer ese epub', verDel: 'Segunda versión quitada', verAsk: 'Elige el mismo libro en otro idioma',
@@ -59,7 +61,7 @@ const X = {
     bmAdd: 'Bookmark saved', bmDel: 'Bookmark removed', bm: 'Bookmark',
     more: 'More', listen: 'Read aloud', stopListen: 'Stop reading',
     noTts: 'This phone has no voice to read aloud',
-    swapHere: 'Switch version from here', addWidget: 'Add widget to home screen', widgetAsk: 'Confirm in the Android dialog to place it', widgetNo: 'Your home screen can’t add it automatically. Add the “To be read” widget from the widget list and it will show this book', widgetBad: 'Couldn’t create the widget', qcard: 'Card', qMeta: 'Show title and author', qShare: 'Share', qSave: 'Save', qSaved: 'Image saved to Downloads', qBad: 'Couldn’t create the image', markAs: 'Mark as…', stUnread: 'To read', stReading: 'Reading', stRead: 'Read', stDropped: 'Dropped', markedAs: x => `Marked as “${x}”`, lxSbar: 'Status bar', sbHide: 'Hidden', sbShow: 'Visible', imgSave: 'Download image', imgSaved: 'Image saved to Downloads', imgBad: 'Couldn’t save the image', covSave: 'Save cover', covSaved: 'Cover saved to Downloads', covBad: 'Couldn’t save the cover', lxFg: 'Text colour', lxFont: 'Font', fgAuto: 'From theme', lxParas: 'Paragraphs', parInd: 'Indented', parSp: 'Spaced', tr: 'Translate', tabLooks: 'Lookups', noLooks: 'Words and phrases you look up in the dictionary or translate will show up here.', kD: 'Dictionary', kT: 'Translation', noTr: 'No translator app found. Text copied', again: 'Look up again', lxCols: 'Columns in landscape', colsTwo: 'Two', colsOne: 'One', bright: 'Brightness', brAuto: 'Auto', noDict: 'No dictionary app found. Word copied', about: 'About document', share: 'Share file', pageOf: (a, b) => `${a} of ${b}`, orient: 'Rotate screen', needApk: 'This needs the latest app version (install the new APK)', shareBad: 'Could not share the file',
+    swapHere: 'Switch version from here', addWidget: 'Add widget to home screen', widgetAsk: 'Confirm in the Android dialog to place it', widgetNo: 'Your home screen can’t add it automatically. Add the “To be read” widget from the widget list and it will show this book', widgetBad: 'Couldn’t create the widget', qcard: 'Card', qMeta: 'Show title and author', qShare: 'Share', qSave: 'Save', qSaved: 'Image saved to Downloads', qBad: 'Couldn’t create the image', markAs: 'Mark as…', stUnread: 'To read', stReading: 'Reading', stRead: 'Read', stDropped: 'Dropped', markedAs: x => `Marked as “${x}”`, lxSbar: 'Status bar', sbHide: 'Hidden', sbShow: 'Visible', qSize: 'Font size', qAuto: 'Auto', imgSave: 'Download image', imgSaved: 'Image saved to Downloads', imgBad: 'Couldn’t save the image', covSave: 'Save cover', covSaved: 'Cover saved to Downloads', covBad: 'Couldn’t save the cover', lxFg: 'Text colour', lxFont: 'Font', fgAuto: 'From theme', lxParas: 'Paragraphs', parInd: 'Indented', parSp: 'Spaced', tr: 'Translate', tabLooks: 'Lookups', noLooks: 'Words and phrases you look up in the dictionary or translate will show up here.', kD: 'Dictionary', kT: 'Translation', noTr: 'No translator app found. Text copied', again: 'Look up again', lxCols: 'Columns in landscape', colsTwo: 'Two', colsOne: 'One', bright: 'Brightness', brAuto: 'Auto', noDict: 'No dictionary app found. Word copied', about: 'About document', share: 'Share file', pageOf: (a, b) => `${a} of ${b}`, orient: 'Rotate screen', needApk: 'This needs the latest app version (install the new APK)', shareBad: 'Could not share the file',
     aTitle: 'Title', aAuthor: 'Author', aPub: 'Publisher', aLang: 'Language', aDate: 'Date', aId: 'Identifier', aSubj: 'Subjects', aDesc: 'Description', aRights: 'Rights', aVer: 'EPUB version', aCh: 'Chapters', aFile: 'File', aSize: 'Size', aNone: 'This file has no data', addVer: 'Add another version (bilingual)', delVer: 'Remove the second version',
     verPrep: 'Preparing both versions…', verAdded: 'Version added. Tap ES/EN to switch',
     verBad: 'Couldn’t read that epub', verDel: 'Second version removed', verAsk: 'Pick the same book in another language',
@@ -393,7 +395,7 @@ function build() {
     /* "deslizar": la página sigue al dedo; al soltar se completa o vuelve */
     if (P.anim === 'slide') {
       if (!sd) {
-        if (busy || curling || Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+        if (busy || curling || Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
         ttsStop(); hideUi();
         if (stk && stk.fin) stDone(stk.ok);
         const d0 = dx < 0 ? 1 : -1, n0 = page + d0;
@@ -412,7 +414,7 @@ function build() {
       return;
     }
     if (!drag) {
-      if (busy || Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      if (busy || Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
       const d = dx < 0 ? 1 : -1, n = page + d;
       if (n < 0 || n >= pages) return;            /* al cambiar de capítulo se usa el gesto normal al soltar */
       ttsStop(); hideUi();
@@ -432,7 +434,7 @@ function build() {
     if (drag) {
       drag = false;
       const g = cg;
-      if (g) { const pr = curlProg(g); curlSettle(pr > 0.2 || (pr > 0.03 && Math.abs(vx) > 0.45 && (vx < 0) === (g.d > 0))); }
+      if (g) { const pr = curlProg(g); curlSettle(pr > 0.1 || (pr > 0.02 && Math.abs(vx) > 0.28 && (vx < 0) === (g.d > 0))); }
       return;
     }
     lpStop();
@@ -443,15 +445,15 @@ function build() {
     if (lateDrag) { lateDrag = false; tapDone = performance.now(); return; }
     if (P.mode === 'scroll') return;
     if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && performance.now() - t0 < 450) { tapDone = performance.now(); tapAt(e.target, tch.clientX, tch.clientY); return; }
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) { dx < 0 ? go(1) : go(-1); }
+    if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy) * 1.3) { dx < 0 ? go(1) : go(-1); }
   }, { passive: true });
   /* suelta la página arrastrada: si pasó de cierta distancia (o fue un gesto rápido) se completa con la animación normal; si no, vuelve */
   function slideEnd(dx, cancel, v) {
     const s = sd; sd = null; if (!s) return;
     if (s.stk) {
       const q = stk; if (!q) return;
-      const fast = Math.abs(v || 0) > 0.4 && Math.abs(q.x) > 12 && (v < 0) === (q.d > 0);
-      const okk = !cancel && (Math.abs(q.x) > s.w * (q.bound ? 0.14 : 0.18) || fast);
+      const fast = Math.abs(v || 0) > 0.22 && Math.abs(q.x) > 8 && (v < 0) === (q.d > 0);
+      const okk = !cancel && (Math.abs(q.x) > Math.min(s.w * 0.1, 56) || fast);
       /* en el borde: se suelta la capa y el cambio de capítulo sigue desde donde quedó, con el vecino ya debajo */
       if (q.bound && okk) { const x = q.x, d = q.d; stDone(false); go(d, false, x); return; }
       stFinish(okk);
@@ -459,8 +461,8 @@ function build() {
     }
     const base = -page * wrapEl.clientWidth, d = dx < 0 ? 1 : -1, n = page + d;
     moveEl.style.transition = '';
-    if (!cancel && n >= 0 && n < pages && (Math.abs(dx) > s.w * 0.18 || (Math.abs(v || 0) > 0.4 && Math.abs(dx) > 12 && (v < 0) === (d > 0)))) { go(d, true); return; }
-    if (!cancel && (n < 0 || n >= pages) && Math.abs(dx) > 48) {
+    if (!cancel && n >= 0 && n < pages && (Math.abs(dx) > Math.min(s.w * 0.1, 56) || (Math.abs(v || 0) > 0.22 && Math.abs(dx) > 8 && (v < 0) === (d > 0)))) { go(d, true); return; }
+    if (!cancel && (n < 0 || n >= pages) && Math.abs(dx) > 32) {
       /* en el borde del capítulo: el cambio de capítulo sigue desde donde quedó la página arrastrada, sin saltos */
       const can = !busy && ((d > 0 && si < bk.spine.length - 1) || (d < 0 && si > 0));
       moveEl.style.transform = `translate3d(${base}px,0,0)`;
@@ -517,7 +519,7 @@ function applyPrefs() {
   c.style.setProperty('--lx-fs', P.fs + 'px');
   c.style.setProperty('--lx-lh', P.lh);
   c.style.setProperty('--lx-pad', P.pad + 'px');
-  c.classList.toggle('lx-sp', P.paras === 'spaced');
+  c.classList.remove('lx-sp');
   c.style.setProperty('--lx-font', FONTS[P.font] || FONTS.serif);
   if (P.fg) c.style.setProperty('--lx-text', P.fg); else c.style.removeProperty('--lx-text');
   dimEl.style.opacity = !nativeBr() && P.bright != null ? (1 - P.bright) * 0.75 : 0;
@@ -763,8 +765,19 @@ function gdone() { wts(); return Math.min(1, (bk.cum[si] + frac() * bk.w[si]) / 
 function pageEst(f) {
   wts();
   const n = chPages();
-  if (n >= 3 || !bk.cpp) bk.cpp = bk.w[si] / n;
-  const total = Math.max(1, Math.round(bk.W / bk.cpp));
+  /* texto por página: media de TODOS los capítulos medidos con esta misma maquetación (letra, márgenes, tamaño de pantalla),
+     no solo del último visto; así el total no baila al cambiar de capítulo */
+  const sig = [P.font, P.size, P.lh, P.pad, P.mode, colsNow, wrapEl.clientWidth, wrapEl.clientHeight].join('|');
+  if (bk.msig !== sig) { bk.msig = sig; bk.meas = {}; bk.cpp = 0; }
+  if (n >= 3) { bk.meas[si] = [bk.w[si], n]; let cw = 0, cn = 0; for (const k in bk.meas) { cw += bk.meas[k][0]; cn += bk.meas[k][1]; } bk.cpp = cw / Math.max(1, cn); }
+  /* mientras no se haya medido ningún capítulo largo, una estimación por la geometría (un capítulo de 1 página medio vacío daría un total absurdo) */
+  let cpp = bk.cpp;
+  if (!cpp) {
+    const cs = getComputedStyle(colEl), fsz = parseFloat(cs.fontSize) || 18, lhp = parseFloat(cs.lineHeight) || fsz * 1.5;
+    const aw = Math.max(100, wrapEl.clientWidth - 2 * (+P.pad || 0)), ah = Math.max(100, wrapEl.clientHeight);
+    cpp = Math.max(200, (aw / (fsz * 0.5)) * Math.floor(ah / lhp) * colsNow * 1.1);
+  }
+  const total = Math.max(1, Math.round(bk.W / cpp));
   return { cur: Math.min(total, Math.round(f * total) + 1), total };
 }
 function paint() {
@@ -1604,7 +1617,7 @@ function selOffsets() {
   const s = pre.toString().length, q = r.toString();
   if (!q.trim()) return null;
   const k = paras().findIndex(p => p.contains(r.startContainer));
-  return { s, e: s + q.length, q: q.replace(/\s+/g, ' ').trim(), k };
+  return { s, e: s + q.length, q: q.replace(/\s+/g, ' ').trim(), k, raw: (sel.toString() || q) };
 }
 function onSelection() {
   if (!el || !el.classList.contains('on') || panelEl.classList.contains('on')) return;
@@ -1768,7 +1781,7 @@ function tocPanel(tab) {
 /* ---------- pantalla de felicitación al terminar un libro ----------
    Sale solo al marcar como leído desde el aviso del final. La valoración y el comentario se guardan al momento. */
 let finCovU = null, finNoteT = 0;
-const fmtDur = sec => { const m = Math.round(sec / 60); if (sec < 30) return T('finLess'); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' ' + T('finHr') + (m % 60 ? ' ' + (m % 60) + ' min' : ''); };
+const fmtDur = sec => { const m = Math.round(sec / 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };   /* h:mm */
 function finStars(v) {
   let h = '';
   for (let i = 0; i < 5; i++) {
@@ -1850,10 +1863,16 @@ function drawQuote(cv, q) {
   c.textBaseline = 'alphabetic'; c.textAlign = 'left';
   c.fillStyle = s.ac; c.font = `bold 230px ${fam}`; c.fillText('\u201C', pad - 10, pad + 200);
   const top = 340, bottom = H - (q.meta ? 330 : 150), maxW = W - pad * 2, areaH = bottom - top;
-  let size = 68, lines;
-  for (; size >= 32; size -= 2) {
-    c.font = `${size}px ${fam}`; lines = qWrap(c, q.text, maxW);
-    if (lines.length * size * 1.4 <= areaH) break;
+  /* se respetan los saltos de línea del texto; cada línea se ajusta al ancho por separado */
+  const wrapAll = () => q.text.split('\n').flatMap(pr => qWrap(c, pr, maxW));
+  let size = q.size || 68, lines;
+  if (q.size) { c.font = `${size}px ${fam}`; lines = wrapAll(); }
+  else {
+    for (; size >= 32; size -= 2) {
+      c.font = `${size}px ${fam}`; lines = wrapAll();
+      if (lines.length * size * 1.4 <= areaH) break;
+    }
+    q.auto = size;
   }
   const fit = Math.max(1, Math.floor(areaH / (size * 1.4)));
   if (lines.length > fit) { lines = lines.slice(0, fit); let l = lines[fit - 1]; while (l.length > 1 && c.measureText(l + '\u2026').width > maxW) l = l.slice(0, -1); lines[fit - 1] = l.replace(/[ ,;:.]+$/, '') + '\u2026'; }
@@ -1869,17 +1888,21 @@ function drawQuote(cv, q) {
 }
 function quotePanel(text) {
   const b = curBook() || {};
-  qc = { text: text.replace(/\s+/g, ' ').trim().slice(0, 700), sty: 'plum', meta: true, title: b.title || '', author: b.author || '' };
+  qc = { text: text.split(/\n+/).map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n').slice(0, 700), sty: 'plum', meta: true, size: 0, auto: 68, title: b.title || '', author: b.author || '' };
   if (!qc.text) return;
   const sw = k => { const a = QSTY[k].bg; return Array.isArray(a) ? `linear-gradient(135deg,${a[0]},${a[1]})` : a; };
   panel(`<div class="lx-phead"><button type="button" class="lx-ico" data-x="pclose">${I.back}</button><b>${esc(T('qcard'))}</b></div>
     <div class="lx-qc">
       <div class="lx-qprev"><canvas id="lxQc"></canvas></div>
       <div class="lx-qsty">${Object.keys(QSTY).map(k => `<button type="button" data-x="qs-${k}" aria-pressed="${k === qc.sty}" aria-label="${k}" style="background:${sw(k)}"></button>`).join('')}</div>
+      <div class="lx-row lx-qsz"><span>${esc(T('qSize'))}</span>${rng('lxQz', 'lxQzV', 28, 90, 2, '68', '')}<button type="button" class="lx-dbtn" data-x="qauto">${esc(T('qAuto'))}</button></div>
       <label class="lx-qmeta"><input type="checkbox" id="lxQm" checked> ${esc(T('qMeta'))}</label>
       <div class="lx-qact"><button type="button" class="lx-dbtn pri" data-x="qshare">${esc(T('qShare'))}</button><button type="button" class="lx-dbtn" data-x="qsave">${esc(T('qSave'))}</button></div>
     </div>`);
   const cv = $('#lxQc', el); drawQuote(cv, qc);
+  const qz = $('#lxQz', el), qzv = $('#lxQzV', el);
+  qz.value = qc.auto; qzv.textContent = qc.auto;
+  qz.addEventListener('input', () => { qc.size = +qz.value; qzv.textContent = qz.value; drawQuote(cv, qc); });
   $('#lxQm', el).addEventListener('change', e => { qc.meta = e.target.checked; drawQuote(cv, qc); });
 }
 const qBlob = () => new Promise((ok, ko) => { const cv = $('#lxQc', el); if (!cv) return ko(new Error('x')); cv.toBlob(b => b ? ok(b) : ko(new Error('x')), 'image/png'); });
@@ -2243,6 +2266,8 @@ const FONTS = {
 };
 const FONT_LB = { serif: 'Georgia', book: 'Noto Serif', sans: 'Roboto', light: 'Roboto Light', cond: 'Roboto Condensed', mono: 'Courier New', casual: 'Casual' };
 const FGS = ['', '#111111', '#3a3a3a', '#4b3621', '#ffffff', '#e8e4dc', '#bdbdbd', '#e0c27a', '#a8c7a0', '#9db8d9', '#c9a6e3'];
+/* deslizador con botones < > en los extremos: suben o bajan un paso sin arrastrar */
+const rng = (id, out, min, max, step, val, label) => `<div class="lx-range"><button type="button" class="lx-rb" data-rs="${id}" data-dir="-1" aria-label="−">${I.rl}</button><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><button type="button" class="lx-rb" data-rs="${id}" data-dir="1" aria-label="+">${I.rr}</button><b id="${out}">${label}</b></div>`;
 function setPanel() {
   /* al cerrar los ajustes se vuelve a la misma frase donde estabas */
   let pp = null; try { const o = P.mode === 'page' && bk ? (curOff != null ? curOff : anchorOff()) : null; pp = o != null && o >= 0 ? { si, o } : null; } catch (e) {}
@@ -2250,6 +2275,16 @@ function setPanel() {
     `<button type="button" data-set="${name}" data-v="${v}" aria-pressed="${String(val) === String(v)}">${esc(lb)}</button>`).join('')}</div>`;
   panel(`<div class="lx-phead"><button type="button" class="lx-ico" data-x="pclose">${I.back}</button><b>${esc(t('lxAa'))}</b></div>
     <div class="lx-set">
+      <div class="lx-row"><span>${esc(T('schT'))}</span>${seg('sch',[['off',T('schOff')],['sys',T('schSys')],['time',T('schTime')]],P.sch)}</div>
+      <div id="lxSchBox"${P.sch === 'off' ? ' hidden' : ''}>
+        <div class="lx-row" id="lxSchTm"${P.sch === 'time' ? '' : ' hidden'}><span>${esc(T('schFrom'))}</span><div class="lx-tm"><input type="time" id="lxSchA" value="${esc(P.schA)}"><i>→</i><input type="time" id="lxSchB" value="${esc(P.schB)}"></div></div>
+        <div class="lx-row"><span>${esc(T('schNight'))}</span><div class="lx-th">
+          ${[['dark','#20202a','#ddd9e4'],['amoled','#000','#cfcbd6'],['sepia','#f3e9d6','#3b3222']]
+            .map(([v,bg,fg])=>`<button type="button" data-set="schTh" data-v="${v}" aria-pressed="${P.schTh===v}" style="background:${bg};color:${fg}">Aa</button>`).join('')}
+        </div></div>
+        <div class="lx-row"><span>${esc(T('schBr'))}</span>${rng('lxSchBr','lxSchBrV',0,100,5,`${P.schBr}`,`${P.schBr > 0 ? P.schBr + '%' : esc(T('schNoBr'))}`)}</div>
+        <p class="lx-note" style="margin:2px 0 6px">${esc(T('schHint'))}</p>
+      </div>
       <div class="lx-row"><span>${esc(t('lxTheme'))}</span><div class="lx-th">
         ${[['light','#fdfcfa','#22202b'],['sepia','#f3e9d6','#3b3222'],['dark','#20202a','#ddd9e4'],['amoled','#000','#cfcbd6']]
           .map(([v,bg,fg])=>`<button type="button" data-set="theme" data-v="${v}" aria-pressed="${P.theme===v}" style="background:${bg};color:${fg}">Aa</button>`).join('')}
@@ -2260,24 +2295,13 @@ function setPanel() {
       <div class="lx-row"><span>${esc(T('lxFg'))}</span><div class="lx-fgs">
         ${FGS.map(c => `<button type="button" data-set="fg" data-v="${c}" aria-pressed="${(P.fg || '') === c}" aria-label="${esc(c || T('fgAuto'))}" class="${c ? '' : 'auto'}" ${c ? `style="background:${c}"` : ''}>${c ? '' : 'A'}</button>`).join('')}
       </div></div>
-      <div class="lx-row"><span>${esc(t('lxSize'))}</span><div class="lx-range"><input type="range" id="lxFs" min="13" max="30" step="1" value="${P.fs}"><b id="lxFsV">${P.fs}</b></div></div>
-      <div class="lx-row"><span>${esc(t('lxLine'))}</span><div class="lx-range"><input type="range" id="lxLh" min="12" max="22" step="1" value="${Math.round(P.lh*10)}"><b id="lxLhV">${P.lh.toFixed(1)}</b></div></div>
-      <div class="lx-row"><span>${esc(t('lxMargin'))}</span><div class="lx-range"><input type="range" id="lxPd" min="10" max="46" step="2" value="${P.pad}"><b id="lxPdV">${P.pad}</b></div></div>
-      <div class="lx-row"><span>${esc(T('bright'))}</span><div class="lx-range"><input type="range" id="lxBrR" min="2" max="100" step="1" value="${Math.round((P.bright != null ? P.bright : (curBright != null ? curBright : 0.5)) * 100)}"><b id="lxBrV">${P.bright == null ? esc(T('brAuto')) : Math.round(P.bright * 100) + '%'}</b></div></div>
-      <div class="lx-row"><span>${esc(T('schT'))}</span>${seg('sch',[['off',T('schOff')],['sys',T('schSys')],['time',T('schTime')]],P.sch)}</div>
-      <div id="lxSchBox"${P.sch === 'off' ? ' hidden' : ''}>
-        <div class="lx-row" id="lxSchTm"${P.sch === 'time' ? '' : ' hidden'}><span>${esc(T('schFrom'))}</span><div class="lx-tm"><input type="time" id="lxSchA" value="${esc(P.schA)}"><i>→</i><input type="time" id="lxSchB" value="${esc(P.schB)}"></div></div>
-        <div class="lx-row"><span>${esc(T('schNight'))}</span><div class="lx-th">
-          ${[['dark','#20202a','#ddd9e4'],['amoled','#000','#cfcbd6'],['sepia','#f3e9d6','#3b3222']]
-            .map(([v,bg,fg])=>`<button type="button" data-set="schTh" data-v="${v}" aria-pressed="${P.schTh===v}" style="background:${bg};color:${fg}">Aa</button>`).join('')}
-        </div></div>
-        <div class="lx-row"><span>${esc(T('schBr'))}</span><div class="lx-range"><input type="range" id="lxSchBr" min="0" max="100" step="5" value="${P.schBr}"><b id="lxSchBrV">${P.schBr > 0 ? P.schBr + '%' : esc(T('schNoBr'))}</b></div></div>
-        <p class="lx-note" style="margin:2px 0 6px">${esc(T('schHint'))}</p>
-      </div>
-      <div class="lx-row"><span>${esc(T('lxMode'))}</span>${seg('mode',[['page',T('lxModePage')],['scroll',T('lxModeScroll')]],P.mode)}</div>
-      <div class="lx-row"><span>${esc(T('lxParas'))}</span>${seg('paras',[['indent',T('parInd')],['spaced',T('parSp')]],P.paras === 'spaced' ? 'spaced' : 'indent')}</div>
+      <div class="lx-row"><span>${esc(t('lxSize'))}</span>${rng('lxFs','lxFsV',13,30,1,`${P.fs}`,`${P.fs}`)}</div>
+      <div class="lx-row"><span>${esc(t('lxLine'))}</span>${rng('lxLh','lxLhV',12,22,1,`${Math.round(P.lh*10)}`,`${P.lh.toFixed(1)}`)}</div>
+      <div class="lx-row"><span>${esc(t('lxMargin'))}</span>${rng('lxPd','lxPdV',10,46,2,`${P.pad}`,`${P.pad}`)}</div>
+      <div class="lx-row"><span>${esc(T('bright'))}</span>${rng('lxBrR','lxBrV',2,100,1,`${Math.round((P.bright != null ? P.bright : (curBright != null ? curBright : 0.5)) * 100)}`,`${P.bright == null ? esc(T('brAuto')) : Math.round(P.bright * 100) + '%'}`)}</div>
       <div class="lx-row" id="lxColsRow"${P.mode === 'page' ? '' : ' hidden'}><span>${esc(T('lxCols'))}</span>${seg('cols',[['2',T('colsTwo')],['1',T('colsOne')]],String(P.cols) === '1' ? 1 : 2)}</div>
       <div class="lx-row"><span>${esc(T('lxSbar'))}</span>${seg('sbar',[['hide',T('sbHide')],['show',T('sbShow')]],P.sbar)}</div>
+      <div class="lx-row"><span>${esc(T('lxMode'))}</span>${seg('mode',[['page',T('lxModePage')],['scroll',T('lxModeScroll')]],P.mode)}</div>
       <div class="lx-row" id="lxAnimRow"${P.mode === 'page' ? '' : ' hidden'}><span>${esc(t('lxAnim'))}</span>${seg('anim',[['slide',t('lxAnimSlide')],['curl',T('lxAnimCurl')],['fade',t('lxAnimFade')],['none',t('lxAnimNone')]],P.anim)}</div>
     </div>`);
   panelPos = pp;
@@ -2312,8 +2336,8 @@ function menu() {
   items.push(b && b.file2 ? ['delver', T('delVer')] : ['addver', T('addVer')]);
   items.push(['widget', T('addWidget')]);
   items.push(['mark', T('markAs') + ' ' + I.chev]);
-  items.push(['about', T('about')]);
   items.push(['share', T('share')]);
+  items.push(['about', T('about')]);
   m.innerHTML = items.map(([a, lb]) => a === 'mark' ? `<button type="button" class="lx-mk" data-x="m-mark"><span>${esc(T('markAs'))}</span>${I.chev}</button>` : `<button type="button" data-x="m-${a}">${esc(lb)}</button>`).join('');
   m.classList.add('on');
 }
@@ -3011,6 +3035,13 @@ async function delVersion() {
 
 /* ---------- interacción ---------- */
 function onTap(e) {
+  const rb = e.target.closest('[data-rs]');
+  if (rb) {
+    const r = $('#' + rb.dataset.rs, el); if (!r) return;
+    const stp = +r.step || 1, v = Math.max(+r.min, Math.min(+r.max, (+r.value) + stp * (+rb.dataset.dir)));
+    if (v !== +r.value) { r.value = v; r.dispatchEvent(new Event('input')); r.dispatchEvent(new Event('change')); }
+    return;
+  }
   const s = e.target.closest('[data-set]');
   if (s) {
     P[s.dataset.set] = s.dataset.v;
@@ -3093,12 +3124,18 @@ function onTap(e) {
     case 'm-mark': hideMenu(); return setTimeout(markMenu, 130);
     case 'm-widget': hideMenu(); return addWidget();
     case 'covsave': return saveCover();
+    case 'qauto': { qc.size = 0; const cv = $('#lxQc', el); drawQuote(cv, qc); const z = $('#lxQz', el); if (z) { z.value = qc.auto; $('#lxQzV', el).textContent = qc.auto; } return; }
     case 'qshare': return quoteOut(true);
     case 'qsave': return quoteOut(false);
     case 'qcard': {
-      let tx = selInfo ? selInfo.q : '';
-      if (!tx && hlEdit) tx = (colEl.textContent || '').slice(hlEdit.s, hlEdit.e) || hlEdit.q || '';
-      const sl = getSelection(); if (sl) sl.removeAllRanges();
+      let tx = selInfo ? (selInfo.raw || selInfo.q) : '';
+      const sl = getSelection();
+      /* un subrayado guardado: se vuelve a seleccionar su texto para conservar los saltos de línea */
+      if (!tx && hlEdit) {
+        try { const rg = srRange(hlEdit.s, hlEdit.e); if (rg && sl) { sl.removeAllRanges(); sl.addRange(rg); tx = sl.toString(); } } catch (e2) {}
+        if (!tx.trim()) tx = (colEl.textContent || '').slice(hlEdit.s, hlEdit.e) || hlEdit.q || '';
+      }
+      if (sl) sl.removeAllRanges();
       selInfo = null; hideDock();
       return quotePanel(tx);
     }

@@ -397,3 +397,12 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
 .lx-tg.open svg{transform:rotate(180deg)}
 .lx-lv1 .lx-item{padding-left:34px}.lx-lv2 .lx-item{padding-left:52px}.lx-lv3 .lx-item{padding-left:70px}
 .lx-lv1 .lx-item,.lx-lv2 .lx-item,.lx-lv3 .lx-item{font-size:.95em}
+
+.lx-range{display:flex;align-items:center;gap:4px}
+.lx-range input[type=range]{flex:1;min-width:0}
+.lx-rb{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--lx-sel);color:var(--lx-fg);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.lx-rb:active{background:var(--lx-line)}
+.lx-col :is(h1,h2,h3,h4,h5,h6){text-align:left;hyphens:manual;-webkit-hyphens:manual}
+
+.lx-qsz{flex-wrap:wrap}
+.lx-qsz .lx-range{flex:1 1 100%}
