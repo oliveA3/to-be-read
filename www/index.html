@@ -537,7 +537,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const KEY='por-leer-v2',SKEY='por-leer-ajustes';
 /* Versión semántica MAYOR.MENOR.PARCHE · BUILD = versionCode de Android (sube +1 en cada actualización) */
-const VERSION='0.19.47',BUILD=148;
+const VERSION='0.19.59',BUILD=160;
 /* App instalada (Capacitor): plugins nativos para compartir, guardar archivos y botón atrás */
 const CAP=(()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()?C.Plugins:null}catch(e){return null}})();
 async function nativeShareFile(name,text){
@@ -1300,6 +1300,21 @@ const FS=(()=>{
       const size=+r.size||0;
       return {file:{name:ref.name,size,rf:FS.range(ref,size),fallback:size&&size<=MAXMETA?async()=>new File([await FS.get(ref)],ref.name,{type}):null},ref};
     },
+    /* tamaño del archivo enlazado: el que se sepa o, si el sistema no lo dio, averiguado leyendo 1 byte en
+       distintos sitios (unas 30 lecturas mínimas). Se recuerda (lo comparte el lector) para no repetirlo. */
+    async size(ref){
+      if(!ref||!ref.uri)return 0;if(+ref.size>0)return +ref.size;
+      const fo=FO();if(!fo||!fo.readRange)return 0;
+      let m={};try{m=JSON.parse(localStorage.getItem('tbr-fsz')||'{}')||{}}catch(e){}
+      if(+m[ref.uri]>0)return +m[ref.uri];
+      const has=async o=>{try{return !!(await fo.readRange({uri:ref.uri,offset:o,length:1})).data}catch(e){throw new Error(/not_found|permission|security/i.test(why(e))?'gone':'fail')}};
+      if(!(await has(0)))return 0;
+      let lo=0,hi=1<<20;
+      while(await has(hi)){lo=hi;hi*=2;if(hi>4294967296)return 0}
+      while(hi-lo>1){const mid=Math.floor((lo+hi)/2);if(await has(mid))lo=mid;else hi=mid}
+      try{m[ref.uri]=lo+1;const k=Object.keys(m);if(k.length>300)delete m[k[0]];localStorage.setItem('tbr-fsz',JSON.stringify(m))}catch(e){}
+      return lo+1;
+    },
     /* lectura por trozos: solo se piden al sistema los bytes que hacen falta (nunca el archivo entero) */
     range(ref,size){
       const fo=FO();
@@ -1529,6 +1544,8 @@ const akey=s=>skey(s).split(' ').filter(Boolean).sort().join(' ');
 let SCAN=null;
 /* lee los datos de un .epub: por trozos (lo normal) y, si el proveedor no da el tamaño, leyéndolo entero */
 async function scanRead(ref,size,light){
+  /* sin tamaño se averigua: leer un epub grande entero congelaba la app */
+  if(!(size>0)&&ref&&ref.uri){try{size=await FS.size(ref)}catch(e){if(e&&e.message==='gone')return null}}
   if(size>0){try{return await readEpub({rf:FS.range(ref,size)},light)}catch(e){}}
   if(size&&size>MAXMETA)return null;
   try{const blob=await FS.get(ref);return await readEpub(new File([blob],ref.name,{type:ref.type}),light)}catch(e){}
@@ -2404,9 +2421,10 @@ function bookForm(b,pre){
         applyMeta(meta,f.name,false);fillSaga(meta.sagaName,meta.sagaOrder);paintFile();fileCovSync();toast(t('fileLoaded'))});return}
     if(k==='rm'){if(d.file){removed.push(d.file);d.file=null;paintFile();fileCovSync()}return}
     if(k==='open'){try{await FS.open(d.file)}catch(err){const m=String(err&&err.message);toast(t(m==='noapp'?'fileNoApp':m==='gone'?'fileGone':'fileFail'))}return}
-    if(k==='load'){try{toast(t('reading'));const blob=await FS.get(d.file);const isPdf=/\.pdf$/i.test(d.file.name);
+    if(k==='load'){try{toast(t('reading'));const isPdf=/\.pdf$/i.test(d.file.name);
         const base=d.file.name.replace(/\.\w+$/,'').replace(/[_]+/g,' ');
-        const meta=await readMetaSafe(()=>isPdf?readPdf(blob):readEpub(blob),base);
+        /* epub: por trozos (un libro de 60 MB no se carga entero); pdf: como antes */
+        const meta=await readMetaSafe(async()=>{if(!isPdf){const m=await scanRead(d.file,0,false);if(m)return m;throw new Error('gone')}return readPdf(await FS.get(d.file))},base);
         applyMeta(meta,d.file.name,true);fillSaga(meta.sagaName,meta.sagaOrder);toast(t('fileLoaded'))}
       catch(err){toast(String(err&&err.message)==='gone'?t('fileGone'):t('fileNoRead'))}}
   };
@@ -3011,7 +3029,8 @@ function statsForm(){
     const wk=last.reduce((a,x)=>a+x.s,0),mx=Math.max(1,...last.map(x=>x.s));
     /* últimos libros ABIERTOS: los de la última fecha con tiempo de lectura registrado (no los terminados) */
     const lastDay=b=>{let m='';if(b.rt)for(const k in b.rt)if((+b.rt[k]||0)>0&&k>m)m=k;return m};
-    const lr=B.filter(b=>lastDay(b)).sort((a,z)=>(lastDay(z)<lastDay(a)?-1:lastDay(z)>lastDay(a)?1:0)||rtSum(z)-rtSum(a)).slice(0,3);
+    /* se calcula una vez por libro (dentro del orden se repetía miles de veces con bibliotecas grandes) */
+    const lr=B.map(b=>({b,d:lastDay(b)})).filter(x=>x.d).map(x=>(x.s=rtSum(x.b),x)).sort((a,z)=>(z.d<a.d?-1:z.d>a.d?1:0)||z.s-a.s).slice(0,3).map(x=>x.b);
     return `<div class="tiles" style="grid-template-columns:repeat(3,1fr)">
         <div class="tile"><b>${fmtT(last[6].s)}</b><span>${t('rtToday')}</span></div>
         <div class="tile"><b>${fmtT(wk)}</b><span>${t('rtWeek')}</span></div>
@@ -3050,7 +3069,11 @@ function statsForm(){
 
 /* copia de seguridad .json (en el teléfono: hoja de compartir; en el navegador: descarga) */
 async function exportBackup(){
-  const json=JSON.stringify({app:'por-leer',version:VERSION,build:BUILD,date:new Date().toISOString(),settings:CFG,data:S},null,1);
+  /* lo último que guardó el lector (progreso, subrayados…) se aplica antes de copiar */
+  try{rdrSaveNow();rdrPatchApply()}catch(e){}
+  /* ajustes del lector (tema, letra, márgenes…); el brillo es del aparato y no se copia */
+  let rd=null;try{rd=JSON.parse(localStorage.getItem('por-leer-lector')||'null');if(rd&&typeof rd==='object')delete rd.bright;else rd=null}catch(e){rd=null}
+  const json=JSON.stringify({app:'por-leer',version:VERSION,build:BUILD,date:new Date().toISOString(),settings:CFG,reader:rd||undefined,data:S},null,1);
   const name=`to-be-read-${new Date().toISOString().slice(0,10)}.json`;
   if(CAP){
     try{await nativeSaveDownload(name,json,'application/json');toast(t('exported'));return}catch(e){}
@@ -3161,7 +3184,7 @@ function settingsForm(){
   $('#sexp').onclick=exportBackup;
   armDelete($('#simp'),()=>{const fi=$('#jsonfile');fi.onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
     try{const j=JSON.parse(await f.text()),d=j.data||j;if(!Array.isArray(d.books)||!Array.isArray(d.sagas))throw 0;
-      S=migrate({books:d.books,sagas:d.sagas,universes:d.universes,gcolors:d.gcolors});if(j.settings&&typeof j.settings==='object'){CFG=Object.assign({},DEF,j.settings);if(j.settings.sortReading===undefined&&j.settings.sortPend!==undefined)CFG.sortReading=j.settings.sortPend;cfgFix(CFG);applyCfg()}ui.open={};render();closeView();toast(t('imported'))}catch(err){toast(t('badBackup'))}};fi.click()},null,t('impSure'));
+      S=migrate({books:d.books,sagas:d.sagas,universes:d.universes,gcolors:d.gcolors});if(j.settings&&typeof j.settings==='object'){CFG=Object.assign({},DEF,j.settings);if(j.settings.sortReading===undefined&&j.settings.sortPend!==undefined)CFG.sortReading=j.settings.sortPend;cfgFix(CFG);applyCfg()}if(j.reader&&typeof j.reader==='object'&&!Array.isArray(j.reader)){try{const o=Object.assign({},j.reader);delete o.bright;const cur=JSON.parse(localStorage.getItem('por-leer-lector')||'{}');if(cur&&cur.bright!=null)o.bright=cur.bright;localStorage.setItem('por-leer-lector',JSON.stringify(o))}catch(e){}}ui.open={};render();closeView();toast(t('imported'))}catch(err){toast(t('badBackup'))}};fi.click()},null,t('impSure'));
   rdrWire();
   $('#spg').onclick=()=>pagesForm(true);
   $('#sscan').onclick=()=>{cfgSnap=null;saveCfg();scanStart()};
@@ -3367,7 +3390,10 @@ async function rangeZip(rf){
 /* light = solo los datos de texto (sin portada): es lo que usa el escaneo de carpeta, que lee muchos archivos */
 async function readEpub(file,light){
   await lib('lib/jszip.min.js');
-  const zip=file.rf?await rangeZip(file.rf):await JSZip.loadAsync(file);
+  /* un archivo ya en memoria también se lee por trozos: JSZip lo recorrería entero (lento con libros grandes) */
+  let zip=null;
+  if(file.rf)zip=await rangeZip(file.rf);
+  else{try{zip=await rangeZip({size:file.size,async read(o,l){return new Uint8Array(await file.slice(o,o+l).arrayBuffer())}})}catch(e){zip=await JSZip.loadAsync(file)}}
   const P=new DOMParser();
   const cx=P.parseFromString(await zip.file('META-INF/container.xml').async('string'),'application/xml');
   const opfPath=cx.querySelector('rootfile').getAttribute('full-path');

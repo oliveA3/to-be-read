@@ -53,6 +53,12 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
   background:var(--lx-ac);will-change:transform}
 .lx.ui .lx-trk b{width:18px;height:18px;margin:-9px 0 0 -9px;box-shadow:0 1px 6px rgba(0,0,0,.3)}
 
+.lx-trk2{display:none}
+.lx.lx-chb.ui .lx-trk2{display:block}
+.lx.ui .lx-trk2{height:34px;touch-action:none;cursor:pointer}
+.lx-trk2 .lx-segs i{left:0;width:100%}
+.lx.ui .lx-trk2::before{display:none}
+
 /* zona de texto: columnas del ancho de la pantalla, se avanza moviendo el carro */
 .lx-wrap{flex:1;position:relative;overflow:hidden;contain:strict;touch-action:none}
 .lx-move{position:absolute;inset:0;backface-visibility:hidden}
@@ -173,10 +179,13 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
   font-family:var(--lx-ui);font-size:13.5px;color:var(--lx-fg);
   opacity:0;transform:translate3d(0,10px,0);visibility:hidden;transition:opacity .15s,transform .15s,visibility 0s .15s}
 .lx-dock.on{opacity:1;transform:none;visibility:visible;transition:opacity .15s,transform .15s}
+.lx-dock.lx-dtop{bottom:auto;top:calc(14px + min(env(safe-area-inset-top,0px),24px))}
+.lx-dock.lx-dtop:not(.on){transform:translate3d(0,-10px,0)}
 .lx-dlbl{flex:1 0 100%;text-align:center;color:var(--lx-soft);font-size:12px}
 .lx-dbtn{min-height:34px;padding:0 12px;border:1px solid var(--lx-line);border-radius:10px;background:transparent;color:var(--lx-fg);font:inherit;cursor:pointer}
 .lx-dbtn:active{background:var(--lx-sel)}
 .lx-dbtn.ico{width:42px;padding:0;display:flex;align-items:center;justify-content:center}
+.lx-dbtn.lx-selx{background:var(--lx-ac);border-color:var(--lx-ac);color:var(--lx-on,#fff)}
 .lx-dbtn.pri{background:var(--lx-fg);color:var(--lx-bg);border-color:var(--lx-fg)}
 .lx-dx{padding:0 8px}
 .lx-cols{display:flex;gap:8px;padding-right:4px}

@@ -43,7 +43,7 @@ const X = {
     bmAdd: 'Marcador guardado', bmDel: 'Marcador quitado', bm: 'Marcador',
     more: 'Más', listen: 'Escuchar en voz alta', stopListen: 'Detener la lectura',
     noTts: 'Este teléfono no tiene voz para leer en voz alta',
-    swapHere: 'Cambiar de versión desde aquí', addWidget: 'Añadir widget al escritorio', widgetAsk: 'Confirma en el cuadro de Android para colocarlo', widgetNo: 'Tu pantalla de inicio no permite añadirlo sola. Añade el widget «To be read» desde la lista de widgets y mostrará este libro', widgetBad: 'No se pudo crear el widget', qcard: 'Tarjeta', qMeta: 'Mostrar título y autor', qShare: 'Compartir', qSave: 'Guardar', qSaved: 'Imagen guardada en Descargas', qBad: 'No se pudo crear la imagen', markAs: 'Marcar como…', stUnread: 'Por leer', stReading: 'Leyendo', stRead: 'Leído', stDropped: 'Abandonado', markedAs: x => `Marcado como «${x}»`, lxSbar: 'Barra de estado', sbHide: 'Oculta', sbShow: 'Visible', qSize: 'Tamaño de letra', qAuto: 'Auto', imgSave: 'Descargar imagen', imgSaved: 'Imagen guardada en Descargas', imgBad: 'No se pudo guardar la imagen', covSave: 'Guardar portada', covSaved: 'Portada guardada en Descargas', covBad: 'No se pudo guardar la portada', lxFg: 'Color de letra', lxFont: 'Tipo de letra', fgAuto: 'Del tema', lxParas: 'Párrafos', parInd: 'Con sangría', parSp: 'Separados', tr: 'Traducir', tabLooks: 'Búsquedas', noLooks: 'Aquí saldrán las palabras y frases que busques en el diccionario o traduzcas.', kD: 'Diccionario', kT: 'Traducción', noTr: 'No hay ninguna app de traducción. Texto copiado', again: 'Buscar otra vez', lxCols: 'Columnas en horizontal', colsTwo: 'Dos', colsOne: 'Una', bright: 'Brillo', brAuto: 'Auto', noDict: 'No hay ninguna app de diccionario. Palabra copiada', about: 'Acerca del documento', share: 'Compartir archivo', pageOf: (a, b) => `${a} de ${b}`, orient: 'Girar pantalla', needApk: 'Esto necesita la última versión de la app (instala el APK nuevo)', shareBad: 'No se pudo compartir el archivo',
+    swapHere: 'Cambiar de versión desde aquí', selNext: 'Seguir seleccionando en la página siguiente', selPrev: 'Seguir seleccionando en la página anterior', addWidget: 'Añadir widget al escritorio', widgetAsk: 'Confirma en el cuadro de Android para colocarlo', widgetNo: 'Tu pantalla de inicio no permite añadirlo sola. Añade el widget «To be read» desde la lista de widgets y mostrará este libro', widgetBad: 'No se pudo crear el widget', qcard: 'Tarjeta', qMeta: 'Mostrar título y autor', qShare: 'Compartir', qSave: 'Guardar', qSaved: 'Imagen guardada en Descargas', qBad: 'No se pudo crear la imagen', markAs: 'Marcar como…', stUnread: 'Por leer', stReading: 'Leyendo', stRead: 'Leído', stDropped: 'Abandonado', markedAs: x => `Marcado como «${x}»`, lxSbar: 'Barra de estado', sbHide: 'Oculta', sbShow: 'Visible', qSize: 'Tamaño de letra', qAuto: 'Auto', imgSave: 'Descargar imagen', imgSaved: 'Imagen guardada en Descargas', imgBad: 'No se pudo guardar la imagen', covSave: 'Guardar portada', covSaved: 'Portada guardada en Descargas', covBad: 'No se pudo guardar la portada', lxFg: 'Color de letra', lxFont: 'Tipo de letra', fgAuto: 'Del tema', lxParas: 'Párrafos', parInd: 'Con sangría', parSp: 'Separados', tr: 'Traducir', tabLooks: 'Búsquedas', noLooks: 'Aquí saldrán las palabras y frases que busques en el diccionario o traduzcas.', kD: 'Diccionario', kT: 'Traducción', noTr: 'No hay ninguna app de traducción. Texto copiado', again: 'Buscar otra vez', lxCols: 'Columnas en horizontal', lxChb: 'Barra de progreso del capítulo', colsTwo: 'Dos', colsOne: 'Una', bright: 'Brillo', brAuto: 'Auto', noDict: 'No hay ninguna app de diccionario. Palabra copiada', about: 'Acerca del documento', share: 'Compartir archivo', pageOf: (a, b) => `${a} de ${b}`, pgShort: n => `pág. ${n}`, orient: 'Girar pantalla', needApk: 'Esto necesita la última versión de la app (instala el APK nuevo)', shareBad: 'No se pudo compartir el archivo',
     aTitle: 'Título', aAuthor: 'Autor', aPub: 'Editorial', aLang: 'Idioma', aDate: 'Fecha', aId: 'Identificador', aSubj: 'Temas', aDesc: 'Descripción', aRights: 'Derechos', aVer: 'Versión de EPUB', aCh: 'Capítulos', aFile: 'Archivo', aSize: 'Tamaño', aNone: 'Este archivo no trae datos', addVer: 'Añadir otra versión (bilingüe)', delVer: 'Quitar la segunda versión',
     verPrep: 'Preparando las dos versiones…', verAdded: 'Versión añadida. Toca ES/EN para cambiar',
     verBad: 'No pude leer ese epub', verDel: 'Segunda versión quitada', verAsk: 'Elige el mismo libro en otro idioma',
@@ -61,7 +61,7 @@ const X = {
     bmAdd: 'Bookmark saved', bmDel: 'Bookmark removed', bm: 'Bookmark',
     more: 'More', listen: 'Read aloud', stopListen: 'Stop reading',
     noTts: 'This phone has no voice to read aloud',
-    swapHere: 'Switch version from here', addWidget: 'Add widget to home screen', widgetAsk: 'Confirm in the Android dialog to place it', widgetNo: 'Your home screen can’t add it automatically. Add the “To be read” widget from the widget list and it will show this book', widgetBad: 'Couldn’t create the widget', qcard: 'Card', qMeta: 'Show title and author', qShare: 'Share', qSave: 'Save', qSaved: 'Image saved to Downloads', qBad: 'Couldn’t create the image', markAs: 'Mark as…', stUnread: 'To read', stReading: 'Reading', stRead: 'Read', stDropped: 'Dropped', markedAs: x => `Marked as “${x}”`, lxSbar: 'Status bar', sbHide: 'Hidden', sbShow: 'Visible', qSize: 'Font size', qAuto: 'Auto', imgSave: 'Download image', imgSaved: 'Image saved to Downloads', imgBad: 'Couldn’t save the image', covSave: 'Save cover', covSaved: 'Cover saved to Downloads', covBad: 'Couldn’t save the cover', lxFg: 'Text colour', lxFont: 'Font', fgAuto: 'From theme', lxParas: 'Paragraphs', parInd: 'Indented', parSp: 'Spaced', tr: 'Translate', tabLooks: 'Lookups', noLooks: 'Words and phrases you look up in the dictionary or translate will show up here.', kD: 'Dictionary', kT: 'Translation', noTr: 'No translator app found. Text copied', again: 'Look up again', lxCols: 'Columns in landscape', colsTwo: 'Two', colsOne: 'One', bright: 'Brightness', brAuto: 'Auto', noDict: 'No dictionary app found. Word copied', about: 'About document', share: 'Share file', pageOf: (a, b) => `${a} of ${b}`, orient: 'Rotate screen', needApk: 'This needs the latest app version (install the new APK)', shareBad: 'Could not share the file',
+    swapHere: 'Switch version from here', selNext: 'Keep selecting on the next page', selPrev: 'Keep selecting on the previous page', addWidget: 'Add widget to home screen', widgetAsk: 'Confirm in the Android dialog to place it', widgetNo: 'Your home screen can’t add it automatically. Add the “To be read” widget from the widget list and it will show this book', widgetBad: 'Couldn’t create the widget', qcard: 'Card', qMeta: 'Show title and author', qShare: 'Share', qSave: 'Save', qSaved: 'Image saved to Downloads', qBad: 'Couldn’t create the image', markAs: 'Mark as…', stUnread: 'To read', stReading: 'Reading', stRead: 'Read', stDropped: 'Dropped', markedAs: x => `Marked as “${x}”`, lxSbar: 'Status bar', sbHide: 'Hidden', sbShow: 'Visible', qSize: 'Font size', qAuto: 'Auto', imgSave: 'Download image', imgSaved: 'Image saved to Downloads', imgBad: 'Couldn’t save the image', covSave: 'Save cover', covSaved: 'Cover saved to Downloads', covBad: 'Couldn’t save the cover', lxFg: 'Text colour', lxFont: 'Font', fgAuto: 'From theme', lxParas: 'Paragraphs', parInd: 'Indented', parSp: 'Spaced', tr: 'Translate', tabLooks: 'Lookups', noLooks: 'Words and phrases you look up in the dictionary or translate will show up here.', kD: 'Dictionary', kT: 'Translation', noTr: 'No translator app found. Text copied', again: 'Look up again', lxCols: 'Columns in landscape', lxChb: 'Chapter progress bar', colsTwo: 'Two', colsOne: 'One', bright: 'Brightness', brAuto: 'Auto', noDict: 'No dictionary app found. Word copied', about: 'About document', share: 'Share file', pageOf: (a, b) => `${a} of ${b}`, pgShort: n => `p. ${n}`, orient: 'Rotate screen', needApk: 'This needs the latest app version (install the new APK)', shareBad: 'Could not share the file',
     aTitle: 'Title', aAuthor: 'Author', aPub: 'Publisher', aLang: 'Language', aDate: 'Date', aId: 'Identifier', aSubj: 'Subjects', aDesc: 'Description', aRights: 'Rights', aVer: 'EPUB version', aCh: 'Chapters', aFile: 'File', aSize: 'Size', aNone: 'This file has no data', addVer: 'Add another version (bilingual)', delVer: 'Remove the second version',
     verPrep: 'Preparing both versions…', verAdded: 'Version added. Tap ES/EN to switch',
     verBad: 'Couldn’t read that epub', verDel: 'Second version removed', verAsk: 'Pick the same book in another language',
@@ -79,7 +79,7 @@ const T = (k, ...a) => {
   return typeof v === 'function' ? v(...a) : v;
 };
 
-const DEF = { theme:'light', fs:18, lh:1.55, pad:22, anim:'slide', dim:0, mode:'page', rate:1, cols:2, bright:null, paras:'indent', fg:'', font:'serif', sbar:'hide', sch:'off', schA:'20:00', schB:'07:00', schTh:'dark', schBr:25, schS:'', dayTh:'', dayBr:null };
+const DEF = { theme:'light', fs:18, lh:1.55, pad:22, anim:'slide', dim:0, mode:'page', rate:1, cols:2, bright:null, paras:'indent', fg:'', font:'serif', sbar:'hide', chb:'hide', sch:'off', schA:'20:00', schB:'07:00', schTh:'dark', schBr:25, schS:'', dayTh:'', dayBr:null };
 const CK = 'por-leer-lector';
 let P = (() => { try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem(CK) || '{}')); } catch (e) { return { ...DEF }; } })();
 const savePrefs = () => { try { localStorage.setItem(CK, JSON.stringify(P)); } catch (e) {} };
@@ -106,9 +106,110 @@ const MIME = n => {
            svg:'image/svg+xml', webp:'image/webp' }[e] || 'application/octet-stream';
 };
 
-async function openEpub(blob) {
+/* ---------- el archivo, por trozos ----------
+   Un epub grande (60 MB o más) ya no se carga entero: se lee el índice del zip (unos KB) y luego, solo
+   cuando hace falta, el capítulo o la imagen que toca. Así abrir un libro enorme no congela ni llena la memoria. */
+const b64u8 = d => {
+  if (!d) return new Uint8Array(0);
+  if (Uint8Array.fromBase64) { try { return Uint8Array.fromBase64(d); } catch (e) {} }
+  const bin = atob(d), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u;
+};
+const blobRF = b => ({ size: b.size, async read(o, l) { return new Uint8Array(await b.slice(o, o + l).arrayBuffer()); } });
+const goneErr = e => new Error(/not_found|permission|security/i.test(String(e && (e.message || e))) ? 'gone' : 'fail');
+function nativeRF(fo, uri, size) {
+  const one = async (o, l) => { try { return b64u8((await fo.readRange({ uri, offset: o, length: l })).data); } catch (e) { throw goneErr(e); } };
+  return { size, async read(off, len) {
+    if (len <= 4194304) return one(off, len);
+    const out = new Uint8Array(len); let got = 0;
+    while (got < len) { const u = await one(off + got, Math.min(4194304, len - got)); out.set(u, got); got += u.length; if (!u.length) break; }
+    return got < len ? out.subarray(0, got) : out;
+  } };
+}
+/* tamaño del archivo: el que se sepa, o se averigua leyendo 1 byte en distintos sitios (unas 30 lecturas mínimas) */
+const FSZ = 'tbr-fsz';
+async function sizeOf(fo, ref) {
+  if (+ref.size > 0) return +ref.size;
+  let m = {}; try { m = JSON.parse(localStorage.getItem(FSZ) || '{}') || {}; } catch (e) {}
+  if (+m[ref.uri] > 0) return +m[ref.uri];
+  const has = async o => { try { return (await fo.readRange({ uri: ref.uri, offset: o, length: 1 })).data ? true : false; } catch (e) { throw goneErr(e); } };
+  if (!(await has(0))) return 0;
+  let lo = 0, hi = 1 << 20;
+  while (await has(hi)) { lo = hi; hi *= 2; if (hi > 4294967296) return 0; }
+  while (hi - lo > 1) { const mid = Math.floor((lo + hi) / 2); if (await has(mid)) lo = mid; else hi = mid; }
+  const size = lo + 1;
+  try { m[ref.uri] = size; const k = Object.keys(m); if (k.length > 300) delete m[k[0]]; localStorage.setItem(FSZ, JSON.stringify(m)); } catch (e) {}
+  return size;
+}
+function forgetSize(ref) { try { const m = JSON.parse(localStorage.getItem(FSZ) || '{}') || {}; delete m[ref.uri]; localStorage.setItem(FSZ, JSON.stringify(m)); } catch (e) {} }
+/* índice del zip leído por trozos; cada archivo se descomprime aparte (con JSZip, sobre un zip mínimo de un solo archivo) */
+async function rangeZip(rf) {
+  const tl = Math.min(rf.size, 65557), tail = await rf.read(rf.size - tl, tl);
+  let e = -1;
+  for (let i = tail.length - 22; i >= 0; i--) { if (tail[i] === 0x50 && tail[i + 1] === 0x4b && tail[i + 2] === 5 && tail[i + 3] === 6) { e = i; break; } }
+  if (e < 0) throw new Error('zip');
+  const tv = new DataView(tail.buffer, tail.byteOffset, tail.byteLength);
+  const n = tv.getUint16(e + 10, true), cdSize = tv.getUint32(e + 12, true), cdOff = tv.getUint32(e + 16, true);
+  if (cdSize === 0xFFFFFFFF || cdOff === 0xFFFFFFFF || cdSize > 24 * 1048576 || cdOff + cdSize > rf.size) throw new Error('zip');
+  const cd = await rf.read(cdOff, cdSize), dv = new DataView(cd.buffer, cd.byteOffset, cd.byteLength), dec = new TextDecoder(), ent = new Map();
+  for (let p = 0, k = 0; k < n && p + 46 <= cd.length; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const nl = dv.getUint16(p + 28, true), el2 = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+    ent.set(dec.decode(cd.subarray(p + 46, p + 46 + nl)), { rec: cd.subarray(p, p + 46 + nl), csize: dv.getUint32(p + 20, true), usize: dv.getUint32(p + 24, true), off: dv.getUint32(p + 42, true), nl });
+    p += 46 + nl + el2 + cl;
+  }
+  if (!ent.size) throw new Error('zip');
+  const fileOf = name => {
+    const en = ent.get(name); if (!en) return null;
+    return { _data: { uncompressedSize: en.usize }, async async(type) {
+      if (en.csize > 48 * 1048576) throw new Error('big');
+      const lh = await rf.read(en.off, 30), lv = new DataView(lh.buffer, lh.byteOffset, lh.byteLength);
+      if (lh.length < 30 || lv.getUint32(0, true) !== 0x04034b50) throw new Error('zip');
+      const data = await rf.read(en.off + 30 + lv.getUint16(26, true) + lv.getUint16(28, true), en.csize);
+      const r = en.rec, rv = new DataView(r.buffer, r.byteOffset, r.byteLength), method = rv.getUint16(10, true);
+      /* guardado sin comprimir: se devuelve tal cual */
+      if (method === 0) {
+        if (type === 'string') return dec.decode(data);
+        if (type === 'blob') return new Blob([data]);
+        return data;
+      }
+      const nl = en.nl, name8 = r.subarray(46, 46 + nl), lhLen = 30 + nl, cdLen = 46 + nl, total = lhLen + en.csize + cdLen + 22, out = new Uint8Array(total), ov = new DataView(out.buffer);
+      ov.setUint32(0, 0x04034b50, true); ov.setUint16(4, 20, true); ov.setUint16(6, rv.getUint16(8, true) & ~8, true); ov.setUint16(8, method, true);
+      ov.setUint16(10, rv.getUint16(12, true), true); ov.setUint16(12, rv.getUint16(14, true), true); ov.setUint32(14, rv.getUint32(16, true), true);
+      ov.setUint32(18, en.csize, true); ov.setUint32(22, en.usize, true); ov.setUint16(26, nl, true); ov.setUint16(28, 0, true);
+      out.set(name8, 30); out.set(data, lhLen);
+      const c0 = lhLen + en.csize; out.set(r.subarray(0, cdLen), c0);
+      ov.setUint16(c0 + 8, rv.getUint16(8, true) & ~8, true); ov.setUint16(c0 + 30, 0, true); ov.setUint16(c0 + 32, 0, true); ov.setUint32(c0 + 42, 0, true);
+      const e0 = c0 + cdLen; ov.setUint32(e0, 0x06054b50, true); ov.setUint16(e0 + 8, 1, true); ov.setUint16(e0 + 10, 1, true); ov.setUint32(e0 + 12, cdLen, true); ov.setUint32(e0 + 16, c0, true);
+      const z = await JSZip.loadAsync(out);
+      return z.file(dec.decode(name8)).async(type);
+    } };
+  };
+  return { file: fileOf, _lazy: true };
+}
+/* lo que se abre: por trozos si se puede; si no (zip raro, sin plugin), entero como antes */
+async function bookSrc(ref) {
+  const fo = API.FO && API.FO();
+  if (ref && ref.uri && fo && fo.readRange) {
+    let size = 0;
+    try { size = await sizeOf(fo, ref); } catch (e) { if (e.message === 'gone') throw e; }
+    if (size > 0) return { rf: nativeRF(fo, ref.uri, size), ref };
+  }
+  return { blob: await FS.get(ref), ref };
+}
+async function openEpub(src) {
   await lib('lib/jszip.min.js');
-  const zip = await JSZip.loadAsync(blob);
+  if (src instanceof Blob) src = { blob: src };
+  let zip = null;
+  try { zip = await rangeZip(src.rf || blobRF(src.blob)); }
+  catch (e) {
+    if (e && e.message === 'gone') throw e;
+    if (src.rf && src.ref) { forgetSize(src.ref); src.blob = await FS.get(src.ref); }
+    if (!src.blob) throw e;
+  }
+  if (!zip) zip = await JSZip.loadAsync(src.blob);
+  const blob = src.blob || { size: src.rf.size };
   const grab = async p => { const f = zip.file(p); return f ? await f.async('string') : ''; };
 
   const cx = XML.parseFromString(await grab('META-INF/container.xml'), 'application/xml');
@@ -279,10 +380,11 @@ async function chapterHtml(b, item, vid) {
 
 /* ---------- estado ---------- */
 let el = null, bk = null, bks = [null, null], ver = 0, cur = null, si = 0, page = 0, pages = 1;
+let srAway = false, srOrig = null, panelKind = null;   /* srAway: estás en un resultado de búsqueda sin haberlo confirmado con la X; srOrig: dónde leías antes */
 let busy = false, curling = false, searchTok = 0, sr = null, lastS = null, srEl = null, srHl = false, chapHtml = '', selInfo = null, hlEdit = null, finAsked = false;
 /* referencias fijas: se buscan una sola vez al construir la vista, no en cada cuadro */
 let wrapEl, moveEl, colEl, dimEl, loadEl, panelEl, authEl, chapEl, pgEl, pctEl, trkEl, segsEl, dotEl, dockEl, menuEl, titleEl, bmEl, ribEl, langEl, navEl, cvEl, cviEl, csEl, flapEl, flapIn, fshEl;
-let trkW = 0, fadeA = null;
+let trkW = 0, fadeA = null, trk2El, dot2El, seg2El, drag2 = false;
 
 const curBook = () => book(cur);
 const hasContent = h => /<(img|image|svg|video|table|hr)\b/i.test(h) || h.replace(/<[^>]*>/g, '').replace(/&nbsp;|\s/g, '').length > 3;
@@ -329,6 +431,7 @@ function build() {
       <div class="lx-fi"><span id="lxPg"></span><span class="lx-sep">·</span><span id="lxPct"></span>
         <button type="button" class="lx-ico lx-orient" data-x="orient" aria-label="${esc(T('orient'))}">${I.rot}</button></div>
       <div class="lx-trk" id="lxTrk"><span class="lx-segs" id="lxSegs"></span><b id="lxDot"></b></div>
+      <div class="lx-trk lx-trk2" id="lxTrk2"><span class="lx-segs"><i id="lxSeg2" class="part"></i></span><b id="lxDot2"></b></div>
     </div>
     <div class="lx-menu" id="lxMenu"></div>
     <div class="lx-panel" id="lxP"></div>`;
@@ -336,7 +439,7 @@ function build() {
   wrapEl = $('#lxWrap', el); moveEl = $('#lxMove', el); colEl = $('#lxCol', el);
   dimEl = $('#lxDim', el); loadEl = $('#lxLoad', el); panelEl = $('#lxP', el);
   authEl = $('#lxAuthor', el); chapEl = $('#lxChap', el); pgEl = $('#lxPg', el); pctEl = $('#lxPct', el);
-  trkEl = $('#lxTrk', el); segsEl = $('#lxSegs', el); dotEl = $('#lxDot', el); wireTrack();
+  trkEl = $('#lxTrk', el); segsEl = $('#lxSegs', el); dotEl = $('#lxDot', el); wireTrack(); trk2El = $('#lxTrk2', el); dot2El = $('#lxDot2', el); seg2El = $('#lxSeg2', el); wireTrack2();
   dockEl = $('#lxDock', el); menuEl = $('#lxMenu', el); titleEl = $('#lxTitle', el);
   bmEl = $('#lxBm', el); ribEl = $('#lxRib', el); langEl = $('#lxLang', el); srEl = $('#lxSr', el);
   navEl = $('#lxNav', el); cvEl = $('#lxCv', el); cviEl = $('#lxCvi', el); csEl = $('#lxCs', el); flapEl = $('#lxCf', el); flapIn = $('#lxCfi', el); fshEl = $('#lxFsh', el);
@@ -488,6 +591,7 @@ function build() {
     if (!el || !el.classList.contains('on')) return;
     clearTimeout(st);
     st = setTimeout(onSelection, 220);
+    if (!selEdgeQ) selEdgeQ = requestAnimationFrame(() => { selEdgeQ = 0; selEdge(); });
   });
   let rzT = 0, rzW = 0, rzH = 0;
   /* al cambiar el tamaño se vuelve a paginar, salvo que haya texto seleccionado: el teclado o la barra
@@ -507,7 +611,7 @@ function build() {
 }
 
 /* barras superior e inferior: ocultas mientras lees */
-const toggleUi = () => { if (!el) return; const on = el.classList.toggle('ui'); if (on) { trkW = trkEl.clientWidth || trkW; showProgress(gdone()); } };
+const toggleUi = () => { if (!el) return; const on = el.classList.toggle('ui'); if (on) { trkW = trkEl.clientWidth || trkW; showProgress(gdone()); paintCh(); } };
 const hideUi = () => { if (el && el.classList.contains('ui')) el.classList.remove('ui'); };
 
 const unscroll = () => { if (!wrapEl || P.mode === 'scroll') return; if (wrapEl.scrollTop) wrapEl.scrollTop = 0; if (wrapEl.scrollLeft) wrapEl.scrollLeft = 0; if (el.scrollTop) el.scrollTop = 0; if (el.scrollLeft) el.scrollLeft = 0; };
@@ -517,6 +621,7 @@ function applyPrefs() {
   el.dataset.theme = P.theme;
   ['slide', 'fade', 'curl'].forEach(a => el.classList.toggle('lx-anim-' + a, P.anim === a));
   wrapEl.classList.toggle('lx-scrollmode', P.mode === 'scroll');
+  el.classList.toggle('lx-chb', P.chb === 'show');
   const c = colEl;
   c.style.setProperty('--lx-fs', P.fs + 'px');
   c.style.setProperty('--lx-lh', P.lh);
@@ -789,10 +894,44 @@ function paint() {
     dotEl.style.transform = `translate3d(${(gdone() * trkW).toFixed(1)}px,0,0)`;
   }
   paintBm();
+  paintCh();
   /* el ancla se calcula con calma (obliga a maquetar): no en el cuadro en que se pasa la página */
   curOff = null; clearTimeout(anchorT); anchorT = setTimeout(() => { curOff = anchorOff(); }, 160);
   rtMark(); savePos();
   adjSched();
+}
+/* barra de progreso del capítulo (opcional): mismo punto y mismo arrastre que la del libro, pero solo dentro del capítulo actual */
+function paintCh() {
+  if (P.chb !== 'show' || !dot2El) return;
+  if (!trkW) trkW = trkEl.clientWidth;
+  const f = frac();
+  dot2El.style.transform = `translate3d(${(f * trkW).toFixed(1)}px,0,0)`;
+  seg2El.style.setProperty('--p', (f * 100).toFixed(1) + '%');
+}
+function wireTrack2() {
+  const at = e => { const r = trk2El.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))); };
+  const mv = f => {
+    ttsStop();
+    if (P.mode === 'scroll') wrapEl.scrollTop = f * wrapEl.scrollHeight;
+    else { const n = Math.max(0, Math.min(pages - 1, Math.round(f * pages))); if (n !== page) { page = n; paint(); } }
+    paintCh();
+    showProgress(gdone());
+  };
+  let tap = null;
+  const grab = e => { if (!tap) return; clearTimeout(tap.tm); tap = null; drag2 = true; mv(at(e)); };
+  trk2El.addEventListener('pointerdown', e => {
+    if (!el.classList.contains('ui') || !bk) return;
+    trkW = trkEl.clientWidth || trkW;
+    try { trk2El.setPointerCapture(e.pointerId); } catch (x) {}
+    tap = { x: e.clientX, e, tm: setTimeout(() => { if (tap) grab(tap.e); }, 230) };
+    e.preventDefault();
+  });
+  trk2El.addEventListener('pointermove', e => {
+    if (tap) { tap.e = e; if (Math.abs(e.clientX - tap.x) > 8) grab(e); return; }
+    if (drag2) mv(at(e));
+  });
+  const end = () => { if (tap) { clearTimeout(tap.tm); tap = null; } drag2 = false; };
+  trk2El.addEventListener('pointerup', end); trk2El.addEventListener('pointercancel', end);
 }
 /* texto y barra de capítulos (solo con las barras visibles) */
 function showProgress(f) {
@@ -911,6 +1050,7 @@ function savePos() {
 function writePos() {
   const b = curBook();
   if (!b || !bk) return;
+  if (srAway) return;      /* de visita en un resultado de búsqueda: el progreso solo se mueve al confirmar con la X */
   b.pos = { i: si, p: +frac().toFixed(4) };
   /* ancla: el carácter con el que empieza la página. Al volver a abrir (con otra altura de pantalla,
      otra barra del sistema…) se vuelve a esa misma frase y no a "la página 7", que puede ser otra */
@@ -1064,7 +1204,7 @@ async function show(i, o) {
   /* el carro vuelve al inicio sin animación (antes "rebobinaba" todas las páginas al cambiar de capítulo) */
   const prevTr = move.style.transition;
   move.style.transition = 'none';
-  if (fadeA) { fadeA.cancel(); fadeA = null; }
+  if (fadeA) { fadeA.cancel(); fadeA = null; } fadeN = null;
   col.innerHTML = chapHtml;
   twins = null;
   col.lang = (bk.meta && bk.meta.lang) || bk.lang || (isEn() ? 'en' : 'es');
@@ -1104,12 +1244,16 @@ function paintHead(label) {
 }
 
 /* fundido real entre páginas: sale la actual, entra la nueva (antes solo se notaba al cambiar de capítulo) */
+/* destino de un desvanecido en marcha: un toque rápido cuenta desde ahí (antes se perdía el segundo toque) */
+let fadeN = null;
+function fadeSettle() { if (fadeA) { try { fadeA.cancel(); } catch (e) {} fadeA = null; } if (fadeN != null) { page = fadeN; fadeN = null; paint(); } }
 function fadeTurn(n) {
-  if (fadeA) { fadeA.cancel(); fadeA = null; page = n; paint(); fadeA = moveEl.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 140 }); const b = fadeA; b.onfinish = () => { if (fadeA === b) fadeA = null; }; return; }
+  if (fadeA) { fadeA.cancel(); fadeA = null; fadeN = null; page = n; paint(); fadeA = moveEl.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 140 }); const b = fadeA; b.onfinish = () => { if (fadeA === b) fadeA = null; }; return; }
+  fadeN = n;
   const a = fadeA = moveEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' });
   a.onfinish = () => {
     if (fadeA !== a) return;
-    page = n; paint(); a.cancel();
+    fadeN = null; page = n; paint(); a.cancel();
     const b = fadeA = moveEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 170 });
     b.onfinish = () => { if (fadeA === b) fadeA = null; };
   };
@@ -1152,7 +1296,7 @@ async function chapTurn(d, i, o, from) {
   }
   if (anim === 'slide') {
     /* en pila: la página vieja (encima) se va; la nueva queda quieta debajo y se descubre */
-    const opt = { duration: from ? 250 : 320, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' };
+    const opt = { duration: from ? 480 : 650, easing: 'cubic-bezier(.4,.12,.3,1)', fill: 'forwards' };
     const top = document.createElement('div'), sh = document.createElement('div');
     top.className = 'lx-slv on'; sh.className = 'lx-slsh on'; sh.style.opacity = SL_SH;
     snap.style.transform = `translate3d(${oldTx}px,0,0)`;
@@ -1202,7 +1346,7 @@ function chapTurnA(A, d, i, o, from, W, oldTx, ty, was) {
     anim = 'fade';
   }
   if (anim === 'slide') {
-    const opt = { duration: from ? 250 : 320, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' };
+    const opt = { duration: from ? 480 : 650, easing: 'cubic-bezier(.4,.12,.3,1)', fill: 'forwards' };
     const top = document.createElement('div'), sh = document.createElement('div');
     top.className = 'lx-slv on'; sh.className = 'lx-slsh on';
     sh.style.opacity = SL_SH * (1 - Math.min(1, Math.abs(from) / W));
@@ -1221,13 +1365,14 @@ function go(d, keepUi, from) {
   if (chapDone) chapDone();
   if (curling && curlEnd) curlEnd();
   ttsStop(); if (!keepUi) hideUi();
-  const n = page + d;
+  const n = (fadeA && fadeN != null ? fadeN : page) + d;
   if (n >= 0 && n < pages) {
     if (P.anim === 'curl') return curl(d, n);
     if (P.anim === 'fade' && !REDUCE && moveEl.animate) return fadeTurn(n);
     if (P.anim === 'slide') { if (stk) stDone(stk.ok); if (stBegin(d, n)) { stFinish(true, true); return; } }
     page = n; paint(); return;
   }
+  fadeSettle();
   if (d > 0 && si < bk.spine.length - 1) return chapTurn(1, si + 1, null, from);
   if (d > 0) return askFinish();
   if (d < 0 && si > 0) return chapTurn(-1, si - 1, { end: true }, from);
@@ -1331,13 +1476,13 @@ function stMove(dx) {
 function stFinish(ok, tap) {
   const s = stk; if (!s || s.fin) return;
   s.fin = true; s.ok = ok;
-  if (tap) { requestAnimationFrame(() => { if (stk === s && !s.anims.length) stRun(s, ok, 310); }); return; }
+  if (tap) { requestAnimationFrame(() => { if (stk === s && !s.anims.length) stRun(s, ok, 650); }); return; }
   stRun(s, ok, 0);
 }
 function stRun(s, ok, fixed) {
   const W = s.W, to = ok ? (s.d > 0 ? -W : W) : 0, from = s.x;
-  const dur = fixed || Math.max(90, Math.round(240 * Math.abs(to - from) / W));
-  const opt = { duration: dur, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' };
+  const dur = fixed || Math.max(170, Math.round(480 * Math.abs(to - from) / W));
+  const opt = { duration: dur, easing: 'cubic-bezier(.4,.12,.3,1)', fill: 'forwards' };
   const a1 = slv.animate([{ transform: slX(from) }, { transform: slX(to) }], opt);
   const o0 = parseFloat(slSh.style.opacity) || 0;
   const a2 = slSh.animate([{ opacity: o0 }, { opacity: ok ? 0 : SL_SH }], opt);
@@ -1625,6 +1770,25 @@ function selOffsets() {
   const k = paras().findIndex(p => p.contains(r.startContainer));
   return { s, e: s + q.length, q: q.replace(/\s+/g, ' ').trim(), k, raw: (sel.toString() || q) };
 }
+/* Si el asa de selección se arrastra más allá del borde de la página, el navegador intenta desplazar el texto
+   (aquí está bloqueado) y el extremo de la selección queda en la página vecina: se pasa la página sin soltar. */
+let selEdgeQ = 0, edgeT = 0;
+function selEdge() {
+  if (!el || !el.classList.contains('on') || P.mode === 'scroll' || busy || curling || (stk && stk.fin) || panelEl.classList.contains('on')) return;
+  const sel = getSelection();
+  if (!sel || !sel.rangeCount || sel.isCollapsed || !sel.focusNode || !colEl.contains(sel.focusNode)) return;
+  if (Date.now() - edgeT < 600) return;
+  let r;
+  try { const rg = document.createRange(); rg.setStart(sel.focusNode, sel.focusOffset); rg.collapse(true); r = rg.getBoundingClientRect(); } catch (e) { return; }
+  if (!r || (!r.left && !r.right)) return;
+  const wr = wrapEl.getBoundingClientRect();
+  const d = r.left >= wr.right - 2 ? 1 : r.right <= wr.left + 2 ? -1 : 0;
+  const n = page + d;
+  if (!d || n < 0 || n >= pages) return;
+  edgeT = Date.now();
+  page = n; paint(); unscroll();
+  selLiftSoon();
+}
 function onSelection() {
   if (!el || !el.classList.contains('on') || panelEl.classList.contains('on')) return;
   unscroll();
@@ -1636,15 +1800,115 @@ function onSelection() {
 function colorsRow(act, cur2) {
   return `<div class="lx-cols">${HC.map(c => `<button type="button" class="lx-cdot ${c} ${cur2 === c ? 'on' : ''}" data-x="${act}" data-c="${c}" aria-label="${esc(T('c_' + c))}"></button>`).join('')}</div>`;
 }
+/* Al seleccionar cerca del final de la página el panel de abajo tapaba el texto: la página sube lo justo
+   (con la propiedad "translate", sin tocar la maquetación) para que se vea lo seleccionado y sus asas.
+   Solo sube, nunca baja, mientras dura la selección; al cerrar el panel vuelve a su sitio. */
+let liftY = 0;
+function selUnlift() {
+  if (!colEl || !liftY) return;
+  liftY = 0; colEl.style.translate = '';
+}
+function selLift(rects) {
+  if (!dockEl || !dockEl.classList.contains('on') || !rects || !rects.length || P.mode === 'scroll') return;
+  const first = rects[0], last = rects[rects.length - 1], dRect = dockEl.getBoundingClientRect();
+  const wr = wrapEl.getBoundingClientRect();
+  if (dockEl.classList.contains('lx-dtop')) {
+    /* panel arriba tapando el inicio de la selección: el texto baja lo justo (sin sacar el final de la pantalla) */
+    let need = dRect.bottom + 16 - first.top;
+    need = Math.min(need, wr.bottom - 12 - last.bottom);
+    if (need <= 1) return;
+    liftY = Math.round(liftY - need);
+    colEl.style.transition = 'translate .2s ease';
+    colEl.style.translate = `0 ${-liftY}px`;
+    return;
+  }
+  const dTop = dRect.top;
+  let want = liftY + (last.bottom + 42 - (dTop - 6));
+  want = Math.min(want, liftY + (first.top - (wr.top + 96)));     /* sin subir tanto que el inicio quede arriba del todo */
+  if (want <= liftY + 1) return;
+  liftY = Math.round(want);
+  colEl.style.transition = 'translate .2s ease';
+  colEl.style.translate = `0 ${-liftY}px`;
+}
+function selLiftSoon() {
+  requestAnimationFrame(() => {
+    try {
+      const sel = getSelection(); let rs = null;
+      if (sel && sel.rangeCount && !sel.isCollapsed) rs = [...sel.getRangeAt(0).getClientRects()].filter(r => r.width > 0);
+      else if (hlEdit) { const m = colEl.querySelector(`mark.lx-hl[data-id="${hlEdit.id}"]`); if (m) rs = [...m.getClientRects()]; }
+      /* el panel sale en la mitad contraria a la del texto: texto arriba -> panel abajo; texto abajo -> panel arriba */
+      if (rs && rs.length && P.mode !== 'scroll') {
+        const wr = wrapEl.getBoundingClientRect();
+        const mid = (rs[0].top + rs[rs.length - 1].bottom) / 2;
+        const top = mid > wr.top + wr.height / 2;
+        dockEl.classList.toggle('lx-dtop', top);
+        if ((top && liftY > 0) || (!top && liftY < 0)) selUnlift();
+      } else dockEl.classList.remove('lx-dtop');
+      selLift(rs);
+    } catch (e) {}
+  });
+}
+/* ---------- seleccionar de una página a otra ----------
+   Las asas de selección las mueve Android y no pueden salir de la página. Cuando la selección llega al final
+   (o al principio) de la página, el panel ofrece una flecha: pasa la página SIN soltar la selección y la alarga
+   hasta la primera palabra de la siguiente, para que su asa quede a la vista y se pueda seguir arrastrando. */
+function textAt(off) {
+  const w = document.createTreeWalker(colEl, NodeFilter.SHOW_TEXT); let n, acc = 0, last = null;
+  while ((n = w.nextNode())) { const L = n.nodeValue.length; if (off <= acc + L) return { n, o: off - acc }; acc += L; last = n; }
+  return last ? { n: last, o: last.nodeValue.length } : null;
+}
+/* siguiente (d=1) o anterior (d=-1) carácter visible desde un desplazamiento del capítulo: su posición y su caja */
+function charNear(off, d) {
+  const w = document.createTreeWalker(colEl, NodeFilter.SHOW_TEXT), nodes = []; let n, acc = 0;
+  while ((n = w.nextNode())) { nodes.push([n, acc]); acc += n.nodeValue.length; }
+  let k = nodes.findIndex(([x, a]) => off < a + x.nodeValue.length || (d < 0 && off <= a + x.nodeValue.length));
+  if (k < 0) k = nodes.length - 1;
+  for (let steps = 0; k >= 0 && k < nodes.length && steps < 4000; k += d) {
+    const [x, a] = nodes[k], v = x.nodeValue;
+    let i = d > 0 ? Math.max(0, off - a) : Math.min(v.length, off - a) - 1;
+    for (; i >= 0 && i < v.length; i += d, steps++) {
+      if (/\s/.test(v[i])) continue;
+      const r = document.createRange(); r.setStart(x, i); r.setEnd(x, i + 1);
+      const q = r.getClientRects()[0] || r.getBoundingClientRect();
+      if (q && (q.width || q.height)) return { off: a + i, rect: q, n: x, i };
+    }
+    if (d > 0) off = a + v.length; else off = a;
+  }
+  return null;
+}
+function selEnds() {
+  if (!selInfo || P.mode === 'scroll' || !pages) return { next: false, prev: false };
+  const wr = wrapEl.getBoundingClientRect();
+  const a = page < pages - 1 ? charNear(selInfo.e, 1) : null, b2 = page > 0 ? charNear(selInfo.s, -1) : null;
+  return { next: !!(a && a.rect.left >= wr.right - 2), prev: !!(b2 && b2.rect.right <= wr.left + 2) };
+}
+function selCross(d) {
+  if (!selInfo || P.mode === 'scroll') return;
+  const n = page + d; if (n < 0 || n >= pages) return;
+  const { s, e } = selInfo;
+  page = n; paint(); unscroll();
+  /* la selección se alarga hasta el final de la primera palabra de la página nueva (o el principio de la última de la anterior) */
+  let ns = s, ne = e;
+  if (d > 0) { const c = charNear(e, 1); if (c) { let k = c.i; const v = c.n.nodeValue; while (k < v.length && !/\s/.test(v[k])) k++; ne = c.off + (k - c.i); } }
+  else { const c = charNear(s, -1); if (c) { let k = c.i; const v = c.n.nodeValue; while (k > 0 && !/\s/.test(v[k - 1])) k--; ns = c.off - (c.i - k); } }
+  const A = textAt(ns), Z = textAt(ne); if (!A || !Z) return;
+  const sel = getSelection();
+  try { sel.removeAllRanges(); if (d > 0) sel.setBaseAndExtent(A.n, A.o, Z.n, Z.o); else sel.setBaseAndExtent(Z.n, Z.o, A.n, A.o); } catch (er) { return; }
+  edgeT = Date.now();
+  onSelection();
+}
 function dockSel() {
-  const one = !/\s/.test(selInfo.q);
+  const one = !/\s/.test(selInfo.q), ends = selEnds();
   dock(`${colorsRow('hl', null)}
     <button type="button" class="lx-dbtn" data-x="hlnote">${esc(T('note'))}</button>
     ${one ? `<button type="button" class="lx-dbtn" data-x="dict">${esc(T('dict'))}</button>` : ''}
     <button type="button" class="lx-dbtn" data-x="tr">${esc(T('tr'))}</button>
     <button type="button" class="lx-dbtn" data-x="copy">${esc(T('copy'))}</button>
     <button type="button" class="lx-dbtn" data-x="qcard">${esc(T('qcard'))}</button>
-    ${(curBook() || {}).file2 && selInfo.k >= 0 ? `<button type="button" class="lx-lang lx-lang-in" data-x="lang" aria-label="${esc(T('swapHere'))}">${esc(langCode(ver))}</button>` : ''}`);
+    ${(curBook() || {}).file2 && selInfo.k >= 0 ? `<button type="button" class="lx-lang lx-lang-in" data-x="lang" aria-label="${esc(T('swapHere'))}">${esc(langCode(ver))}</button>` : ''}
+    ${ends.prev ? `<button type="button" class="lx-dbtn ico lx-selx" data-x="selprev" aria-label="${esc(T('selPrev'))}">${I.rl}</button>` : ''}
+    ${ends.next ? `<button type="button" class="lx-dbtn ico lx-selx" data-x="selnext" aria-label="${esc(T('selNext'))}">${I.rr}</button>` : ''}`);
+  selLiftSoon();
 }
 function addHl(c, note) {
   const b = curBook(); if (!b || !selInfo) return;
@@ -1666,6 +1930,7 @@ function openHlEditor(id) {
     <button type="button" class="lx-dbtn" data-x="qcard">${esc(T('qcard'))}</button>
     <button type="button" class="lx-dbtn" data-x="hldel">${esc(T('hlDel'))}</button>
     <button type="button" class="lx-dbtn lx-dx" data-x="dockx" aria-label="x">${I.x}</button>`);
+  selLiftSoon();
 }
 function noteSheet(onSave, text, onDel) {
   panel(`<div class="lx-phead"><button type="button" class="lx-ico" data-x="pclose">${I.back}</button><b>${esc(T('note'))}</b></div>
@@ -1675,12 +1940,12 @@ function noteSheet(onSave, text, onDel) {
   if (onDel) $('#lxNd', el).onclick = () => { closePanel(); onDel(); };
   setTimeout(() => { const ta = $('#lxNt', el); if (ta) ta.focus(); }, 120);
 }
-function dock(html) { const d = dockEl; d.innerHTML = html; d.classList.add('on'); }
-function hideDock() { const d = dockEl; if (!d) return; if (tts && tts.on) { ttsDock(); return; } d.classList.remove('on'); hlEdit = null; }
+function dock(html) { const d = dockEl; d.innerHTML = html; d.classList.remove('lx-dtop'); d.classList.add('on'); }
+function hideDock() { const d = dockEl; if (!d) return; selUnlift(); if (tts && tts.on) { ttsDock(); return; } d.classList.remove('on'); hlEdit = null; }
 
 /* ---------- paneles ---------- */
 function panel(html) {
-  const p = panelEl; panelPos = null;
+  const p = panelEl; panelPos = null; panelKind = null;
   if (!p.classList.contains('on')) {
     uiWas = el.classList.contains('ui');
   }
@@ -1691,11 +1956,13 @@ function panel(html) {
 /* al volver de un panel (ajustes, índice…) las barras vuelven a estar como estaban */
 let panelPos = null;
 const closePanel = () => {
-  const p = panelEl; p.classList.remove('on');
+  const p = panelEl, pk = panelKind; panelKind = null; p.classList.remove('on');
   if (panelPos && bk && !busy && P.mode === 'page' && si === panelPos.si) {
     try { const pg = pageOfOff(panelPos.o); if (pg != null && pg !== page) { page = Math.max(0, Math.min(pages - 1, pg)); paint(); } } catch (e) {}
   }
   panelPos = null;
+  /* cerrar la lista de búsqueda con la flecha (sin elegir un resultado) devuelve a donde leías antes de buscar */
+  if (pk === 'find' && srAway && srOrig) { srReturn(); return; }
   if (uiWas) { uiWas = false; el.classList.add('ui'); trkW = trkEl.clientWidth || trkW; showProgress(gdone()); }
   setTimeout(() => { if (!p.classList.contains('on')) p.innerHTML = ''; }, 200);
 };
@@ -2120,6 +2387,7 @@ function findPanel(restore) {
   panel(`<div class="lx-phead"><button type="button" class="lx-ico" data-x="pclose">${I.back}</button><b>${esc(t('lxFind'))}</b></div>
     <div class="lx-sbox"><input id="lxQ" type="search" autocomplete="off" placeholder="${esc(t('lxFindPh'))}"></div>
     <div class="lx-plist" id="lxR"><p class="lx-note">${esc(t('lxFindHint'))}</p></div>`);
+  panelKind = 'find';
   const q = $('#lxQ', el);
   if (restore && lastS) {
     q.value = lastS.q; const bx = $('#lxR', el); bx.innerHTML = lastS.html || bx.innerHTML; srMarkCur();
@@ -2139,7 +2407,10 @@ async function runSearch(q) {
   if (q.length < 2) { box.innerHTML = `<p class="lx-note">${esc(t('lxFindHint'))}</p>`; return; }
   box.innerHTML = `<p class="lx-note">${esc(t('lxSearching'))}</p>`;
   const nq = norm(q), mine = bk;
-  let found = 0, html = '';
+  let found = 0, html = '', pgTot = 0;
+  try { pgTot = pageEst(0).total; } catch (e) {}
+  /* página aproximada del resultado: misma estimación que el contador del pie (cur de total) */
+  const hitPg = (i, pct) => { try { wts(); const f = Math.min(1, (mine.cum[i] + pct * mine.w[i]) / mine.W); return Math.min(pgTot, Math.round(f * pgTot) + 1); } catch (e) { return 0; } };
   const S0 = lastS = { q, items: [], html: '', done: false, cur: -1 };
   const put = h => { S0.html = h; const bx = $('#lxR', el); if (tok === searchTok && bx && lastS === S0) { bx.innerHTML = h; if (sr === S0) srMarkCur(); } };
   for (let i = 0; i < mine.spine.length; i++) {
@@ -2162,7 +2433,7 @@ async function runSearch(q) {
       const ch = mine.toc.filter(x => x.i <= i).pop();
       S0.items.push({ i, n: hits, pct: +(at / Math.max(1, text.length)).toFixed(4) });
       if (sr === S0) srPaint();
-      html += `<button type="button" class="lx-item" data-sr="${S0.items.length - 1}" data-go="${i}" data-pct="${(at / Math.max(1, text.length)).toFixed(4)}">${frag}<small>${esc((ch && ch.label) || t('lxChapter', i + 1, mine.spine.length))}</small></button>`;
+      html += `<button type="button" class="lx-item" data-sr="${S0.items.length - 1}" data-go="${i}" data-pct="${(at / Math.max(1, text.length)).toFixed(4)}">${frag}<small>${esc((ch && ch.label) || t('lxChapter', i + 1, mine.spine.length))}${pgTot ? ' · ' + esc(T('pgShort', hitPg(i, at / Math.max(1, text.length)))) : ''}</small></button>`;
       from = at + nq.length; hits++; found++;
     }
     if (found && (i % 3 === 0 || found >= 120)) put(html);
@@ -2256,13 +2527,35 @@ async function srGo2(S, k, fromList) {
   k = Math.max(0, Math.min(S.items.length - 1, k));
   const it = S.items[k]; if (!it) return;
   sr = S; S.cur = k; srPaint();
-  if (fromList) { uiWas = false; closePanel(); }
+  /* al salir de tu sitio de lectura se anota dónde estabas (y se guarda ese progreso) */
+  if (!srAway) {
+    try { writePos(); } catch (e) {}
+    srOrig = { si, p: +frac().toFixed(4), o: P.mode === 'page' ? (curOff != null ? curOff : anchorOff()) : null };
+  }
+  srAway = true;
+  if (fromList) { uiWas = false; panelKind = null; closePanel(); }
   if (it.i !== si) await show(it.i, { pct: it.pct });
   const h = srFind(S.q, it.n, it.pct);
   if (h) { const p = herePos(h.s); goPoint(p.k, p.f); srMarkAt(h); }
   else if (it.i === si) gotoFrac(it.pct);
 }
-function srExit() { sr = null; srUnmark(); srPaint(); }
+function srExit(commit) {
+  sr = null; srUnmark(); srPaint();
+  const was = srAway; srAway = false; srOrig = null;
+  /* la X confirma: el progreso pasa al sitio donde estás. Cerrar el libro o salir de otra forma lo deja donde leías */
+  if (commit && was) { try { writePos(); } catch (e) {} }
+}
+/* vuelve a donde leías antes de buscar */
+async function srReturn() {
+  const o = srOrig; srAway = false; srOrig = null; srUnmark();
+  if (!o || !bk) return;
+  uiWas = false;
+  try {
+    if (o.si !== si) await show(o.si, { pct: o.p, off: o.o != null && o.o >= 0 ? o.o : undefined });
+    else if (P.mode === 'page' && o.o != null && o.o >= 0) { const pg = pageOfOff(o.o); if (pg != null) { page = Math.max(0, Math.min(pages - 1, pg)); paint(); } else gotoFrac(o.p); }
+    else gotoFrac(o.p);
+  } catch (e) {}
+}
 
 const FONTS = {
   serif: "Georgia,'Times New Roman',serif", book: "'Noto Serif','Droid Serif',Cambria,serif",
@@ -2305,8 +2598,9 @@ function setPanel() {
       <div class="lx-row"><span>${esc(t('lxLine'))}</span>${rng('lxLh','lxLhV',12,22,1,`${Math.round(P.lh*10)}`,`${P.lh.toFixed(1)}`)}</div>
       <div class="lx-row"><span>${esc(t('lxMargin'))}</span>${rng('lxPd','lxPdV',10,46,2,`${P.pad}`,`${P.pad}`)}</div>
       <div class="lx-row"><span>${esc(T('bright'))}</span>${rng('lxBrR','lxBrV',2,100,1,`${Math.round((P.bright != null ? P.bright : (curBright != null ? curBright : 0.5)) * 100)}`,`${P.bright == null ? esc(T('brAuto')) : Math.round(P.bright * 100) + '%'}`)}</div>
-      <div class="lx-row" id="lxColsRow"${P.mode === 'page' ? '' : ' hidden'}><span>${esc(T('lxCols'))}</span>${seg('cols',[['2',T('colsTwo')],['1',T('colsOne')]],String(P.cols) === '1' ? 1 : 2)}</div>
       <div class="lx-row"><span>${esc(T('lxSbar'))}</span>${seg('sbar',[['hide',T('sbHide')],['show',T('sbShow')]],P.sbar)}</div>
+      <div class="lx-row"><span>${esc(T('lxChb'))}</span>${seg('chb',[['hide',T('sbHide')],['show',T('sbShow')]],P.chb)}</div>
+      <div class="lx-row" id="lxColsRow"${P.mode === 'page' ? '' : ' hidden'}><span>${esc(T('lxCols'))}</span>${seg('cols',[['2',T('colsTwo')],['1',T('colsOne')]],String(P.cols) === '1' ? 1 : 2)}</div>
       <div class="lx-row"><span>${esc(T('lxMode'))}</span>${seg('mode',[['page',T('lxModePage')],['scroll',T('lxModeScroll')]],P.mode)}</div>
       <div class="lx-row" id="lxAnimRow"${P.mode === 'page' ? '' : ' hidden'}><span>${esc(t('lxAnim'))}</span>${seg('anim',[['fade',t('lxAnimFade')],['slide',t('lxAnimSlide')],['curl',T('lxAnimCurl')],['none',t('lxAnimNone')]],P.anim)}</div>
     </div>`);
@@ -2445,7 +2739,7 @@ async function openVersion(v) {
   if (bks[v]) return bks[v];
   if (vOpening[v]) return vOpening[v];
   const b = curBook(), ref = v ? b.file2 : b.file;
-  const pr = (async () => { const k = await openEpub(await FS.get(ref)); if (curBook() === b) { bks[v] = k; setTimeout(() => markJunk(k), 900); } return k; })();
+  const pr = (async () => { const k = await openEpub(await bookSrc(ref)); if (curBook() === b) { bks[v] = k; setTimeout(() => markJunk(k), 900); } return k; })();
   vOpening[v] = pr;
   try { return await pr; } finally { if (vOpening[v] === pr) vOpening[v] = null; }
 }
@@ -3060,6 +3354,7 @@ function onTap(e) {
       relayout(false); gotoFrac(f);
     } else applyPrefs();
     if (s.dataset.set === 'sbar') { sbHide = null; sbSync(); }
+    if (s.dataset.set === 'chb') paintCh();
     if (s.dataset.set === 'sch') { const bx = $('#lxSchBox', el); if (bx) bx.hidden = P.sch === 'off'; const tm = $('#lxSchTm', el); if (tm) tm.hidden = P.sch !== 'time'; schTick(true); }
     if (s.dataset.set === 'schTh') schTick(true);
     if (s.dataset.set === 'anim') curlWarm();
@@ -3116,7 +3411,7 @@ function onTap(e) {
     case 'srprev': return sr && srGo((sr.cur - 1 + sr.items.length) % sr.items.length);
     case 'srnext': return sr && srGo((sr.cur + 1) % sr.items.length);
     case 'srlist': return findPanel(true);
-    case 'srx': return srExit();
+    case 'srx': return srExit(true);
     case 'set': return setPanel();
     case 'prev': return go(-1);
     case 'next': return go(1);
@@ -3168,6 +3463,8 @@ function onTap(e) {
     case 'dict': return dictionary();
     case 'tr': return translate();
     case 'copy': return copySel();
+    case 'selnext': return selCross(1);
+    case 'selprev': return selCross(-1);
   }
 }
 async function showAtOffset(i, off) {
@@ -3295,7 +3592,7 @@ function close() {
   lockPage(false);
   ttsStop();
   if (bk) { rtMark(true); writePos(); }
-  closePanel(); hideMenu(); hideDock(); srExit(); lastS = null; clearInterval(schT);
+  panelKind = null; closePanel(); hideMenu(); hideDock(); srExit(); lastS = null; clearInterval(schT);
   el.classList.remove('on');
   document.removeEventListener('keydown', onKey);
   setTimeout(() => {
@@ -3323,7 +3620,7 @@ async function open(b) {
   cur = b.id; openedAt = performance.now();
   const p0 = b.pos && typeof b.pos.i === 'number' ? b.pos : { i: 0, p: 0 };
   ver = p0.v === 1 && b.file2 ? 1 : 0;
-  bks = [null, null]; selInfo = null; hlEdit = null; finAsked = false; lastSwap = null; alP = null; alFor = ''; sr = null; lastS = null; srPaint();
+  bks = [null, null]; selInfo = null; hlEdit = null; finAsked = false; lastSwap = null; alP = null; alFor = ''; sr = null; srAway = false; srOrig = null; lastS = null; srPaint();
   applyPrefs(); schTick(); clearInterval(schT); schT = setInterval(() => { if (el && el.classList.contains('on') && !document.hidden) schTick(); }, 30000);
   titleEl.textContent = b.title || ''; authEl.textContent = b.author || ''; chapEl.textContent = '';
   colEl.innerHTML = '';
@@ -3333,9 +3630,9 @@ async function open(b) {
   sbHide = null; sbWatch(); sbSync();
   lockPage(true);
   document.addEventListener('keydown', onKey);
-  try { bks[ver] = await openEpub(await FS.get(ver ? b.file2 : b.file)); bk = bks[ver]; }
+  try { bks[ver] = await openEpub(await bookSrc(ver ? b.file2 : b.file)); bk = bks[ver]; }
   catch (e) {
-    if (ver === 1) { ver = 0; try { bks[0] = await openEpub(await FS.get(b.file)); bk = bks[0]; } catch (e2) { loadErr(e2); return; } }
+    if (ver === 1) { ver = 0; try { bks[0] = await openEpub(await bookSrc(b.file)); bk = bks[0]; } catch (e2) { loadErr(e2); return; } }
     else { loadErr(e); return; }
   }
   loadEl.hidden = true;
