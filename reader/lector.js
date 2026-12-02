@@ -757,13 +757,7 @@ function build() {
   navEl = $('#lxNav', el); cvEl = $('#lxCv', el); cviEl = $('#lxCvi', el); csEl = $('#lxCs', el); flapEl = $('#lxCf', el); flapIn = $('#lxCfi', el); fshEl = $('#lxFsh', el);
   el.addEventListener('click', onTap);
   /* en modo páginas nada se desplaza: al seleccionar, el sistema movía el contenedor y el texto se iba hacia arriba */
-  el.addEventListener('scroll', () => {
-    if (P.mode === 'scroll') return;
-    /* Android intenta desplazar el texto hacia la derecha: es que el asa de selección está apretada contra el borde */
-    const pushed = wrapEl && wrapEl.scrollLeft > 0 && hasSel();
-    unscroll();
-    if (pushed) selPush();
-  }, true);
+  el.addEventListener('scroll', () => { if (P.mode !== 'scroll') unscroll(); }, true);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && el.classList.contains('on')) { schTick(); rtLast = Date.now(); } });
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (P.sch === 'sys' && el.classList.contains('on')) schTick(); }); } catch (e) {}
   document.addEventListener('visibilitychange', () => { if (document.hidden && el.classList.contains('on') && bk) { clearTimeout(posT); writePos(); } });
@@ -898,12 +892,7 @@ function build() {
   /* modo desplazar: el avance se calcula al mover el scroll */
   let raf = 0;
   w.addEventListener('scroll', () => {
-    if (P.mode !== 'scroll') {
-      const pushed = w.scrollLeft > 0 && hasSel();
-      if (w.scrollTop) w.scrollTop = 0; if (w.scrollLeft) w.scrollLeft = 0;
-      if (pushed) selPush();
-      return;
-    }
+    if (P.mode !== 'scroll') { if (w.scrollTop) w.scrollTop = 0; if (w.scrollLeft) w.scrollLeft = 0; return; }
     if (raf) return;
     hideUi();
     raf = requestAnimationFrame(() => { raf = 0; paint(); });
@@ -1248,8 +1237,6 @@ function paint() {
   curOff = null; clearTimeout(anchorT); anchorT = setTimeout(() => { curOff = anchorOff(); }, 160);
   rtMark(); savePos();
   adjSched();
-  /* la copia de la página para deslizar se rehace en un rato libre (es de una sola página) */
-  if (P.anim === 'slide' && slA && !slA.dataset.all) slWarm();
 }
 /* barra de progreso del capítulo (opcional): mismo punto y mismo arrastre que la del libro, pero solo dentro del capítulo actual */
 function paintCh() {
@@ -1543,25 +1530,13 @@ async function adjPrep(d, s0, p0) {
     mv.appendChild(col); c.appendChild(mv);
     moveEl.after(c);
     let tx = 0;
-    if (d < 0) {
-      const pg = Math.max(1, Math.round((col.scrollWidth + P.pad) / W)); tx = -(pg - 1) * W;
-      /* del capítulo anterior solo hace falta su última página: se deja solo esa (pesa mucho menos) */
-      try {
-        const pc = pageCol(pg - 1, col);
-        if (pc) { pc.style.transform = `translate3d(${tx}px,0,0)`; mv.appendChild(pc); if (pageColOk(pc, pg - 1, col)) { col.remove(); pc.style.transform = ''; } else pc.remove(); }
-      } catch (e2) {}
-    }
+    if (d < 0) { const pg = Math.max(1, Math.round((col.scrollWidth + P.pad) / W)); tx = -(pg - 1) * W; }
     mv.style.transform = `translate3d(${tx}px,0,0)`;
     adjDrop(); adj = { d, si: s0, page: p0, el: c, sig: laySig() };
     /* la foto de la página que sale, ya maquetada y escondida encima (solo para deslizar) */
     if (P.anim === 'slide' && P.mode === 'page') {
       const top = document.createElement('div'); top.className = 'lx-slv';
-      const sn = mkSnap(-p0 * W, true); top.appendChild(sn); c.after(top); adj.top = top;
-      /* la foto de la página que sale: solo esa página, si sale igual */
-      try {
-        const pc = pageCol(p0);
-        if (pc) { const old = sn.firstElementChild; pc.style.transform = `translate3d(${-p0 * W}px,0,0)`; sn.appendChild(pc); if (pageColOk(pc, p0)) old.remove(); else pc.remove(); }
-      } catch (e2) {}
+      top.appendChild(mkSnap(-p0 * W, true)); c.after(top); adj.top = top;
     }
   } catch (e) { /* sin vecino preparado se usa la carga normal */ }
   finally { adjBusy = false; }
@@ -1854,103 +1829,23 @@ const curlHide = () => { if (cvEl) { cvEl.classList.remove('lx-run'); flapEl.cla
    la de debajo es el propio texto, colocado ya en la página de destino. Todo son transformaciones. */
 let slv = null, slA = null, slSh = null, stk = null, slT = 0;
 const SL_SH = 0.42;
-/* Copia de UNA página: solo los bloques que se ven en ella, con un relleno delante que ocupa exactamente lo
-   que ocupaba el texto anterior. Así la página sale idéntica, pero la copia pesa una página y no el capítulo
-   entero (en capítulos con muchas piezas, como listas de personajes, la copia entera hacía lento todo).
-   Se comprueba que la página copiada coincide con la de verdad; si no, se usa la copia entera. */
-function pageCol(pg, col) {
-  col = col || colEl;
-  const kids = [...col.children];
-  if (kids.length < 40 || P.mode === 'scroll') return null;
-  const W = wrapEl.clientWidth, cr = col.getBoundingClientRect();
-  let a = -1, z = -1;
-  for (let i = 0; i < kids.length; i++) {
-    const rs = kids[i].getClientRects(); if (!rs.length) continue;
-    const p0 = pageOfRect(rs[0], cr, W), p1 = pageOfRect(rs[rs.length - 1], cr, W);
-    if (p0 > pg) break;
-    if (p1 >= pg && a < 0) a = i;
-    if (a >= 0) z = i;
-  }
-  if (a < 0 || z < a) return null;
-  const cs = getComputedStyle(col), pt = parseFloat(cs.paddingTop) || 0;
-  const chH = parseFloat(col.style.getPropertyValue('--lx-ch')) || (col.clientHeight - pt - (parseFloat(cs.paddingBottom) || 0));
-  const r0 = kids[a].getClientRects()[0];
-  /* posición del primer bloque en el "hilo" de columnas: columnas enteras antes + altura dentro de la suya */
-  const colW = W / Math.max(1, colsNow);
-  const ci = Math.floor((r0.left - cr.left) / colW + 0.001);
-  const flow = ci * chH + (r0.top - cr.top - pt);
-  if (!(flow >= 0) || !isFinite(flow)) return null;
-  const c = col.cloneNode(false); c.removeAttribute('id'); c._lx = { a, z };
-  const sp = document.createElement('div'); sp.style.cssText = 'height:' + flow.toFixed(2) + 'px;margin:0;padding:0;break-inside:auto';
-  c.appendChild(sp);
-  for (let i = a; i <= z; i++) {
-    const k = kids[i].cloneNode(true);
-    if (k.nodeType === 1) { k.removeAttribute('id'); k.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); }
-    if (i === a) {
-      /* el relleno sustituye al margen de arriba, y la sangría se copia tal cual (dependía del bloque anterior) */
-      const ks = getComputedStyle(kids[i]);
-      k.style.marginTop = '0px'; k.style.textIndent = ks.textIndent;
-    }
-    c.appendChild(k);
-  }
-  return c;
-}
-/* ¿la copia de la página coincide con la de verdad? Se comparan, texto a texto, los trozos que caen en esa página */
-function pageColOk(copy, pg, live) {
-  live = live || colEl;
-  try {
-    const W = wrapEl.clientWidth, lo = copy._lx;
-    if (!lo) return false;
-    const texts = root => { const out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.nodeValue.trim()) out.push(n); return out; };
-    const A = [], B = [];
-    for (let i = lo.a; i <= lo.z; i++) A.push(...texts(live.children[i]));
-    [...copy.children].slice(1).forEach(k => B.push(...texts(k)));
-    if (!A.length || A.length !== B.length) return false;
-    const ca = live.getBoundingClientRect(), cb = copy.getBoundingClientRect();
-    const box = (n, c) => { const rg = document.createRange(); rg.selectNodeContents(n); return [...rg.getClientRects()].filter(r => r.width && pageOfRect(r, c, W) === pg).map(r => [r.left - c.left, r.top - c.top]); };
-    let seen = 0;
-    for (const k of [0, A.length >> 1, A.length - 1]) {
-      const x = box(A[k], ca), y = box(B[k], cb);
-      if (x.length !== y.length) return false;
-      for (let q = 0; q < x.length; q++) if (Math.abs(x[q][0] - y[q][0]) > 1 || Math.abs(x[q][1] - y[q][1]) > 1) return false;
-      seen += x.length;
-    }
-    return seen > 0;
-  } catch (e) { return false; }
-}
 function slPrep() {
-  if (slA) { if (!slA.dataset.all && slA.dataset.pg !== String(page)) slFill(); return true; }
+  if (slA) return true;
   if (P.mode === 'scroll' || REDUCE || !moveEl.animate || !wrapEl.clientWidth) return false;
   /* en capítulos muy largos la copia costaría más que la animación: se usa el deslizar sencillo */
   if (colEl.textContent.length > 60000) return false;
-  const c = moveEl.cloneNode(false);
-  c.removeAttribute('id');
+  const c = moveEl.cloneNode(true);
+  c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+  const nv = c.querySelector('.lx-chnav'); if (nv) nv.remove();
   c.className = 'lx-cp lx-sla'; c.style.cssText = 'position:absolute;inset:0;transition:none;overflow:hidden;contain:paint';
   slSh = document.createElement('div'); slSh.className = 'lx-slsh';
   slv = document.createElement('div'); slv.className = 'lx-slv'; slv.appendChild(c);
   moveEl.after(slSh); slSh.after(slv); slA = c;
-  slFill();
   return true;
-}
-/* mete en la copia la página actual (solo esa página si se puede; si no, el capítulo entero, una vez) */
-function slFill() {
-  if (!slA) return;
-  const pg = page;
-  let colc = pageCol(pg);
-  if (colc) {
-    slA.replaceChildren(colc);
-    colc.style.transform = slX(-pg * wrapEl.clientWidth);
-    if (pageColOk(colc, pg)) { slA.dataset.pg = String(pg); delete slA.dataset.all; return; }
-  }
-  if (slA.dataset.all) return;
-  colc = colEl.cloneNode(true); colc.removeAttribute('id'); colc.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
-  slA.replaceChildren(colc);
-  slA.dataset.all = '1'; slA.dataset.pg = 'all';
 }
 function slWarm() {
   clearTimeout(slT);
-  if (P.anim !== 'slide' || P.mode === 'scroll') return;
-  if (slA && (slA.dataset.all || slA.dataset.pg === String(page))) return;
+  if (P.anim !== 'slide' || P.mode === 'scroll' || slA) return;
   slT = setTimeout(() => {
     const run = () => { if (el && el.classList.contains('on') && bk && P.anim === 'slide' && !stk && !busy) slPrep(); };
     (window.requestIdleCallback ? requestIdleCallback(run, { timeout: 1500 }) : run());
@@ -2289,80 +2184,20 @@ function selOffsets() {
 }
 /* Si el asa de selección se arrastra más allá del borde de la página, el navegador intenta desplazar el texto
    (aquí está bloqueado) y el extremo de la selección queda en la página vecina: se pasa la página sin soltar. */
-let selEdgeQ = 0, edgeT = 0, edgeD = 0, edgeSel = '';
-let edgeRetry = 0, dwellT = 0, selFirst = '';
-/* el extremo de la selección que se está arrastrando (el "foco"): ¿es el final o el principio? */
-function focusIsEnd(sel) {
-  try { const rg = sel.getRangeAt(0); return sel.focusNode === rg.endContainer && sel.focusOffset === rg.endOffset; } catch (e) { return true; }
-}
-/* ¿la selección llega ya al último carácter de la página (d=1) o al primero (d=-1)? Medido dentro de la columna */
-function selAtEdge(so, d) {
-  const c = d > 0 ? charNear(so.e, 1) : charNear(so.s, -1);
-  if (!c) return false;
-  const p = pageOfRect(c.rect, colEl.getBoundingClientRect(), wrapEl.clientWidth);
-  return d > 0 ? p > page : p < page;
-}
-/* el asa está apretada contra el borde derecho: si la selección ya llega al final de la página, se cruza ya */
-function selPush() {
-  if (Date.now() - edgeT < 600 || busy || curling || P.mode === 'scroll') return;
-  const sel = getSelection(); if (!sel || !sel.rangeCount || sel.isCollapsed || !focusIsEnd(sel)) return;
-  const so = selOffsets(); if (!so) return;
-  const key = so.s + '|' + so.e;
-  if (key === selFirst || key === edgeSel || !selAtEdge(so, 1)) return;
-  clearTimeout(dwellT);
-  edgeT = Date.now();
-  selGrow(1);
-}
+let selEdgeQ = 0, edgeT = 0;
 function selEdge() {
-  clearTimeout(dwellT);
   if (!el || !el.classList.contains('on') || P.mode === 'scroll' || busy || curling || (stk && stk.fin) || panelEl.classList.contains('on')) return;
   const sel = getSelection();
-  if (!sel || !sel.rangeCount || sel.isCollapsed || !sel.focusNode || !colEl.contains(sel.focusNode)) { selFirst = ''; return; }
-  /* recién cruzada una página se espera un poco; si el asa sigue quieta no llegaría otro aviso,
-     así que se vuelve a mirar solo al acabar la espera (antes el gesto a veces "no hacía nada") */
-  const wait = 600 - (Date.now() - edgeT);
-  if (wait > 0) { clearTimeout(edgeRetry); edgeRetry = setTimeout(selEdge, wait + 20); return; }
-  /* al llevar el asa al borde, Android desplaza el contenedor para enseñar más texto (aunque no tenga barras):
-     se deshace ANTES de medir. Si no, el texto parecía estar en la página anterior y se cruzaba hacia atrás,
-     una vez tras otra mientras el dedo seguía en el borde. */
-  unscroll();
-  const so = selOffsets(); if (!so) return;
-  const key = so.s + '|' + so.e;
-  if (!selFirst) selFirst = key;
+  if (!sel || !sel.rangeCount || sel.isCollapsed || !sel.focusNode || !colEl.contains(sel.focusNode)) return;
+  if (Date.now() - edgeT < 600) return;
   let r;
   try { const rg = document.createRange(); rg.setStart(sel.focusNode, sel.focusOffset); rg.collapse(true); r = rg.getBoundingClientRect(); } catch (e) { return; }
   if (!r || (!r.left && !r.right)) return;
-  /* en qué página está el extremo que se arrastra, medido DENTRO de la columna (no contra la pantalla):
-     así no lo engaña ni un desplazamiento del contenedor ni la subida del texto al seleccionar */
-  const cr = colEl.getBoundingClientRect(), fp = pageOfRect(r, cr, wrapEl.clientWidth);
-  let d = fp > page ? 1 : fp < page ? -1 : 0;
-  if (!d) {
-    /* Android no deja que el asa salga de la página: se queda en la última (o primera) letra. Si se arrastró
-       hasta ahí y se mantiene un momento, cuenta como "seguir en la página siguiente". No vale para una palabra
-       recién seleccionada con pulsación larga (eso no es arrastrar): la selección tiene que haber cambiado. */
-    if (key === selFirst || key === edgeSel) return;
-    const fe = focusIsEnd(sel), dd = fe ? 1 : -1;
-    if (!selAtEdge(so, dd)) return;
-    dwellT = setTimeout(() => {
-      const s2 = getSelection(), so2 = s2 && s2.rangeCount && !s2.isCollapsed ? selOffsets() : null;
-      if (!so2 || so2.s + '|' + so2.e !== key || busy || curling || P.mode === 'scroll') return;
-      edgeT = Date.now();
-      selGrow(dd);
-    }, 650);
-    return;
-  }
+  const wr = wrapEl.getBoundingClientRect();
+  const d = r.left >= wr.right - 2 ? 1 : r.right <= wr.left + 2 ? -1 : 0;
   const n = page + d;
-  if (n < 0 || n >= pages) return;
-  /* no se vuelve a la página anterior mientras la selección siga siendo la que dejó el cruce:
-     si no, el asa que queda junto al borde hace ir y venir entre dos páginas. En cuanto se arrastra
-     de verdad hacia atrás, la selección cambia y sí se cruza. */
-  if (d === -edgeD && key === edgeSel) return;
-  /* y nunca más de una página por cruce, aunque el asa aparezca lejos */
+  if (!d || n < 0 || n >= pages) return;
   edgeT = Date.now();
-  /* se pasa de página Y la selección se alarga hasta la primera palabra de la página nueva, para que su
-     asa quede a la vista y se pueda seguir arrastrando sin soltar */
-  if (selGrow(d)) return;
-  edgeD = d;
   page = n; paint(); unscroll();
   selLiftSoon();
 }
@@ -2413,9 +2248,6 @@ function selLiftSoon() {
       const sel = getSelection(); let rs = null;
       if (sel && sel.rangeCount && !sel.isCollapsed) rs = [...sel.getRangeAt(0).getClientRects()].filter(r => r.width > 0);
       else if (hlEdit) { const m = colEl.querySelector(`mark.lx-hl[data-id="${hlEdit.id}"]`); if (m) rs = [...m.getClientRects()]; }
-      /* solo cuenta lo que se ve en esta página: una selección que viene de la página anterior (o sigue en la
-         siguiente) tiene trozos fuera de la pantalla que descolocaban el panel */
-      if (rs && rs.length) { const wv = wrapEl.getBoundingClientRect(); const vis = rs.filter(r => r.right > wv.left + 1 && r.left < wv.right - 1); if (vis.length) rs = vis; }
       /* el panel sale en la mitad contraria a la del texto: texto arriba -> panel abajo; texto abajo -> panel arriba */
       if (rs && rs.length && P.mode !== 'scroll') {
         const wr = wrapEl.getBoundingClientRect();
@@ -2462,29 +2294,20 @@ function selEnds() {
   const a = page < pages - 1 ? charNear(selInfo.e, 1) : null, b2 = page > 0 ? charNear(selInfo.s, -1) : null;
   return { next: !!(a && a.rect.left >= wr.right - 2), prev: !!(b2 && b2.rect.right <= wr.left + 2) };
 }
-/* Pasa una página y alarga la selección hasta el final de la primera palabra de la página nueva
-   (o el principio de la última de la anterior). Devuelve false si no se pudo, sin tocar nada. */
-function selGrow(d) {
-  if (P.mode === 'scroll' || !pages) return false;
-  const n = page + d; if (n < 0 || n >= pages) return false;
-  /* la posición exacta se mide ahora: al arrastrar, selInfo puede ir unas décimas por detrás */
-  const so = selOffsets() || selInfo; if (!so) return false;
-  let ns = so.s, ne = so.e;
-  if (d > 0) { const c = charNear(so.e, 1); if (!c) return false; let k = c.i; const v = c.n.nodeValue; while (k < v.length && !/\s/.test(v[k])) k++; ne = c.off + (k - c.i); }
-  else { const c = charNear(so.s, -1); if (!c) return false; let k = c.i; const v = c.n.nodeValue; while (k > 0 && !/\s/.test(v[k - 1])) k--; ns = c.off - (c.i - k); }
-  if (ne <= ns) return false;
-  const A = textAt(ns), Z = textAt(ne); if (!A || !Z) return false;
-  const sel = getSelection(); if (!sel) return false;
-  page = n; paint(); unscroll();
-  /* sin vaciar antes la selección: si se vacía, Android quita sus asas y ya no se puede seguir alargando */
-  try { if (d > 0) sel.setBaseAndExtent(A.n, A.o, Z.n, Z.o); else sel.setBaseAndExtent(Z.n, Z.o, A.n, A.o); } catch (er) { return false; }
-  edgeT = Date.now(); edgeD = d; edgeSel = ns + '|' + ne;
-  onSelection();
-  return true;
-}
 function selCross(d) {
   if (!selInfo || P.mode === 'scroll') return;
-  selGrow(d);
+  const n = page + d; if (n < 0 || n >= pages) return;
+  const { s, e } = selInfo;
+  page = n; paint(); unscroll();
+  /* la selección se alarga hasta el final de la primera palabra de la página nueva (o el principio de la última de la anterior) */
+  let ns = s, ne = e;
+  if (d > 0) { const c = charNear(e, 1); if (c) { let k = c.i; const v = c.n.nodeValue; while (k < v.length && !/\s/.test(v[k])) k++; ne = c.off + (k - c.i); } }
+  else { const c = charNear(s, -1); if (c) { let k = c.i; const v = c.n.nodeValue; while (k > 0 && !/\s/.test(v[k - 1])) k--; ns = c.off - (c.i - k); } }
+  const A = textAt(ns), Z = textAt(ne); if (!A || !Z) return;
+  const sel = getSelection();
+  try { sel.removeAllRanges(); if (d > 0) sel.setBaseAndExtent(A.n, A.o, Z.n, Z.o); else sel.setBaseAndExtent(Z.n, Z.o, A.n, A.o); } catch (er) { return; }
+  edgeT = Date.now();
+  onSelection();
 }
 function dockSel() {
   const one = !/\s/.test(selInfo.q), ends = selEnds();
@@ -4358,5 +4181,5 @@ async function open(b) {
 /* guardar ya (la app se va a segundo plano o la quitan de recientes) */
 function saveNow() { if (el && el.classList.contains('on') && bk) { clearTimeout(posT); rtMark(true); writePos(); } }
 window.__LECTOR__ = { open, close, back, save: saveNow, isOpen: () => !!(el && el.classList.contains('on')) };
-if (window.__LXTEST__) window.__LXTEST__.lx = { where: () => alWhere, getAlign, alPos, herePos, paraMap, refineSel, isoOf, webTr, twinsDbg: () => { const ims = imgsOf(colEl); const o = []; for (let i = 0; i + 1 < ims.length; i++) { const a = ims[i], b = ims[i + 1]; const sa = aSig(a), sb = aSig(b); o.push({ aw: a.naturalWidth, bw: b.naturalWidth, txt: textBetween(a, b), ra: +(a.naturalWidth / a.naturalHeight).toFixed(2), rb: +(b.naturalWidth / b.naturalHeight).toFixed(2), sa: !!sa, sb: !!sb, c: sa && sb ? +aCorr(sa, sb).toFixed(3) : -9 }); } return o; }, pcDbg: () => { const c = pageCol(page); if (!c) return 'null'; const box = moveEl.cloneNode(false); box.removeAttribute('id'); box.style.cssText = 'position:absolute;inset:0;overflow:hidden;contain:paint;visibility:hidden'; box.appendChild(c); moveEl.after(box); c.style.transform = slX(-page * wrapEl.clientWidth); const W = wrapEl.clientWidth; const texts = root => { const out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.nodeValue.trim()) out.push(n); return out; }; const A = []; for (let i = c._lx.a; i <= c._lx.z; i++) A.push(...texts(colEl.children[i])); const B = []; [...c.children].slice(1).forEach(k => B.push(...texts(k))); const ca = colEl.getBoundingClientRect(), cb = c.getBoundingClientRect(); const bx = (n, cc) => { const rg = document.createRange(); rg.selectNodeContents(n); return [...rg.getClientRects()].filter(r => r.width).map(r => [Math.round(r.left - cc.left), Math.round(r.top - cc.top), pageOfRect(r, cc, W)]); }; const out = { lx: c._lx, page, A: A.length, B: B.length, sp: c.firstChild.style.height, first: [bx(A[0], ca), bx(B[0], cb)], mid: [bx(A[A.length >> 1], ca), bx(B[B.length >> 1], cb)], ok: pageColOk(c, page) }; box.remove(); return out; }, askReading, anc: f => { const a = anchorEl(f); const sel = '[data-lxid="' + CSS.escape(f) + '"]'; return { found: !!a, sel, q: !!colEl.querySelector(sel), pg: anchorPage(a), page, pages }; }, dbg: () => ({ o: anchorOff(), p: pageOfOff(anchorOff()), page, cur: curOff }), state: () => ({ ver, si, page, pages, busy, curling }) };
+if (window.__LXTEST__) window.__LXTEST__.lx = { where: () => alWhere, getAlign, alPos, herePos, paraMap, refineSel, isoOf, webTr, twinsDbg: () => { const ims = imgsOf(colEl); const o = []; for (let i = 0; i + 1 < ims.length; i++) { const a = ims[i], b = ims[i + 1]; const sa = aSig(a), sb = aSig(b); o.push({ aw: a.naturalWidth, bw: b.naturalWidth, txt: textBetween(a, b), ra: +(a.naturalWidth / a.naturalHeight).toFixed(2), rb: +(b.naturalWidth / b.naturalHeight).toFixed(2), sa: !!sa, sb: !!sb, c: sa && sb ? +aCorr(sa, sb).toFixed(3) : -9 }); } return o; }, askReading, anc: f => { const a = anchorEl(f); const sel = '[data-lxid="' + CSS.escape(f) + '"]'; return { found: !!a, sel, q: !!colEl.querySelector(sel), pg: anchorPage(a), page, pages }; }, dbg: () => ({ o: anchorOff(), p: pageOfOff(anchorOff()), page, cur: curOff }), state: () => ({ ver, si, page, pages, busy, curling }) };
 })();
