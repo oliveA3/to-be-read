@@ -50,7 +50,7 @@ const X = {
     note: 'Nota', notePh: 'Escribe una nota…', save: 'Guardar', del: 'Eliminar', edit: 'Editar',
     dict: 'Diccionario', copy: 'Copiar', copied: 'Copiado', hlDel: 'Quitar',
     c_y: 'Amarillo', c_g: 'Verde', c_b: 'Azul', c_p: 'Rosa',
-    relink: 'Elegir el archivo otra vez', finished: 'Llegaste al final del libro', markRead: 'Marcar como leído', notNow: 'Ahora no', finT: '¡Felicidades!', finSub: 'Terminaste este libro', finTime: 'Tiempo leído', finDaysAll: 'Días en total', finDaysRd: 'Días leyendo', finHl: 'Subrayados', finRate: 'Tu valoración', finNotePh: 'Un comentario sobre el libro (opcional)', finDone: 'Listo', finHr: 'h', finLess: '<1 min', schT: 'Modo según la hora', schOff: 'Apagado', schSys: 'Del sistema', schTime: 'Horario', schFrom: 'De noche, desde / hasta', schNight: 'Tema de noche', schBr: 'Brillo de noche', schNoBr: 'sin cambios', schHint: 'De día vuelve a tu tema y brillo de siempre.', srPrev: 'Resultado anterior', srNext: 'Resultado siguiente', srList: 'Volver a la lista de resultados', srExit: 'Salir de la búsqueda', markedRead: 'Marcado como leído', prevCh: 'Capítulo anterior', nextCh: 'Capítulo siguiente', speed: 'Velocidad', speaking: 'Leyendo en voz alta',
+    relink: 'Elegir el archivo otra vez', finished: 'Llegaste al final del libro', rdAsk: '¿Marcar este libro como leyendo?', rdYes: 'Sí, leyendo', markRead: 'Marcar como leído', notNow: 'Ahora no', finT: 'Has completado', finSub: 'Terminaste este libro', finTime: 'Tiempo leído', finDaysAll: 'Días en total', finDaysRd: 'Días leyendo', finHl: 'Subrayados', finRate: 'Tu valoración', finNotePh: 'Un comentario sobre el libro (opcional)', finDone: 'Listo', finHr: 'h', finLess: '<1 min', schT: 'Modo según la hora', schOff: 'Apagado', schSys: 'Del sistema', schTime: 'Horario', schFrom: 'De noche, desde / hasta', schNight: 'Tema de noche', schBr: 'Brillo de noche', schNoBr: 'sin cambios', schHint: 'De día vuelve a tu tema y brillo de siempre.', srPrev: 'Resultado anterior', srNext: 'Resultado siguiente', srList: 'Volver a la lista de resultados', srExit: 'Salir de la búsqueda', markedRead: 'Marcado como leído', prevCh: 'Capítulo anterior', nextCh: 'Capítulo siguiente', speed: 'Velocidad', speaking: 'Leyendo en voz alta',
     ver: n => n === 0 ? 'Versión 1' : 'Versión 2',
   },
   en: {
@@ -68,7 +68,7 @@ const X = {
     note: 'Note', notePh: 'Write a note…', save: 'Save', del: 'Delete', edit: 'Edit',
     dict: 'Dictionary', copy: 'Copy', copied: 'Copied', hlDel: 'Remove',
     c_y: 'Yellow', c_g: 'Green', c_b: 'Blue', c_p: 'Pink',
-    relink: 'Pick the file again', finished: 'You reached the end of the book', markRead: 'Mark as read', notNow: 'Not now', finT: 'Congratulations!', finSub: 'You finished this book', finTime: 'Time read', finDaysAll: 'Days in total', finDaysRd: 'Days reading', finHl: 'Highlights', finRate: 'Your rating', finNotePh: 'A comment about the book (optional)', finDone: 'Done', finHr: 'h', finLess: '<1 min', schT: 'Mode by time of day', schOff: 'Off', schSys: 'System', schTime: 'Schedule', schFrom: 'Night, from / to', schNight: 'Night theme', schBr: 'Night brightness', schNoBr: 'unchanged', schHint: 'By day it goes back to your usual theme and brightness.', srPrev: 'Previous result', srNext: 'Next result', srList: 'Back to the results list', srExit: 'Leave search', markedRead: 'Marked as read', prevCh: 'Previous chapter', nextCh: 'Next chapter', speed: 'Speed', speaking: 'Reading aloud',
+    relink: 'Pick the file again', finished: 'You reached the end of the book', rdAsk: 'Mark this book as reading?', rdYes: 'Yes, reading', markRead: 'Mark as read', notNow: 'Not now', finT: 'You completed', finSub: 'You finished this book', finTime: 'Time read', finDaysAll: 'Days in total', finDaysRd: 'Days reading', finHl: 'Highlights', finRate: 'Your rating', finNotePh: 'A comment about the book (optional)', finDone: 'Done', finHr: 'h', finLess: '<1 min', schT: 'Mode by time of day', schOff: 'Off', schSys: 'System', schTime: 'Schedule', schFrom: 'Night, from / to', schNight: 'Night theme', schBr: 'Night brightness', schNoBr: 'unchanged', schHint: 'By day it goes back to your usual theme and brightness.', srPrev: 'Previous result', srNext: 'Next result', srList: 'Back to the results list', srExit: 'Leave search', markedRead: 'Marked as read', prevCh: 'Previous chapter', nextCh: 'Next chapter', speed: 'Speed', speaking: 'Reading aloud',
     ver: n => n === 0 ? 'Version 1' : 'Version 2',
   }
 };
@@ -82,6 +82,7 @@ const T = (k, ...a) => {
 const DEF = { theme:'light', fs:18, lh:1.55, pad:22, anim:'slide', dim:0, mode:'page', rate:1, cols:2, bright:null, paras:'indent', fg:'', font:'serif', sbar:'hide', chb:'hide', sch:'off', schA:'20:00', schB:'07:00', schTh:'dark', schBr:25, schS:'', dayTh:'', dayBr:null };
 const CK = 'por-leer-lector';
 let P = (() => { try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem(CK) || '{}')); } catch (e) { return { ...DEF }; } })();
+if (P.anim === 'fade') P.anim = 'slide';   /* el efecto "desvanecer" ya no existe */
 const savePrefs = () => { try { localStorage.setItem(CK, JSON.stringify(P)); } catch (e) {} };
 
 /* ---------- lectura del epub ---------- */
@@ -100,6 +101,9 @@ function resolve(base, rel) {
   }
   return out.join('/');
 }
+const decU = s => { try { return decodeURIComponent(s); } catch (e) { try { return decodeURI(s); } catch (e2) { return s; } } };
+const nk = s => decU(String(s || '')).toLowerCase();
+const fragOf = rel => { const q = String(rel || '').split('#')[1]; return q ? decU(q) : ''; };
 const MIME = n => {
   const e = (n.split('.').pop() || '').toLowerCase();
   return { jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', gif:'image/gif',
@@ -186,7 +190,7 @@ async function rangeZip(rf) {
       return z.file(dec.decode(name8)).async(type);
     } };
   };
-  return { file: fileOf, _lazy: true };
+  return { file: fileOf, _lazy: true, _names: () => [...ent.keys()] };
 }
 /* lo que se abre: por trozos si se puede; si no (zip raro, sin plugin), entero como antes */
 async function bookSrc(ref) {
@@ -210,7 +214,15 @@ async function openEpub(src) {
   }
   if (!zip) zip = await JSZip.loadAsync(src.blob);
   const blob = src.blob || { size: src.rf.size };
-  const grab = async p => { const f = zip.file(p); return f ? await f.async('string') : ''; };
+  /* nombres dentro del zip: el manifiesto los escribe con %20, %C3%AD… y a veces con otras mayúsculas */
+  let zNm = null;
+  const zf = p => {
+    let f = zip.file(p); if (f) return f;
+    const d = decU(p); if (d !== p && (f = zip.file(d))) return f;
+    if (!zNm) zNm = new Map((zip._names ? zip._names() : Object.keys(zip.files || {})).map(k => [k.toLowerCase(), k]));
+    const k = zNm.get(d.toLowerCase()); return k ? zip.file(k) : null;
+  };
+  const grab = async p => { const f = zf(p); return f ? await f.async('string') : ''; };
 
   const cx = XML.parseFromString(await grab('META-INF/container.xml'), 'application/xml');
   const rf = cx.querySelector('rootfile');
@@ -254,6 +266,7 @@ async function openEpub(src) {
     if (nav) toc = [...nav.querySelectorAll('a')].map(a => ({
       label: (a.textContent || '').trim().replace(/\s+/g, ' '),
       href: resolve(dirOf(navItem.href), a.getAttribute('href') || ''),
+      f: fragOf(a.getAttribute('href')),
       d: lvl(a)
     }));
   }
@@ -265,7 +278,7 @@ async function openEpub(src) {
         const c = np.getElementsByTagName('content')[0];
         const lb = np.getElementsByTagName('text')[0];
         let d = 0, e = np.parentNode; while (e) { if (e.localName === 'navPoint') d++; e = e.parentNode; }
-        return { label: lb ? lb.textContent.trim().replace(/\s+/g, ' ') : '', href: resolve(dirOf(ncx.href), c ? c.getAttribute('src') : ''), d };
+        return { label: lb ? lb.textContent.trim().replace(/\s+/g, ' ') : '', href: resolve(dirOf(ncx.href), c ? c.getAttribute('src') : ''), f: fragOf(c ? c.getAttribute('src') : ''), d };
       });
     }
   }
@@ -278,34 +291,150 @@ async function openEpub(src) {
         [...d.getElementsByTagName('navPoint')].forEach(np => {
           const c = np.getElementsByTagName('content')[0]; if (!c) return;
           let n = 0, e = np.parentNode; while (e) { if (e.localName === 'navPoint') n++; e = e.parentNode; }
-          const h = resolve(dirOf(ncx.href), c.getAttribute('src') || ''); if (!lv.has(h)) lv.set(h, n);
+          const h = nk(resolve(dirOf(ncx.href), c.getAttribute('src') || '')); if (!lv.has(h)) lv.set(h, n);
         });
-        if ([...lv.values()].some(n => n > 0)) toc.forEach(x => { x.d = lv.get(x.href) || 0; });
+        if ([...lv.values()].some(n => n > 0)) toc.forEach(x => { x.d = lv.get(nk(x.href)) || 0; });
       }
     } catch (e) {}
   }
   toc = toc.filter(x => x.label && x.href);
   /* a qué hoja del lomo apunta cada entrada del índice */
-  const idx = new Map(spine.map((s, i) => [s.href, i]));
-  toc.forEach(x => { x.i = idx.has(x.href) ? idx.get(x.href) : -1; });
+  const idx = new Map(); spine.forEach((s, i) => { const k = nk(s.href); if (!idx.has(k)) idx.set(k, i); });
+  toc.forEach(x => { const k = nk(x.href); x.i = idx.has(k) ? idx.get(k) : -1; });
   toc = toc.filter(x => x.i >= 0);
   toc.forEach(x => { if (junkLabel(x.label)) x.junk = true; });
+  /* varios capítulos dentro del mismo archivo (se distinguen por el ancla #id): se ubican por su posición en el texto */
+  { const cnt = new Map(); toc.forEach(x => cnt.set(x.i, (cnt.get(x.i) || 0) + 1)); toc.forEach(x => { if (x.f && cnt.get(x.i) > 1) x.sh = true; }); }
 
   const all = n => [...opf.getElementsByTagNameNS('*', n)].map(e => e.textContent.trim()).filter(Boolean);
   /* tamaño de cada hoja del lomo: sirve para repartir el progreso del libro (si no se sabe, todas pesan igual) */
-  const w = spine.map(sp => { try { const f = zip.file(sp.href); const n = f && f._data && f._data.uncompressedSize; return n > 0 ? n : 1; } catch (e) { return 1; } });
+  const w = spine.map(sp => { try { const f = zf(sp.href); const n = f && f._data && f._data.uncompressedSize; return n > 0 ? n : 1; } catch (e) { return 1; } });
   const meta = {
     title: gmeta('title'), creators: all('creator'), publisher: gmeta('publisher'), date: gmeta('date'),
     ids: all('identifier'), description: gmeta('description'), subjects: all('subject'), rights: gmeta('rights'),
     lang: all('language')[0] || '', version: (opf.documentElement && opf.documentElement.getAttribute('version')) || ''
   };
   return { zip, spine, toc, w, meta, size: blob && blob.size || 0, cover: coverIt || null, title: gmeta('title'), lang: (gmeta('language') || '').slice(0, 2).toLowerCase(), grab,
-    async bin(p) { const f = zip.file(p); return f ? await f.async('blob') : null; } };
+    async bin(p) { const f = zf(p); return f ? await f.async('blob') : null; } };
 }
 
 /* Cuerpo del capítulo ya limpio: fuera scripts, estilos propios y enlaces.
    La vista de lectura usa SIEMPRE la tipografía del lector, para que se lea igual
    en todos los libros y para no pagar el coste de estilos ajenos. */
+/* Estilos del propio libro. No se cargan sus hojas de estilo (cada libro se vería distinto y algunas rompen la
+   paginación), pero sí se leen las cosas que cambian el sentido del texto y que el libro suele poner con clases:
+   sangrías a la izquierda y sangría francesa (listas por niveles, poemas), centrado o a la derecha, cursiva,
+   negrita, versalitas, mayúsculas, subrayado/tachado, superíndices, letra algo más pequeña dentro de la línea
+   y lo que el libro esconde. La letra, el interlineado y los espacios verticales siguen siendo del lector. */
+function indVal(v) {
+  const m = /^(-?\d*\.?\d+)(em|rem|%|px|pt)?$/.exec(String(v || '').trim());
+  if (!m) return null;
+  let n = +m[1]; const u = m[2] || (n === 0 ? 'em' : 'px');
+  if (u === 'px') n /= 16; else if (u === 'pt') n /= 12; else if (u === '%') n *= 0.3;   /* % del ancho: ~0,3 em por punto en un móvil */
+  return Math.max(-6, Math.min(8, n));
+}
+function styDecl(txt) {
+  const o = {};
+  String(txt || '').split(';').forEach(d => {
+    const k = d.indexOf(':'); if (k < 0) return;
+    const p = d.slice(0, k).trim().toLowerCase(), v = d.slice(k + 1).replace(/!important/i, '').trim().toLowerCase();
+    if (p === 'margin' || p === 'padding') {
+      const xs = v.split(/\s+/); const left = xs.length === 1 ? xs[0] : xs.length === 2 || xs.length === 3 ? xs[1] : xs[3];
+      const n = indVal(left); if (n != null) o[p + '-left'] = n;
+    } else if (p === 'margin-left' || p === 'padding-left' || p === 'text-indent') { const n = indVal(v); if (n != null) o[p] = n; }
+    else if (p === 'text-align') { if (/^(center|right|left|justify|start|end)$/.test(v)) o.ta = v === 'end' ? 'right' : v === 'start' ? 'left' : v; }
+    else if (p === 'font-style') { if (/^(italic|oblique)$/.test(v)) o.fs = 'italic'; else if (v === 'normal') o.fs = 'normal'; }
+    else if (p === 'font-weight') { const n = v === 'bold' || v === 'bolder' ? 700 : v === 'normal' || v === 'lighter' ? 400 : parseInt(v, 10); if (n >= 600) o.fw = 'bold'; else if (n > 0 && n <= 500) o.fw = 'normal'; }
+    else if (p === 'font-variant' || p === 'font-variant-caps') { if (/small-caps/.test(v)) o.fv = 'small-caps'; else if (v === 'normal') o.fv = 'normal'; }
+    else if (p === 'text-transform') { if (/^(uppercase|lowercase|capitalize|none)$/.test(v)) o.tt = v; }
+    else if (p === 'text-decoration' || p === 'text-decoration-line') { if (/underline/.test(v)) o.td = 'underline'; else if (/line-through/.test(v)) o.td = 'line-through'; }
+    else if (p === 'vertical-align') { if (/^(super|sub)$/.test(v)) o.va = v; }
+    else if (p === 'display') { if (v === 'none') o.dn = 1; }
+    else if (p === 'visibility') { if (v === 'hidden') o.dn = 1; }
+    else if (p === 'font-size') {
+      let n = null; const m = /^(\d*\.?\d+)(em|%|rem)$/.exec(v);
+      if (m) n = m[2] === '%' ? +m[1] / 100 : +m[1];
+      else n = { 'xx-small': 0.6, 'x-small': 0.7, small: 0.85, smaller: 0.85, medium: 1, large: 1.15, larger: 1.15 }[v] || null;
+      if (n) o.fz = Math.max(0.6, Math.min(1.25, n));
+    }
+  });
+  return o;
+}
+async function bookCss(b, doc, base) {
+  b.cssC = b.cssC || new Map();
+  const rules = [];
+  const add = txt => {
+    txt = String(txt || '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/@media([^{]*)\{([\s\S]*?\})\s*\}/g, (m0, q, body) => /screen|all/i.test(q) && !/amzn|kindle|mobi/i.test(q) ? body : '').replace(/@[a-z-]+[^{;]*;/gi, '');
+    const re = /([^{}]+)\{([^{}]*)\}/g; let m;
+    while ((m = re.exec(txt))) {
+      const d = styDecl(m[2]); if (!Object.keys(d).length) continue;
+      m[1].split(',').forEach(sel => {
+        sel = sel.trim();
+        /* solo selectores simples: .clase, p.clase, p.a.b, p (los compuestos dependen de dónde está cada cosa) */
+        const q = /^([a-z][a-z0-9]*)?((?:\.[\w-]+)*)$/i.exec(sel);
+        if (q && (q[1] || q[2])) rules.push({ tag: (q[1] || '').toLowerCase(), cls: q[2] ? q[2].slice(1).split('.') : [], d });
+      });
+    }
+  };
+  for (const ln of [...doc.querySelectorAll('link')]) {
+    if (!/stylesheet/i.test(ln.getAttribute('rel') || '') || !ln.getAttribute('href')) continue;
+    const p = resolve(base, ln.getAttribute('href'));
+    if (!b.cssC.has(p)) { let t = ''; try { t = await b.grab(p); } catch (e) {} b.cssC.set(p, t || ''); }
+    add(b.cssC.get(p));
+  }
+  doc.querySelectorAll('style').forEach(st => add(st.textContent));
+  return rules;
+}
+const BLK = /^(p|div|li|dd|dt|blockquote|h[1-6]|section|center|address|figure|figcaption|ul|ol|dl|table|td|th|pre|article|aside|header|footer)$/;
+const NOSTY = /^(html|body|head|img|image|svg|br|hr)$/;
+function applySty(body, rules) {
+  const got = [];
+  body.querySelectorAll('*').forEach(n => {
+    const tg = (n.localName || n.tagName || '').toLowerCase();
+    if (NOSTY.test(tg)) return;
+    const cl = (n.getAttribute('class') || '').split(/\s+/).filter(Boolean);
+    const d = {};
+    for (const r of rules) {
+      if (r.tag && r.tag !== tg) continue;
+      if (r.cls.some(c => !cl.includes(c))) continue;
+      Object.assign(d, r.d);
+    }
+    if (n.getAttribute('style')) Object.assign(d, styDecl(n.getAttribute('style')));
+    if (!Object.keys(d).length) return;
+    got.push({ n, tg, blk: BLK.test(tg), d, ml: (d['margin-left'] || 0) + (d['padding-left'] || 0) });
+  });
+  /* lo que llevan casi todos los párrafos es el estilo "normal" del libro (márgenes, justificado, letra):
+     eso no se copia, si no todo el libro saldría corrido, centrado o en cursiva */
+  const ps = got.filter(g => g.tg === 'p'), nP = body.querySelectorAll('p').length || 1;
+  const most = f => ps.filter(f).length > nP * 0.6;
+  const mn = ps.length ? Math.min(...ps.map(g => g.ml)) : 0;
+  const base = mn > 0 && ps.filter(g => g.ml === mn).length >= nP / 2 ? mn : 0;
+  const skipP = { ta: most(g => g.d.ta === 'center' || g.d.ta === 'right'), fs: most(g => g.d.fs === 'italic'), fw: most(g => g.d.fw === 'bold'), fz: most(g => g.d.fz != null), tt: most(g => g.d.tt && g.d.tt !== 'none'), fv: most(g => g.d.fv === 'small-caps') };
+  for (const g of got) {
+    const d = g.d, st = [], isP = g.tg === 'p';
+    if (d.dn) { g.n.setAttribute('data-lxdel', '1'); continue; }
+    if (g.blk) {
+      const ml = g.ml - base, ti = d['text-indent'];
+      /* solo lo que de verdad escalona: un margen pequeño no se nota y se ignora */
+      if (ml >= 0.6) {
+        st.push('margin-left:' + Math.min(8, ml).toFixed(2) + 'em');
+        if (ti != null && ti < -0.2) st.push('text-indent:' + Math.max(-ml, ti).toFixed(2) + 'em');
+        else if (ti != null && ti <= 0.05) st.push('text-indent:0');
+      }
+      if ((d.ta === 'center' || d.ta === 'right') && !(isP && skipP.ta)) st.push('text-align:' + d.ta, 'text-indent:0');
+    }
+    if (d.fs && !(isP && skipP.fs)) st.push('font-style:' + d.fs);
+    if (d.fw && !(isP && skipP.fw)) st.push('font-weight:' + d.fw);
+    if (d.fv && !(isP && skipP.fv)) st.push('font-variant:' + d.fv);
+    if (d.tt && !(isP && skipP.tt)) st.push('text-transform:' + d.tt);
+    if (d.td) st.push('text-decoration:' + d.td);
+    /* el tamaño solo dentro de la línea (no cambia el interlineado ni la cuenta de renglones por página) */
+    if (d.fz && !g.blk && d.fz !== 1) st.push('font-size:' + d.fz + 'em');
+    if (d.va && !g.blk) st.push('position:relative', 'top:' + (d.va === 'super' ? '-.45em' : '.22em'), 'font-size:.72em');
+    if (st.length) g.n.setAttribute('data-lxsty', st.join(';'));
+  }
+}
+
 async function bodyOf(b, item) {
   const raw = await b.grab(item.href);
   if (!raw) return null;
@@ -314,17 +443,42 @@ async function bodyOf(b, item) {
   if (!doc || doc.getElementsByTagName('parsererror').length) doc = new DOMParser().parseFromString(raw, 'text/html');
   const body = doc.body || doc.querySelector('body');
   if (!body) return null;
+  try { applySty(body, await bookCss(b, doc, dirOf(item.href))); } catch (e) {}
   body.querySelectorAll('script,style,link,iframe,object,embed,audio,video,form,input,button,noscript,template').forEach(n => n.remove());
   /* lo que el libro esconde (hidden, display:none) también se quita: al no cargar sus estilos, saldría a la vista
      (típico: la misma portada otra vez en pequeño, o un marcador para lectores antiguos) */
+  /* lo que el libro esconde con sus clases (solo cosas cortas: un bloque largo escondido suele ser para otro tipo de lector) */
+  body.querySelectorAll('[data-lxdel]').forEach(n => { if (n.textContent.length < 300 && !n.querySelector('[data-lxid]')) n.remove(); else n.removeAttribute('data-lxdel'); });
   body.querySelectorAll('[hidden],[style]').forEach(n => {
     if (n.hasAttribute('hidden') || /display\s*:\s*none|visibility\s*:\s*hidden/i.test(n.getAttribute('style') || '')) n.remove();
   });
   body.querySelectorAll('*').forEach(n => {
+    /* las anclas (#id) se guardan aparte: el índice apunta a ellas para saber dónde empieza cada capítulo */
+    const aid = n.getAttribute('id') || (n.tagName.toLowerCase() === 'a' ? n.getAttribute('name') : null);
+    if (aid) n.setAttribute('data-lxid', aid);
     [...n.attributes].forEach(a => {
       const an = a.name.toLowerCase();
       if (an.startsWith('on') || an === 'style' || an === 'class' || an === 'id') n.removeAttribute(a.name);
     });
+  });
+  body.querySelectorAll('[data-lxsty]').forEach(n => { n.setAttribute('style', n.getAttribute('data-lxsty')); n.removeAttribute('data-lxsty'); });
+  /* huecos que el libro hacía con estilos (que aquí no se cargan): bloques vacíos o solo con <br> y saltos repetidos.
+     Sin esto, alrededor de las fotos salen separaciones enormes */
+  const MEDIA = 'img,image,svg,table,hr,video,audio';
+  for (let k = 0; k < 3; k++) {
+    body.querySelectorAll('p,div,span,section,blockquote,center,figure').forEach(n => {
+      if (n === body || n.textContent.trim() || n.querySelector(MEDIA)) return;
+      /* si era el destino de una entrada del índice, el ancla se conserva (sin ocupar sitio) */
+      const keep = [n, ...n.querySelectorAll('[data-lxid]')].filter(x => x.hasAttribute('data-lxid'));
+      keep.forEach(x => { const a = body.ownerDocument.createElementNS(n.namespaceURI || 'http://www.w3.org/1999/xhtml', 'a'); a.setAttribute('data-lxid', x.getAttribute('data-lxid')); n.before(a); });
+      n.remove();
+    });
+  }
+  body.querySelectorAll('br').forEach(n => {
+    let p = n.previousSibling;
+    while (p && p.nodeType === 3 && !p.textContent.trim()) p = p.previousSibling;
+    if (p && p.nodeType === 1 && p.tagName.toLowerCase() === 'br') n.remove();
+    else if (!p && n.parentNode && n.parentNode !== body) n.remove();
   });
   return body;
 }
@@ -375,7 +529,39 @@ async function chapterHtml(b, item, vid) {
     prev = { u, el: im };
   }
   body.querySelectorAll('a').forEach(a => a.removeAttribute('href'));
+  chapBreaks(b, item, body);
   return body.innerHTML;
+}
+
+/* Varios capítulos dentro de un mismo archivo: cada uno empieza en página nueva, como en el libro impreso.
+   Si no, al ir a un capítulo desde el índice aparecía arriba el final del anterior y parecía que caías a la mitad. */
+const INL = /^(a|span|b|i|em|strong|small|font|u|s|sup|sub|abbr|cite|q|code|br)$/i;
+function chapBreaks(b, item, body) {
+  try {
+    const idx = b.spine.indexOf(item);
+    if (idx < 0) return;
+    const xs = b.toc.filter(x => x.i === idx && x.sh && x.f);
+    if (!xs.length) return;
+    const doc = body.ownerDocument;
+    for (const x of xs) {
+      let t = null;
+      for (const e of body.querySelectorAll('[data-lxid]')) if (e.getAttribute('data-lxid') === x.f) { t = e; break; }
+      if (!t) continue;
+      /* sube mientras el ancla sea lo primero de su contenedor (así se corta antes del bloque entero del capítulo) */
+      const before = (p, c) => { const r = doc.createRange(); r.setStart(p, 0); r.setEndBefore(c); return r.toString().trim() || r.cloneContents().querySelector && r.cloneContents().querySelector('img,image,svg,table,hr'); };
+      while (t.parentNode && t.parentNode !== body && !before(t.parentNode, t)) t = t.parentNode;
+      /* un ancla suelta en línea (<a id> vacío): el corte va en el bloque que la sigue */
+      if (INL.test(t.localName || t.tagName)) {
+        let nx = t.nextElementSibling;
+        while (nx && INL.test(nx.localName || nx.tagName) && !nx.textContent.trim()) nx = nx.nextElementSibling;
+        if (!nx || INL.test(nx.localName || nx.tagName)) continue;
+        t = nx;
+      }
+      /* lo primero del archivo ya empieza en página nueva */
+      if (!before(body, t)) continue;
+      t.setAttribute('class', ((t.getAttribute('class') || '') + ' lx-chbrk').trim());
+    }
+  } catch (e) {}
 }
 
 /* ---------- estado ---------- */
@@ -848,7 +1034,7 @@ function pageOfOff(off) {
     let n, acc = 0;
     while ((n = w.nextNode())) {
       const l = n.nodeValue.length;
-      if (acc + l > off || (acc + l === off && l)) {
+      if (acc + l > off) {
         const rg = document.createRange(), k = Math.max(0, Math.min(l - 1, off - acc));
         rg.setStart(n, k); rg.setEnd(n, Math.min(l, k + 1));
         const r = [...rg.getClientRects()].find(x => x.width > 0 || x.height > 0);
@@ -857,6 +1043,8 @@ function pageOfOff(off) {
       }
       acc += l;
     }
+    /* un desplazamiento justo al final del capítulo: es el último carácter */
+    if (off >= acc && acc > 0) return pageOfOff(acc - 1);
   } catch (e) {}
   return null;
 }
@@ -895,6 +1083,7 @@ function paint() {
   }
   paintBm();
   paintCh();
+  if (bk && bk.fragShared) syncLabel();
   /* el ancla se calcula con calma (obliga a maquetar): no en el cuadro en que se pasa la página */
   curOff = null; clearTimeout(anchorT); anchorT = setTimeout(() => { curOff = anchorOff(); }, 160);
   rtMark(); savePos();
@@ -1129,12 +1318,24 @@ function realign() {
 }
 function adjDrop() {
   clearTimeout(adjT);
-  if (adj) { adj.el.remove(); adj = null; }
+  if (adj) { adj.el.remove(); if (adj.top) adj.top.remove(); adj = null; }
+}
+/* lo que cambia la maquetación: si cambia, lo preparado de antemano ya no vale */
+const laySig = () => [P.fs, P.lh, P.pad, P.font, P.paras, P.cols, P.mode, wrapEl ? wrapEl.clientWidth : 0, wrapEl ? wrapEl.clientHeight : 0].join('|');
+/* foto de la página actual, para que al cambiar de capítulo la animación arranque sin tener que copiar el capítulo entero en ese momento */
+function mkSnap(tx) {
+  const snap = moveEl.cloneNode(true);
+  snap.removeAttribute('id'); snap.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+  const nv = snap.querySelector('.lx-chnav'); if (nv) nv.remove();
+  snap.className = 'lx-cp lx-snap';
+  snap.style.cssText = 'position:absolute;top:0;bottom:0;left:0;transition:none;pointer-events:none;background:var(--lx-bg);width:' + snapW() + 'px';
+  snap.style.transform = `translate3d(${tx}px,0,0)`;
+  return snap;
 }
 function adjSched() {
   clearTimeout(adjT);
   if (!el || !bk || P.mode === 'scroll' || P.anim === 'none' || REDUCE) { if (adj) adjDrop(); return; }
-  if (adj && (adj.si !== si || adj.page !== page)) adjDrop();
+  if (adj && (adj.si !== si || adj.page !== page || adj.sig !== laySig())) adjDrop();
   const d = page >= pages - 1 && si < bk.spine.length - 1 ? 1 : page === 0 && si > 0 ? -1 : 0;
   /* sin tocar nada se precarga el HTML del siguiente para que abrirlo no espere */
   adjT = setTimeout(() => {
@@ -1174,7 +1375,12 @@ async function adjPrep(d, s0, p0) {
     let tx = 0;
     if (d < 0) { const pg = Math.max(1, Math.round((col.scrollWidth + P.pad) / W)); tx = -(pg - 1) * W; }
     mv.style.transform = `translate3d(${tx}px,0,0)`;
-    adjDrop(); adj = { d, si: s0, page: p0, el: c };
+    adjDrop(); adj = { d, si: s0, page: p0, el: c, sig: laySig() };
+    /* la foto de la página que sale, ya maquetada y escondida encima (solo para deslizar) */
+    if (P.anim === 'slide' && P.mode === 'page') {
+      const top = document.createElement('div'); top.className = 'lx-slv';
+      top.appendChild(mkSnap(-p0 * W)); c.after(top); adj.top = top;
+    }
   } catch (e) { /* sin vecino preparado se usa la carga normal */ }
   finally { adjBusy = false; }
 }
@@ -1220,10 +1426,18 @@ async function show(i, o) {
   else if (o.end) gotoFrac(1);
   else if (o.pct != null && o.pct > 0) gotoFrac(o.pct, o.near);
   if (o.off != null && P.mode === 'page') { const pg = pageOfOff(o.off); if (pg != null) { page = pg; paint(); } }
+  /* entrada del índice con ancla: se va a la página exacta donde está */
+  if (o.frag) {
+    const a = anchorEl(o.frag);
+    if (a && P.mode === 'page') { const pg = anchorPage(a); if (pg != null) { page = pg; paint(); } }
+    else if (a) { try { wrapEl.scrollTop = Math.max(0, a.getBoundingClientRect().top - wrapEl.getBoundingClientRect().top + wrapEl.scrollTop - 8); } catch (e) {} }
+  }
   void move.offsetWidth;
   move.style.transition = prevTr;
-  const ch = bk.toc.filter(x => x.i <= si).pop();
-  paintHead(ch && ch.label);
+  fragPages();
+  const ch = tocAt(si, frac(), null, page);
+  paintHead(ch && ch.label); lastLb = ch && ch.label;
+  fragPcts(bk);
   move.classList.remove('lx-out');
   const nav = navEl;
   nav.querySelector('[data-x="chprev"]').hidden = si <= 0;
@@ -1240,7 +1454,7 @@ function paintHead(label) {
   titleEl.textContent = (b && b.title) || m.title || bk.title || '';
   authEl.textContent = (b && b.author) || (m.creators && m.creators[0]) || '';
   const n = t('lxChapter', si + 1, bk.spine.length);
-  chapEl.textContent = label ? `${label} · ${n}` : n;
+  chapEl.textContent = label || n;
 }
 
 /* fundido real entre páginas: sale la actual, entra la nueva (antes solo se notaba al cambiar de capítulo) */
@@ -1261,26 +1475,39 @@ function fadeTurn(n) {
 /* Cambio de capítulo con la misma animación que entre páginas: se deja una foto de la página que sale encima,
    se carga el capítulo nuevo debajo y la foto sale (deslizar, desvanecer o pasar hoja). */
 let chapDone = null;
+/* la foto de la página que sale lleva fondo opaco en TODO su ancho (todas las páginas del capítulo):
+   si no, al estar desplazada hacia la izquierda, la última página quedaba sin fondo y se veía el capítulo nuevo debajo */
+const snapW = () => Math.max(wrapEl.clientWidth, (pages + 1) * wrapEl.clientWidth, colEl.scrollWidth + wrapEl.clientWidth);
+function snapHold(snap) {
+  const h = document.createElement('div');
+  h.className = 'lx-snap';
+  h.style.cssText = 'position:absolute;inset:0;overflow:hidden;background:var(--lx-bg);pointer-events:none;z-index:2';
+  h.appendChild(snap);
+  return h;
+}
 async function chapTurn(d, i, o, from) {
   o = o || {}; from = +from || 0;
   if (P.anim === 'none' || REDUCE || P.mode === 'scroll' || !moveEl.animate || !wrapEl.clientWidth) return show(i, o);
   if (curling && curlEnd) curlEnd();
   const W = wrapEl.clientWidth, H = wrapEl.clientHeight, oldTx = -page * W, ty = tapY, was = si;
   /* con el capítulo vecino ya preparado la animación empieza al instante y el capítulo se carga al terminar */
-  if (adj && adj.d === d && adj.si === si && adj.page === page) { const A = adj; adj = null; return chapTurnA(A, d, i, o, from, W, oldTx, ty, was); }
+  if (adj && adj.d === d && adj.si === si && adj.page === page && adj.sig === laySig()) { const A = adj; adj = null; return chapTurnA(A, d, i, o, from, W, oldTx, ty, was); }
   const snap = moveEl.cloneNode(true);
   snap.removeAttribute('id'); snap.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
   const nv = snap.querySelector('.lx-chnav'); if (nv) nv.remove();
   snap.className = 'lx-cp lx-snap';
-  snap.style.cssText = 'position:absolute;inset:0;transition:none;pointer-events:none';
+  snap.style.cssText = 'position:absolute;top:0;bottom:0;left:0;transition:none;pointer-events:none;background:var(--lx-bg);width:' + snapW() + 'px';
   snap.style.transform = `translate3d(${oldTx + from}px,0,0)`;
-  moveEl.after(snap);
+  /* la foto va dentro de una caja opaca del tamaño de la pantalla: el texto de la página está fuera de la caja
+     del clon (desplazado), así que el fondo del clon no lo tapaba y el capítulo nuevo se veía debajo, superpuesto */
+  const hold = snapHold(snap);
+  moveEl.after(hold);
   let done = false; const anims = [];
   const fin = () => {
     if (done) return; done = true; chapDone = null;
     anims.forEach(a => { try { a.cancel(); } catch (e) {} });
     if (curlEnd && cg && cg.chap) curlEnd();
-    snap.remove();
+    snap.remove(); hold.remove();
   };
   chapDone = fin;
   try { await show(i, { ...o, snap: true }); } catch (e) { fin(); return; }
@@ -1291,33 +1518,31 @@ async function chapTurn(d, i, o, from) {
   if (anim === 'curl' && colEl.textContent.length > 60000) anim = 'fade';
   if (anim === 'curl') {
     const g = curlChap(d, snap, oldTx, ty);
-    if (g) { curlRun(curlGone(g), window.__LXDUR || (from ? 460 : 560), fin, 0.16); return; }
+    if (g) { hold.remove(); curlRun(curlGone(g), window.__LXDUR || (from ? 460 : 560), fin, 0.16); return; }
+    if (!hold.contains(snap)) hold.appendChild(snap);
     anim = 'fade';
   }
   if (anim === 'slide') {
     /* en pila: la página vieja (encima) se va; la nueva queda quieta debajo y se descubre */
-    const opt = { duration: from ? 480 : 650, easing: 'cubic-bezier(.4,.12,.3,1)', fill: 'forwards' };
+    const opt = { duration: from ? 440 : 600, easing: 'cubic-bezier(.3,.5,.25,1)', fill: 'forwards' };
     const top = document.createElement('div'), sh = document.createElement('div');
     top.className = 'lx-slv on'; sh.className = 'lx-slsh on'; sh.style.opacity = SL_SH;
     snap.style.transform = `translate3d(${oldTx}px,0,0)`;
-    moveEl.after(sh); sh.after(top); top.appendChild(snap);
+    moveEl.after(sh); sh.after(top); top.appendChild(snap); hold.remove();
     const cl = fin0 => { top.remove(); sh.remove(); };
     const f0 = fin; chapDone = () => { cl(); f0(); };
     anims.push(sh.animate([{ opacity: SL_SH * (1 - Math.min(1, Math.abs(from) / W)) }, { opacity: 0 }], opt));
     const a = top.animate([tr(from), tr(-d * W)], opt); anims.push(a); a.onfinish = () => { cl(); f0(); };
   } else {
     const opt = { duration: from ? 160 : 210, easing: 'ease-out', fill: 'forwards' };
-    anims.push(snap.animate([{ opacity: 1 }, { opacity: 0 }], opt));
+    anims.push(hold.animate([{ opacity: 1 }, { opacity: 0 }], opt));
     const a = moveEl.animate([{ opacity: 0 }, { opacity: 1 }], opt); anims.push(a); a.onfinish = fin;
   }
 }
 function chapTurnA(A, d, i, o, from, W, oldTx, ty, was) {
-  const snap = moveEl.cloneNode(true);
-  snap.removeAttribute('id'); snap.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
-  const nv = snap.querySelector('.lx-chnav'); if (nv) nv.remove();
-  snap.className = 'lx-cp lx-snap';
-  snap.style.cssText = 'position:absolute;inset:0;transition:none;pointer-events:none';
-  snap.style.transform = `translate3d(${oldTx}px,0,0)`;
+  const pre = P.anim === 'slide' && A.top && A.top.firstChild ? A.top : null;
+  const snap = pre ? pre.firstChild : mkSnap(oldTx);
+  const hold = pre ? document.createElement('div') : snapHold(snap);
   A.el.style.visibility = 'visible';
   let done = false; const anims = [], extra = [];
   busy = true;                                  /* durante la animación no se aceptan más gestos */
@@ -1325,7 +1550,7 @@ function chapTurnA(A, d, i, o, from, W, oldTx, ty, was) {
     if (done) return; done = true; chapDone = null;
     anims.forEach(a => { try { a.cancel(); } catch (e) {} });
     if (curlEnd && cg && cg.chap) curlEnd();
-    extra.forEach(x => x.remove()); snap.remove(); A.el.remove();
+    extra.forEach(x => x.remove()); snap.remove(); hold.remove(); A.el.remove(); if (A.top) A.top.remove();
   };
   const after = async () => {
     if (done) return;
@@ -1340,23 +1565,35 @@ function chapTurnA(A, d, i, o, from, W, oldTx, ty, was) {
   const tr = x => ({ transform: `translate3d(${x}px,0,0)` });
   let anim = P.anim;
   if (anim === 'curl') {
-    A.el.after(snap);
+    A.el.after(hold);
     const g = curlChap(d, snap, oldTx, ty);
-    if (g) { curlRun(curlGone(g), window.__LXDUR || (from ? 460 : 560), after, 0.16); return; }
+    if (g) { hold.remove(); curlRun(curlGone(g), window.__LXDUR || (from ? 460 : 560), after, 0.16); return; }
+    if (!hold.contains(snap)) hold.appendChild(snap);
     anim = 'fade';
   }
   if (anim === 'slide') {
-    const opt = { duration: from ? 480 : 650, easing: 'cubic-bezier(.4,.12,.3,1)', fill: 'forwards' };
-    const top = document.createElement('div'), sh = document.createElement('div');
+    /* misma duración que un pase de página normal (al soltar un arrastre, lo que falta de recorrido) */
+    const opt = { duration: from ? Math.max(170, Math.round(480 * (W - Math.min(W, Math.abs(from))) / W)) : 600, easing: 'cubic-bezier(.3,.5,.25,1)', fill: 'forwards' };
+    const top = pre || document.createElement('div'), sh = document.createElement('div');
     top.className = 'lx-slv on'; sh.className = 'lx-slsh on';
     sh.style.opacity = SL_SH * (1 - Math.min(1, Math.abs(from) / W));
-    A.el.after(sh); sh.after(top); top.appendChild(snap); extra.push(sh, top);
+    if (pre) { top.before(sh); extra.push(sh, top); }
+    else { A.el.after(sh); sh.after(top); top.appendChild(snap); extra.push(sh, top); }
     anims.push(sh.animate([{ opacity: sh.style.opacity }, { opacity: 0 }], opt));
-    const a = top.animate([tr(from), tr(-d * W)], opt); anims.push(a); a.onfinish = after;
+    const a = top.animate([tr(from), tr(-d * W)], opt); anims.push(a);
+    /* el capítulo nuevo se monta DEBAJO mientras la hoja se desliza (la animación va por la tarjeta gráfica y no se
+       frena); así al terminar ya está listo y no hay un parón entre la animación y poder seguir leyendo */
+    let shown = null;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (done || shown) return;
+      busy = false;
+      shown = show(i, { ...o, snap: true }).catch(() => {});
+    }));
+    a.onfinish = async () => { if (done) return; if (shown) { await shown; finish(); } else after(); };
   } else {
     const opt = { duration: from ? 160 : 210, easing: 'ease-out', fill: 'forwards' };
-    A.el.after(snap);
-    const a = snap.animate([{ opacity: 1 }, { opacity: 0 }], opt); anims.push(a); a.onfinish = after;
+    if (!hold.isConnected) A.el.after(hold);
+    const a = hold.animate([{ opacity: 1 }, { opacity: 0 }], opt); anims.push(a); a.onfinish = after;
   }
 }
 function go(d, keepUi, from) {
@@ -1378,6 +1615,20 @@ function go(d, keepUi, from) {
   if (d < 0 && si > 0) return chapTurn(-1, si - 1, { end: true }, from);
 }
 
+/* Al abrir un libro que está en "por leer" o "abandonado" se ofrece marcarlo como "leyendo".
+   Una vez por sesión de lectura; si se dice que no, no se vuelve a preguntar hasta pasadas unas horas (al día siguiente). */
+const RDQ_MS = 12 * 3600 * 1000;
+function askReading(bid) {
+  const b = curBook();
+  if (!b || b.id !== bid || !API.status || !API.setStatus || !el || !el.classList.contains('on')) return;
+  const st = API.status(b);
+  if (st !== 'unread' && st !== 'dropped') return;
+  try { const t0 = +localStorage.getItem('por-leer-rdq:' + b.id); if (t0 && Date.now() - t0 < RDQ_MS) return; } catch (e) {}
+  if (dockEl.classList.contains('on') || panelEl.classList.contains('on')) return;
+  dock(`<span class="lx-dlbl">${esc(T('rdAsk'))}</span>
+    <button type="button" class="lx-dbtn pri" data-x="rdyes">${esc(T('rdYes'))}</button>
+    <button type="button" class="lx-dbtn" data-x="rdno">${esc(T('notNow'))}</button>`);
+}
 /* Al llegar al final del último capítulo se ofrece marcar el libro como leído */
 function askFinish(force) {
   const b = curBook();
@@ -1476,13 +1727,13 @@ function stMove(dx) {
 function stFinish(ok, tap) {
   const s = stk; if (!s || s.fin) return;
   s.fin = true; s.ok = ok;
-  if (tap) { requestAnimationFrame(() => { if (stk === s && !s.anims.length) stRun(s, ok, 650); }); return; }
+  if (tap) { void slv.offsetWidth; stRun(s, ok, 600); return; }
   stRun(s, ok, 0);
 }
 function stRun(s, ok, fixed) {
   const W = s.W, to = ok ? (s.d > 0 ? -W : W) : 0, from = s.x;
   const dur = fixed || Math.max(170, Math.round(480 * Math.abs(to - from) / W));
-  const opt = { duration: dur, easing: 'cubic-bezier(.4,.12,.3,1)', fill: 'forwards' };
+  const opt = { duration: dur, easing: 'cubic-bezier(.3,.5,.25,1)', fill: 'forwards' };
   const a1 = slv.animate([{ transform: slX(from) }, { transform: slX(to) }], opt);
   const o0 = parseFloat(slSh.style.opacity) || 0;
   const a2 = slSh.animate([{ opacity: o0 }, { opacity: ok ? 0 : SL_SH }], opt);
@@ -1977,11 +2228,102 @@ function back() {
 }
 
 const when = ts => { try { return new Date(ts).toLocaleDateString(isEn() ? 'en' : 'es', { day: 'numeric', month: 'short' }); } catch (e) { return ''; } };
-const chLabel = i => { const ch = bk.toc.filter(x => x.i <= i).pop(); return (ch && ch.label) || t('lxChapter', i + 1, bk.spine.length); };
+/* ---- varios capítulos en un mismo archivo: posición de cada ancla dentro de su hoja ---- */
+const tagless = tx => tx.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
+function rawFragPct(raw, f) {
+  const re = new RegExp('\\b(?:id|name)\\s*=\\s*["\']' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '["\']');
+  const m = re.exec(raw); if (!m) return 0;
+  const st = raw.lastIndexOf('<', m.index);
+  const total = tagless(raw).length || 1;
+  return Math.max(0, Math.min(0.9999, tagless(raw.slice(0, st < 0 ? m.index : st)).length / total));
+}
+function fragPcts(b) {
+  if (!b) return null;
+  if (b.fragP) return b.fragP;
+  const grp = new Map(); b.toc.forEach(x => { if (x.sh) (grp.get(x.i) || grp.set(x.i, []).get(x.i)).push(x); });
+  if (!grp.size) return (b.fragP = Promise.resolve());
+  b.fragP = (async () => {
+    for (const [i, xs] of grp) { let raw = ''; try { raw = await b.grab(b.spine[i].href); } catch (e) {} xs.forEach(x => { x.pct = raw ? rawFragPct(raw, x.f) : 0; }); }
+    b.fragShared = true;
+    if (bk === b && el && el.classList.contains('on')) syncLabel(true);
+  })();
+  return b.fragP;
+}
+/* entrada del índice en la que se está: la última que empieza antes (en el mismo archivo, según el punto del texto) */
+function tocAt(i, f, list, pg) {
+  let r = null;
+  /* en el capítulo abierto se usa la página real de cada ancla (medida en pantalla); en los demás, el punto estimado del texto */
+  const here = pg != null && i === si && bk.fragPg === fragSig();
+  const L = (list || bk.toc).filter(x => x.i <= i);
+  for (const x of L) {
+    if (x.i < i) { if (!r || r.i <= x.i) r = x; continue; }
+    if (!x.sh) { r = x; continue; }
+    const ok = here && x.pg != null ? x.pg <= pg : (x.pct == null || x.pct <= f + 0.0004);
+    if (ok) r = x;
+  }
+  return r;
+}
+/* página de cada ancla del índice en el capítulo abierto (se recalcula al cambiar letra, giro, etc.) */
+const fragSig = () => si + '|' + pages + '|' + (wrapEl ? wrapEl.clientWidth : 0) + '|' + P.fs + '|' + P.lh + '|' + P.pad + '|' + P.font + '|' + P.mode;
+function anchorEl(f) {
+  try { return colEl.querySelector('[data-lxid="' + (window.CSS && CSS.escape ? CSS.escape(f) : f.replace(/["\\]/g, '\\$&')) + '"]'); } catch (e) { return null; }
+}
+/* página donde empieza un ancla: su primer trozo con caja; si está vacía (<a id> suelto), el texto que la sigue */
+function anchorPage(a) {
+  if (!a) return null;
+  const cr = colEl.getBoundingClientRect(), ww = wrapEl.clientWidth;
+  if (!ww) return null;
+  let r = [...a.getClientRects()].find(x => x.width > 0 && x.height > 0);
+  if (!r) {
+    const w = document.createTreeWalker(colEl, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    w.currentNode = a;
+    let n;
+    while (!r && (n = w.nextNode())) {
+      if (n.nodeType === 3 && !n.nodeValue.trim()) continue;
+      if (n.nodeType === 1 && !/^(img|svg|image|hr)$/i.test(n.tagName)) continue;
+      if (n.nodeType === 3) { const rg = document.createRange(); rg.selectNodeContents(n); r = [...rg.getClientRects()].find(x => x.width > 0 || x.height > 0); }
+      else r = [...n.getClientRects()].find(x => x.width > 0 && x.height > 0);
+    }
+  }
+  if (!r) return null;
+  return Math.max(0, Math.min(pages - 1, pageOfRect(r, cr, ww)));
+}
+/* desplazamiento en caracteres de un ancla: así su punto en el capítulo es exacto (el del archivo crudo se desvía con las imágenes) */
+function anchorChars(a) {
+  const w = document.createTreeWalker(colEl, NodeFilter.SHOW_TEXT);
+  let n, acc = 0, tot = 0, at = null;
+  while ((n = w.nextNode())) {
+    if (at == null && (a.compareDocumentPosition(n) & (Node.DOCUMENT_POSITION_FOLLOWING | Node.DOCUMENT_POSITION_CONTAINED_BY))) at = acc;
+    acc += n.nodeValue.length;
+  }
+  tot = acc;
+  return { o: at == null ? tot : at, tot };
+}
+function fragPages() {
+  if (!bk || !colEl || P.mode !== 'page') { if (bk) bk.fragPg = null; return; }
+  const sig = fragSig();
+  if (bk.fragPg === sig) return;
+  for (const x of bk.toc) {
+    if (x.i !== si || !x.f) continue;
+    const a = anchorEl(x.f);
+    if (!a) { x.pg = null; continue; }
+    x.pg = anchorPage(a);
+    try { const c = anchorChars(a); x.o = c.o; if (x.sh) x.pct = Math.max(0, Math.min(0.9999, c.o / Math.max(1, c.tot))); } catch (e) {}
+  }
+  bk.fragPg = sig;
+}
+let lastLb = null;
+function syncLabel(force) {
+  if (!bk || !bk.fragShared) return;
+  fragPages();
+  const ch = tocAt(si, frac(), null, page), lb = ch && ch.label;
+  if (force || lb !== lastLb) { lastLb = lb; paintHead(lb); }
+}
+const chLabel = (i, p) => { const ch = tocAt(i, p || 0); return (ch && ch.label) || t('lxChapter', i + 1, bk.spine.length); };
 
 /* Entradas del índice que no son parte del libro: derechos, créditos, portada, "índice" dentro del índice…
    Se esconden de la lista de capítulos (el libro sigue teniéndolas y se pueden pasar de página). */
-const JUNK = /^\s*(?:©\s*)?(?:copyright|copy\s*right|derechos(?:\s+de\s+autor)?|todos\s+los\s+derechos|all\s+rights|aviso\s+legal|legal(?:\s+(?:notice|page|information|disclaimer))?|p[aá]gina\s+legal|licen[cs]e|licencia|colof[oó]n|colophon|imprint|cr[eé]ditos?(?:\s+de\s+(?:la\s+)?edici[oó]n)?|credits?|ficha\s+t[eé]cnica|isbn|cover(?:\s+page)?|portada|portadilla|contraportada|back\s+cover|title\s+page|half[\s-]?title|p[aá]gina\s+de\s+t[ií]tulo|t[ií]tulo|table\s+of\s+contents|contents|[ií]ndice|tabla\s+de\s+contenidos?|contenido|about\s+(?:the\s+)?publisher|sobre\s+(?:la|el)\s+editor(?:ial)?|also\s+by|otros\s+(?:t[ií]tulos|libros)\s+de.*|more\s+books\s+by.*|newsletter|ebook\s+edition|edici[oó]n\s+digital|nota\s+legal|publisher|editorial)\s*\.?\s*$/i;
+const JUNK = /^\s*(?:©\s*)?(?:copyright|copy\s*right|derechos(?:\s+de\s+autor)?|todos\s+los\s+derechos|all\s+rights|aviso\s+legal|legal(?:\s+(?:notice|page|information|disclaimer))?|p[aá]gina\s+legal|licen[cs]e|licencia|colof[oó]n|colophon|imprint|cr[eé]ditos?(?:\s+de\s+(?:la\s+)?edici[oó]n)?|credits?|ficha\s+t[eé]cnica|isbn|cover(?:\s+page)?|portada|portadilla|contraportada|back\s+cover|title\s+page|half[\s-]?title|p[aá]gina\s+de\s+t[ií]tulo|t[ií]tulo|table\s+of\s+contents|contents|[ií]ndice|tabla\s+de\s+contenidos?|contenido|dedicatorias?|dedications?|agradecimientos?|acknowledge?ments?|sobre\s+(?:el|la)\s+(?:autor|autora)|acerca\s+de\s+(?:el|la)\s+(?:autor|autora)|about\s+the\s+authors?|mapas?|maps?|about\s+(?:the\s+)?publisher|sobre\s+(?:la|el)\s+editor(?:ial)?|also\s+by|otros\s+(?:t[ií]tulos|libros)\s+de.*|more\s+books\s+by.*|newsletter|ebook\s+edition|edici[oó]n\s+digital|nota\s+legal|publisher|editorial)\s*\.?\s*$/i;
 const junkLabel = lb => JUNK.test(String(lb || '').replace(/\s+/g, ' '));
 /* pistas dentro de la propia hoja: una hoja corta con © o "todos los derechos reservados" no es un capítulo */
 const LEGAL = /©|\bcopyright\b|all\s+rights\s+reserved|todos\s+los\s+derechos|derechos\s+reservados|\bisbn\b|reservados\s+todos/i;
@@ -2005,7 +2347,8 @@ function tocPanel(tab) {
   tocTab = tab || tocTab;
   const b = curBook();
   const shown = bk.toc.filter(x => !x.junk), tocList = shown.length ? shown : bk.toc;
-  const cuRow = tocList.filter(x => x.i <= si).pop();
+  fragPages();
+  const cuRow = tocAt(si, frac(), tocList, page);
   const marks = ((b && b.marks) || []).filter(m => verOf(m) === ver).sort((a, z) => a.i - z.i || a.p - z.p);
   const hls = ((b && b.hl) || []).filter(h => verOf(h) === ver).sort((a, z) => a.i - z.i || a.s - z.s);
   const lks = ((b && b.looks) || []).slice().sort((a, z) => z.ts - a.ts);
@@ -2023,15 +2366,18 @@ function tocPanel(tab) {
     for (let q = cj >= 0 ? par[cj] : -1; q >= 0; q = par[q]) tocOpen.add(bk.toc.indexOf(tocList[q]));
     const lv = new Array(n).fill(0); for (let j = 0; j < n; j++) lv[j] = par[j] >= 0 ? lv[par[j]] + 1 : 0;
     const vis = j => { for (let q = par[j]; q >= 0; q = par[q]) if (!tocOpen.has(bk.toc.indexOf(tocList[q]))) return false; return true; };
+    /* página (estimada, la misma cuenta del pie) en la que empieza cada entrada */
+    let tpTot = 0; try { wts(); tpTot = pageEst(0).total; } catch (e) {}
+    const tocPg = x => tpTot && bk.cum && bk.cum[x.i] != null ? Math.min(tpTot, Math.round((bk.cum[x.i] + (x.sh && x.pct ? x.pct * (bk.w[x.i] || 0) : 0)) / Math.max(1, bk.W) * tpTot) + 1) : 0;
     body = n
       ? tocList.map((x, j) => {
         if (!vis(j)) return '';
         const k = bk.toc.indexOf(x), open = tocOpen.has(k);
-        return `<div class="lx-irow lx-lv${Math.min(lv[j], 3)}"><button type="button" class="lx-item ${x === cuRow ? 'cur' : ''}" data-go="${x.i}">${esc(x.label)}</button>${kids[j] ? `<button type="button" class="lx-tg ${open ? 'open' : ''}" data-tg="${k}" aria-expanded="${open}">${I.dn}</button>` : ''}</div>`;
+        return `<div class="lx-irow lx-lv${Math.min(lv[j], 3)}"><button type="button" class="lx-item lx-tl ${x === cuRow ? 'cur' : ''}" data-go="${x.i}"${x.f ? ` data-tk="${k}"` : ''}><span class="lx-tlt">${esc(x.label)}</span>${tocPg(x) ? `<span class="lx-tpg">${tocPg(x)}</span>` : ''}</button>${kids[j] ? `<button type="button" class="lx-tg ${open ? 'open' : ''}" data-tg="${k}" aria-expanded="${open}">${I.dn}</button>` : ''}</div>`;
       }).join('')
       : `<p class="lx-note">${esc(t('lxNoToc'))}</p>`;
   } else if (tocTab === 'bm') {
-    body = marks.length ? marks.map(m => `<div class="lx-irow"><button type="button" class="lx-item" data-go="${m.i}" data-pct="${m.p}">${esc(m.tx || '…')}<small>${esc(chLabel(m.i))} · ${esc(when(m.ts))}</small></button><button type="button" class="lx-rm" data-rmm="${m.id}" aria-label="${esc(T('del'))}">${I.x}</button></div>`).join('')
+    body = marks.length ? marks.map(m => `<div class="lx-irow"><button type="button" class="lx-item" data-go="${m.i}" data-pct="${m.p}">${esc(m.tx || '…')}<small>${esc(chLabel(m.i, m.p))} · ${esc(when(m.ts))}</small></button><button type="button" class="lx-rm" data-rmm="${m.id}" aria-label="${esc(T('del'))}">${I.x}</button></div>`).join('')
       : `<p class="lx-note">${esc(T('noMarks'))}</p>`;
   } else if (tocTab === 'lk') {
     body = lks.length ? lks.map(x => `<div class="lx-irow"><button type="button" class="lx-item" ${verOf(x) === ver ? `data-go="${x.i}" data-pct="${x.p}"` : ''}><span class="lx-lk ${x.k}">${esc(T(x.k === 't' ? 'kT' : 'kD'))}</span> ${esc(x.q)}<small>${esc(verOf(x) === ver ? chLabel(x.i) : langCode(verOf(x)))} · ${esc(when(x.ts))}</small></button><button type="button" class="lx-rm" data-relk="${x.id}" aria-label="${esc(T('again'))}">${I.find}</button><button type="button" class="lx-rm" data-rml="${x.id}" aria-label="${esc(T('del'))}">${I.x}</button></div>`).join('')
@@ -2085,9 +2431,9 @@ async function celebrate(b) {
   const cols = ['#e8b84a', '#c9a6e3', '#7fc4a0', '#f08a9f', '#8ab4e8'];
   const conf = REDUCE ? '' : Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 4.7 + (i % 3) * 3).toFixed(1)}%;background:${cols[i % 5]};animation-delay:${((i * 0.13) % 1.1).toFixed(2)}s;animation-duration:${(2 + (i % 4) * 0.35).toFixed(2)}s;--r:${(i * 47) % 360}deg"></i>`).join('');
   panel(`<div class="lx-fin"><div class="lx-conf">${conf}</div>
-    <h2>${esc(T('finT'))}</h2><p class="lx-fsub">${esc(T('finSub'))}</p>
+    <h2>${esc(T('finT'))}</h2><p class="lx-fsub lx-fbk">«${esc(b.title || '')}»</p>
     <div class="lx-fcov">${cov}</div>
-    <div class="lx-ftit">${esc(b.title || '')}${b.author ? `<small>${esc(b.author)}</small>` : ''}</div>
+    ${b.author ? `<div class="lx-ftit"><small>${esc(b.author)}</small></div>` : ''}
     ${tiles.length ? `<div class="lx-ftiles">${tiles.map(([v, l]) => `<div><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`).join('')}</div>` : ''}
     <div class="lx-frate"><span>${esc(T('finRate'))}</span><div id="lxFst" class="lx-fst">${finStars(+b.rating || 0)}</div></div>
     <textarea id="lxFnote" rows="3" placeholder="${esc(T('finNotePh'))}">${esc(b.note || '')}</textarea>
@@ -2595,14 +2941,14 @@ function setPanel() {
         ${FGS.map(c => `<button type="button" data-set="fg" data-v="${c}" aria-pressed="${(P.fg || '') === c}" aria-label="${esc(c || T('fgAuto'))}" class="${c ? '' : 'auto'}" ${c ? `style="background:${c}"` : ''}>${c ? '' : 'A'}</button>`).join('')}
       </div></div>
       <div class="lx-row"><span>${esc(t('lxSize'))}</span>${rng('lxFs','lxFsV',13,30,1,`${P.fs}`,`${P.fs}`)}</div>
-      <div class="lx-row"><span>${esc(t('lxLine'))}</span>${rng('lxLh','lxLhV',12,22,1,`${Math.round(P.lh*10)}`,`${P.lh.toFixed(1)}`)}</div>
+      <div class="lx-row"><span>${esc(t('lxLine'))}</span>${rng('lxLh','lxLhV',120,220,5,`${Math.round(P.lh*20)*5}`,`${P.lh.toFixed(2)}`)}</div>
       <div class="lx-row"><span>${esc(t('lxMargin'))}</span>${rng('lxPd','lxPdV',10,46,2,`${P.pad}`,`${P.pad}`)}</div>
       <div class="lx-row"><span>${esc(T('bright'))}</span>${rng('lxBrR','lxBrV',2,100,1,`${Math.round((P.bright != null ? P.bright : (curBright != null ? curBright : 0.5)) * 100)}`,`${P.bright == null ? esc(T('brAuto')) : Math.round(P.bright * 100) + '%'}`)}</div>
       <div class="lx-row"><span>${esc(T('lxSbar'))}</span>${seg('sbar',[['hide',T('sbHide')],['show',T('sbShow')]],P.sbar)}</div>
       <div class="lx-row"><span>${esc(T('lxChb'))}</span>${seg('chb',[['hide',T('sbHide')],['show',T('sbShow')]],P.chb)}</div>
       <div class="lx-row" id="lxColsRow"${P.mode === 'page' ? '' : ' hidden'}><span>${esc(T('lxCols'))}</span>${seg('cols',[['2',T('colsTwo')],['1',T('colsOne')]],String(P.cols) === '1' ? 1 : 2)}</div>
       <div class="lx-row"><span>${esc(T('lxMode'))}</span>${seg('mode',[['page',T('lxModePage')],['scroll',T('lxModeScroll')]],P.mode)}</div>
-      <div class="lx-row" id="lxAnimRow"${P.mode === 'page' ? '' : ' hidden'}><span>${esc(t('lxAnim'))}</span>${seg('anim',[['fade',t('lxAnimFade')],['slide',t('lxAnimSlide')],['curl',T('lxAnimCurl')],['none',t('lxAnimNone')]],P.anim)}</div>
+      <div class="lx-row" id="lxAnimRow"${P.mode === 'page' ? '' : ' hidden'}><span>${esc(t('lxAnim'))}</span>${seg('anim',[['slide',t('lxAnimSlide')],['curl',T('lxAnimCurl')],['none',t('lxAnimNone')]],P.anim)}</div>
     </div>`);
   panelPos = pp;
   const bind = (id, out, fn) => {
@@ -2612,7 +2958,7 @@ function setPanel() {
   };
   const mk = (f, l) => { f.label = l; return f; };
   bind('lxFs','lxFsV', mk(v => { P.fs = v; }, v => v));
-  bind('lxLh','lxLhV', mk(v => { P.lh = v / 10; }, v => (v / 10).toFixed(1)));
+  bind('lxLh','lxLhV', mk(v => { P.lh = v / 100; }, v => (v / 100).toFixed(2)));
   bind('lxPd','lxPdV', mk(v => { P.pad = v; }, v => v));
   const sa = $('#lxSchA', el), sb = $('#lxSchB', el), sbr = $('#lxSchBr', el);
   [[sa, 'schA'], [sb, 'schB']].forEach(([inp, k]) => inp && inp.addEventListener('change', () => { if (/^\d{1,2}:\d{2}$/.test(inp.value)) { P[k] = inp.value; savePrefs(); schTick(true); } }));
@@ -3383,6 +3729,11 @@ function onTap(e) {
   const g = e.target.closest('[data-go]');
   if (g) {
     let pct = g.dataset.pct != null ? +g.dataset.pct : null;
+    if (g.dataset.tk != null) {
+      const tx = bk.toc[+g.dataset.tk], idxGo = +g.dataset.go;
+      const go2 = async () => { try { await fragPcts(bk); } catch (er) {} uiWas = false; closePanel(); show(idxGo, { pct: tx && tx.sh && tx.pct != null ? tx.pct : null, frag: tx && tx.f ? tx.f : null }); };
+      go2(); return;
+    }
     let para = null;
     if (g.dataset.hl) {
       const h = (curBook().hl || []).find(x => x.id === g.dataset.hl);
@@ -3448,6 +3799,8 @@ function onTap(e) {
     case 'trate': { const rs = [0.8, 1, 1.25, 1.5, 2]; P.rate = rs[(rs.indexOf(P.rate) + 1) % rs.length]; savePrefs(); if (tts && !tts.paused) ttsGo(tts.k); else ttsDock(); return; }
     case 'tstop': return ttsStop();
     case 'dockx': hlEdit = null; return hideDock();
+    case 'rdyes': hideDock(); return markAs('reading');
+    case 'rdno': { const b = curBook(); try { if (b) localStorage.setItem('por-leer-rdq:' + b.id, String(Date.now())); } catch (e) {} return hideDock(); }
     case 'finyes': { const b = curBook(); hideDock(); if (b) { API.markRead(b); celebrate(b); } return; }
     case 'finx': return finClose();
     case 'finish': return askFinish(true);
@@ -3644,6 +3997,7 @@ async function open(b) {
   } catch (e) { busy = false; loadErr(e); return; }
   openedAt = performance.now(); rtLast = Date.now();
   startBright();
+  setTimeout(() => askReading(b.id), 1800);
   setTimeout(labelVers, 1200);
   setTimeout(() => { if (bk) markJunk(bk); }, 900);
   /* la tabla de equivalencias entre versiones se prepara sola al rato, para que el primer cambio sea al instante */
@@ -3654,5 +4008,5 @@ async function open(b) {
 /* guardar ya (la app se va a segundo plano o la quitan de recientes) */
 function saveNow() { if (el && el.classList.contains('on') && bk) { clearTimeout(posT); rtMark(true); writePos(); } }
 window.__LECTOR__ = { open, close, back, save: saveNow, isOpen: () => !!(el && el.classList.contains('on')) };
-if (window.__LXTEST__) window.__LXTEST__.lx = { where: () => alWhere, getAlign, alPos, herePos, paraMap, refineSel, isoOf, webTr, state: () => ({ ver, si, page, pages, busy, curling }) };
+if (window.__LXTEST__) window.__LXTEST__.lx = { where: () => alWhere, getAlign, alPos, herePos, paraMap, refineSel, isoOf, webTr, askReading, anc: f => { const a = anchorEl(f); const sel = '[data-lxid="' + CSS.escape(f) + '"]'; return { found: !!a, sel, q: !!colEl.querySelector(sel), pg: anchorPage(a), page, pages }; }, dbg: () => ({ o: anchorOff(), p: pageOfOff(anchorOff()), page, cur: curOff }), state: () => ({ ver, si, page, pages, busy, curling }) };
 })();

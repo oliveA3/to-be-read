@@ -90,6 +90,8 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
 .lx-col sub{top:.22em}
 .lx-col :is(h1,h2,h3,h4,h5,h6){break-after:avoid!important}
 .lx-col img,.lx-col svg{break-inside:avoid!important}
+/* capítulo que empieza dentro del mismo archivo que el anterior: a página nueva */
+.lx-col .lx-chbrk{break-before:column!important;-webkit-column-break-before:always!important;margin-top:0}
 .lx-col blockquote{margin:var(--lx-ln) 1.2em;color:var(--lx-soft)}
 .lx-col :is(ul,ol,dl,figure,pre,table){margin:var(--lx-ln) 0}
 .lx-col :is(ul,ol){padding-left:1.4em}
@@ -122,6 +124,9 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
   padding:11px 16px;font-size:15px;line-height:1.35;border-bottom:1px solid var(--lx-line);cursor:pointer}
 .lx-item:active{background:var(--lx-sel)}
 .lx-item.cur{color:var(--lx-fg);font-weight:700;background:var(--lx-sel)}
+.lx-item.lx-tl{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.lx-tlt{min-width:0;flex:1;overflow-wrap:anywhere}
+.lx-tpg{flex:none;color:var(--lx-soft);font-size:13px;font-variant-numeric:tabular-nums}
 .lx-item small{display:block;color:var(--lx-soft);font-size:12.5px;margin-top:3px}
 .lx-item mark{background:var(--lx-sel);color:inherit;border-radius:3px;padding:0 2px}
 
@@ -374,6 +379,7 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
 .lx-fin{position:relative;min-height:100%;padding:34px 20px 30px;text-align:center;overflow:hidden;font-family:var(--lx-ui)}
 .lx-fin h2{margin:0;font:700 26px var(--lx-ui);color:var(--lx-ac)}
 .lx-fsub{margin:4px 0 14px;color:var(--lx-soft);font-size:14px}
+.lx-fsub.lx-fbk{color:var(--lx-fg);font:600 18px/1.3 var(--lx-ui);margin:6px 18px 14px;overflow-wrap:anywhere}
 .lx-fcov{width:min(46%,190px);margin:0 auto 14px}
 .lx-fcov img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 8px 26px rgba(0,0,0,.32)}
 .lx-fcl{aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;border-radius:6px;background:linear-gradient(135deg,#6a2f8f,#2a1245);color:#fff;font:700 54px var(--lx-ui);box-shadow:0 8px 26px rgba(0,0,0,.32)}

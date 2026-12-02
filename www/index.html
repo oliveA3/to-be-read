@@ -193,6 +193,7 @@ body.nostrike .read .btitle,body.nostrike .read .bauth{text-decoration:none}
 .hero h2{font-family:var(--font-title);font-weight:600;font-size:24px;margin:0;line-height:1.1}
 .hero .hs{opacity:.85;font-size:15px;margin-top:2px;overflow-wrap:anywhere}
 .covbtn[hidden]{display:none}
+.covvb button[hidden]{display:none}
 #hcov,#hcov img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #hcov img{pointer-events:none;-webkit-user-drag:none}
 .covbtn{margin-top:8px;display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff}
@@ -537,7 +538,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const KEY='por-leer-v2',SKEY='por-leer-ajustes';
 /* Versión semántica MAYOR.MENOR.PARCHE · BUILD = versionCode de Android (sube +1 en cada actualización) */
-const VERSION='0.19.59',BUILD=160;
+const VERSION='0.19.63',BUILD=164;
 /* App instalada (Capacitor): plugins nativos para compartir, guardar archivos y botón atrás */
 const CAP=(()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()?C.Plugins:null}catch(e){return null}})();
 async function nativeShareFile(name,text){
@@ -2241,6 +2242,7 @@ function bookForm(b,pre){
     const my=++covQ;
     covAuto.t=setTimeout(async()=>{
       if(!$('#bt')||covLock||d.cover)return;
+      if(!(await netOk()))return;
       let u=null;try{u=await covPick()}catch(e){}
       if(my!==covQ||!$('#bt')||covLock||d.cover||!u)return;
       /* una portada puesta sola no cuenta como cambio tuyo (no pregunta al salir) */
@@ -2257,7 +2259,7 @@ function bookForm(b,pre){
      window.addEventListener('pointermove',mv,true);['pointerup','pointercancel'].forEach(n=>window.addEventListener(n,stop,true));
      off=()=>{window.removeEventListener('pointermove',mv,true);['pointerup','pointercancel'].forEach(n=>window.removeEventListener(n,stop,true))};
      lt=setTimeout(()=>{lt=0;if(off){off();off=null}if(!d.cover)return;
-       covView(d.cover,$('#bt').value.trim(),navigator.onLine===false?null:async()=>{const u=await covPick();if(u){d.cover=u;covLock=true;paintHero()}return u},fcOffer()?async()=>{const cv=await fcLoad();if(!cv)return null;d.cover=cv;covLock=true;paintHero();return cv}:null);
+       covView(d.cover,$('#bt').value.trim(),async()=>{const u=await covPick();if(u){d.cover=u;covLock=true;paintHero()}return u},fcOffer()?async()=>{const cv=await fcLoad();if(!cv)return null;d.cover=cv;covLock=true;paintHero();return cv}:null);
      },450)});}
   const noteBtn=$('#bnoteb'),noteArea=$('#bnote');
   const noteSync=()=>{noteBtn.classList.toggle('has',!!(d.note&&d.note.trim()));noteBtn.setAttribute('aria-expanded',noteArea.style.display!=='none'?'true':'false')};
@@ -2662,6 +2664,18 @@ async function olCoverIds(title,author){
   return out.slice(0,8);
 }
 const OLI={};
+/* ¿hay internet de verdad? (el aviso del teléfono dice "conectado" también con wifi sin salida): una prueba pequeña
+   con tiempo límite, que se recuerda unos segundos para no repetirla */
+const NET={ok:null,t:0,p:null};
+function netOk(){
+  if(navigator.onLine===false){NET.ok=false;NET.t=Date.now();return Promise.resolve(false)}
+  if(NET.p)return NET.p;
+  if(NET.ok!==null&&Date.now()-NET.t<(NET.ok?45000:8000))return Promise.resolve(NET.ok);
+  const ac=typeof AbortController==='function'?new AbortController():null,tm=setTimeout(()=>{try{ac&&ac.abort()}catch(e){}},3000);
+  NET.p=fetch('https://openlibrary.org/static/images/openlibrary-logo-tighter.svg',{mode:'no-cors',cache:'no-store',signal:ac?ac.signal:undefined}).then(()=>true,()=>false).then(ok=>{clearTimeout(tm);NET.ok=ok;NET.t=Date.now();NET.p=null;return ok});
+  return NET.p;
+}
+addEventListener('online',()=>{NET.ok=null});addEventListener('offline',()=>{NET.ok=false;NET.t=Date.now()});
 async function olCoverImg(id){
   if(OLI[id])return OLI[id];
   if(navigator.onLine===false)throw 0;
@@ -2689,7 +2703,8 @@ function covView(src,title,other,useFile){
   closeCovView();
   const ic=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const v=document.createElement('div');v.id='covv';v.className='covv';
-  v.innerHTML=`<img alt="" src="${src}"><div class="covvb"><button type="button" data-c="x" aria-label="X">${ic(CV_X)}</button><button type="button" data-c="dl" aria-label="${t('covSave')}">${ic(CV_DL)}</button>${other&&navigator.onLine!==false?`<button type="button" data-c="re" aria-label="${t('covOther')}">${ic(CV_RE)}</button>`:''}${useFile?`<button type="button" data-c="file" aria-label="${t('covFile')}">${ic(CV_FILE)}</button>`:''}</div>`;
+  v.innerHTML=`<img alt="" src="${src}"><div class="covvb"><button type="button" data-c="x" aria-label="X">${ic(CV_X)}</button><button type="button" data-c="dl" aria-label="${t('covSave')}">${ic(CV_DL)}</button>${other?`<button type="button" data-c="re" aria-label="${t('covOther')}" hidden>${ic(CV_RE)}</button>`:''}${useFile?`<button type="button" data-c="file" aria-label="${t('covFile')}">${ic(CV_FILE)}</button>`:''}</div>`;
+  const reB=v.querySelector('[data-c=re]');if(reB)netOk().then(ok=>{if(ok&&v.isConnected)reB.hidden=false});
   const t0=performance.now();let cur=src,busy=false;
   v.onclick=async e=>{
     if(performance.now()-t0<400)return;
@@ -3027,10 +3042,12 @@ function statsForm(){
     const wd=new Intl.DateTimeFormat(CFG.lang,{weekday:'narrow'}),last=[];
     for(let i=6;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);last.push({d,s:dayTot[dk(d)]||0})}
     const wk=last.reduce((a,x)=>a+x.s,0),mx=Math.max(1,...last.map(x=>x.s));
-    /* últimos libros ABIERTOS: los de la última fecha con tiempo de lectura registrado (no los terminados) */
+    /* últimos libros abiertos: leyendo o terminados hace poco, ordenados por la última fecha con tiempo de lectura */
     const lastDay=b=>{let m='';if(b.rt)for(const k in b.rt)if((+b.rt[k]||0)>0&&k>m)m=k;return m};
     /* se calcula una vez por libro (dentro del orden se repetía miles de veces con bibliotecas grandes) */
-    const lr=B.map(b=>({b,d:lastDay(b)})).filter(x=>x.d).map(x=>(x.s=rtSum(x.b),x)).sort((a,z)=>(z.d<a.d?-1:z.d>a.d?1:0)||z.s-a.s).slice(0,3).map(x=>x.b);
+    /* solo los que estás leyendo y los terminados en los últimos 30 días, y que tengan tiempo medido */
+    const recent=b=>{const st=stOf(b);return st==='reading'||(st==='read'&&b.readAt&&now.getTime()-b.readAt<=30*864e5)};
+    const lr=B.filter(recent).map(b=>({b,d:lastDay(b)})).filter(x=>x.d).map(x=>(x.s=rtSum(x.b),x)).sort((a,z)=>(z.d<a.d?-1:z.d>a.d?1:0)||z.s-a.s).slice(0,3).map(x=>x.b);
     return `<div class="tiles" style="grid-template-columns:repeat(3,1fr)">
         <div class="tile"><b>${fmtT(last[6].s)}</b><span>${t('rtToday')}</span></div>
         <div class="tile"><b>${fmtT(wk)}</b><span>${t('rtWeek')}</span></div>
