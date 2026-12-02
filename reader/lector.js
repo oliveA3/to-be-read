@@ -48,7 +48,7 @@ const X = {
     verPrep: 'Preparando las dos versiones…', verAdded: 'Versión añadida. Toca ES/EN para cambiar',
     verBad: 'No pude leer ese epub', verDel: 'Segunda versión quitada', verAsk: 'Elige el mismo libro en otro idioma',
     note: 'Nota', notePh: 'Escribe una nota…', save: 'Guardar', del: 'Eliminar', edit: 'Editar',
-    dict: 'Diccionario', copy: 'Copiar', copied: 'Copiado', hlDel: 'Quitar',
+    dict: 'Diccionario', copy: 'Copiar', copied: 'Copiado', dictPaste: 'Palabra copiada: pégala en el buscador del diccionario', hlDel: 'Quitar',
     c_y: 'Amarillo', c_g: 'Verde', c_b: 'Azul', c_p: 'Rosa',
     relink: 'Elegir el archivo otra vez', finished: 'Llegaste al final del libro', rdAsk: '¿Marcar este libro como leyendo?', rdYes: 'Sí, leyendo', markRead: 'Marcar como leído', notNow: 'Ahora no', finT: 'Has completado', finSub: 'Terminaste este libro', finTime: 'Tiempo leído', finDaysAll: 'Días en total', finDaysRd: 'Días leyendo', finHl: 'Subrayados', finRate: 'Tu valoración', finNotePh: 'Un comentario sobre el libro (opcional)', finDone: 'Listo', finHr: 'h', finLess: '<1 min', schT: 'Modo según la hora', schOff: 'Apagado', schSys: 'Del sistema', schTime: 'Horario', schFrom: 'De noche, desde / hasta', schNight: 'Tema de noche', schBr: 'Brillo de noche', schNoBr: 'sin cambios', schHint: 'De día vuelve a tu tema y brillo de siempre.', srPrev: 'Resultado anterior', srNext: 'Resultado siguiente', srList: 'Volver a la lista de resultados', srExit: 'Salir de la búsqueda', markedRead: 'Marcado como leído', prevCh: 'Capítulo anterior', nextCh: 'Capítulo siguiente', speed: 'Velocidad', speaking: 'Leyendo en voz alta',
     ver: n => n === 0 ? 'Versión 1' : 'Versión 2',
@@ -66,7 +66,7 @@ const X = {
     verPrep: 'Preparing both versions…', verAdded: 'Version added. Tap ES/EN to switch',
     verBad: 'Couldn’t read that epub', verDel: 'Second version removed', verAsk: 'Pick the same book in another language',
     note: 'Note', notePh: 'Write a note…', save: 'Save', del: 'Delete', edit: 'Edit',
-    dict: 'Dictionary', copy: 'Copy', copied: 'Copied', hlDel: 'Remove',
+    dict: 'Dictionary', copy: 'Copy', copied: 'Copied', dictPaste: 'Word copied: paste it in the dictionary’s search box', hlDel: 'Remove',
     c_y: 'Yellow', c_g: 'Green', c_b: 'Blue', c_p: 'Pink',
     relink: 'Pick the file again', finished: 'You reached the end of the book', rdAsk: 'Mark this book as reading?', rdYes: 'Yes, reading', markRead: 'Mark as read', notNow: 'Not now', finT: 'You completed', finSub: 'You finished this book', finTime: 'Time read', finDaysAll: 'Days in total', finDaysRd: 'Days reading', finHl: 'Highlights', finRate: 'Your rating', finNotePh: 'A comment about the book (optional)', finDone: 'Done', finHr: 'h', finLess: '<1 min', schT: 'Mode by time of day', schOff: 'Off', schSys: 'System', schTime: 'Schedule', schFrom: 'Night, from / to', schNight: 'Night theme', schBr: 'Night brightness', schNoBr: 'unchanged', schHint: 'By day it goes back to your usual theme and brightness.', srPrev: 'Previous result', srNext: 'Next result', srList: 'Back to the results list', srExit: 'Leave search', markedRead: 'Marked as read', prevCh: 'Previous chapter', nextCh: 'Next chapter', speed: 'Speed', speaking: 'Reading aloud',
     ver: n => n === 0 ? 'Version 1' : 'Version 2',
@@ -309,12 +309,27 @@ async function openEpub(src) {
   const all = n => [...opf.getElementsByTagNameNS('*', n)].map(e => e.textContent.trim()).filter(Boolean);
   /* tamaño de cada hoja del lomo: sirve para repartir el progreso del libro (si no se sabe, todas pesan igual) */
   const w = spine.map(sp => { try { const f = zf(sp.href); const n = f && f._data && f._data.uncompressedSize; return n > 0 ? n : 1; } catch (e) { return 1; } });
+  /* Archivos enormes (libros que traen todo, o media novela, en un solo archivo): se parten en varias "hojas".
+     Maquetar cientos de páginas de golpe hace lento todo (pasar página, abrir las barras…). El número de partes
+     sale SOLO del tamaño del archivo, así los índices de hoja no cambian de una vez a otra; dónde se corta se
+     decide al leer el archivo (por bloques enteros, a ser posible donde empieza un capítulo). */
+  const orig = [], sp2 = [], w2 = [];
+  spine.forEach((it, i) => {
+    const n = w[i] > SPLIT_MIN ? Math.ceil(w[i] / SPLIT_PART) : 1;
+    orig.push({ b: sp2.length, n });
+    if (n === 1) { sp2.push(it); w2.push(w[i]); return; }
+    const F = { href: it.href, n, size: w[i], b: sp2.length, parts: null, len: null, prom: null };
+    for (let k = 0; k < n; k++) { sp2.push({ ...it, F, k }); w2.push(w[i] / n); }
+  });
+  toc.forEach(x => { const g = orig[x.i]; if (sp2[g.b].F) x.F = sp2[g.b].F; x.i = g.b; });
+  spine.length = 0; sp2.forEach(x => spine.push(x)); w.length = 0; w2.forEach(x => w.push(x));
+  if (sp2.length !== orig.length) { const cnt = new Map(); toc.forEach(x => cnt.set(x.i, (cnt.get(x.i) || 0) + 1)); toc.forEach(x => { x.sh = !!(x.f && cnt.get(x.i) > 1); }); }
   const meta = {
     title: gmeta('title'), creators: all('creator'), publisher: gmeta('publisher'), date: gmeta('date'),
     ids: all('identifier'), description: gmeta('description'), subjects: all('subject'), rights: gmeta('rights'),
     lang: all('language')[0] || '', version: (opf.documentElement && opf.documentElement.getAttribute('version')) || ''
   };
-  return { zip, spine, toc, w, meta, size: blob && blob.size || 0, cover: coverIt || null, title: gmeta('title'), lang: (gmeta('language') || '').slice(0, 2).toLowerCase(), grab,
+  return { zip, spine, toc, w, orig, split: sp2.length !== orig.length, meta, size: blob && blob.size || 0, cover: coverIt || null, title: gmeta('title'), lang: (gmeta('language') || '').slice(0, 2).toLowerCase(), grab,
     async bin(p) { const f = zf(p); return f ? await f.async('blob') : null; } };
 }
 
@@ -489,7 +504,7 @@ const leafParas = root => [...root.querySelectorAll(PSEL)].filter(e => !e.queryS
 
 const urlCache = new Map();
 async function chapterHtml(b, item, vid) {
-  const body = await bodyOf(b, item);
+  const body = item.F ? await partBody(b, item) : await bodyOf(b, item);
   if (!body) return '';
   /* imágenes: se sacan del zip como blob y se cachean (cada versión con su propia clave) */
   const base = dirOf(item.href);
@@ -562,6 +577,117 @@ function chapBreaks(b, item, body) {
       t.setAttribute('class', ((t.getAttribute('class') || '') + ' lx-chbrk').trim());
     }
   } catch (e) {}
+}
+
+/* ---------- archivos partidos en varias hojas ---------- */
+const SPLIT_MIN = 120000, SPLIT_PART = 80000;
+/* parte el cuerpo (ya limpio) en n trozos de texto parecido, por bloques enteros. Devuelve el HTML de cada uno.
+   Los contenedores que lo envuelven todo (<div class="capitulo">…) se repiten en cada trozo, para no perder sus estilos. */
+function splitBody(body, n, want) {
+  const doc = body.ownerDocument;
+  let box = body; const path = [];
+  for (let d = 0; d < 6; d++) {
+    const tot = box.textContent.length, els = [...box.children];
+    const big = els.find(e => e.textContent.length >= tot * 0.9);
+    if (!big || big.children.length < 2) break;
+    path.push(big); box = big;
+  }
+  const units = [...box.childNodes], lens = units.map(u => u.textContent.length), tot = lens.reduce((a, z) => a + z, 0) || 1;
+  /* dónde empieza cada capítulo del índice (para cortar ahí si cae cerca) */
+  const starts = new Set();
+  if (want && want.size) units.forEach((u, j) => { if (u.nodeType !== 1) return; const id = u.getAttribute('data-lxid'); if ((id && want.has(id)) || [...u.querySelectorAll('[data-lxid]')].slice(0, 3).some(e => want.has(e.getAttribute('data-lxid')) && !textBefore(u, e))) starts.add(j); });
+  const cuts = []; let acc = 0, j = 0;
+  const cum = []; for (const L of lens) { cum.push(acc); acc += L; }
+  for (let k = 1; k < n; k++) {
+    const tg = tot * k / n, lo = tot * (k - 0.4) / n, hi = tot * (k + 0.4) / n;
+    let best = -1, bd = Infinity;
+    for (let q = Math.max(j + 1, 1); q < units.length; q++) {
+      if (cum[q] > hi) break;
+      if (cum[q] < lo) continue;
+      const dd = Math.abs(cum[q] - tg) * (starts.has(q) ? 0.25 : 1);
+      if (dd < bd) { bd = dd; best = q; }
+    }
+    if (best < 0) { best = j + 1; while (best < units.length && cum[best] < tg) best++; }
+    best = Math.min(units.length, Math.max(j, best));
+    cuts.push(best); j = best;
+  }
+  const bounds = [0, ...cuts, units.length];
+  const out = [];
+  for (let k = 0; k < n; k++) {
+    /* lo que está fuera del contenedor (antes o después de él) va en el primer o el último trozo */
+    let inner = doc.createElement('div');
+    units.slice(bounds[k], bounds[k + 1]).forEach(u => inner.appendChild(u.cloneNode(true)));
+    let node = inner, html;
+    for (let p = path.length - 1; p >= 0; p--) {
+      const c = path[p].cloneNode(false); while (node.firstChild) c.appendChild(node.firstChild);
+      const wrap = doc.createElement('div');
+      const par = p ? path[p - 1] : body;
+      const kids = [...par.childNodes], at = kids.indexOf(path[p]);
+      if (k === 0) kids.slice(0, at).forEach(x => wrap.appendChild(x.cloneNode(true)));
+      wrap.appendChild(c);
+      if (k === n - 1) kids.slice(at + 1).forEach(x => wrap.appendChild(x.cloneNode(true)));
+      node = wrap;
+    }
+    html = node.innerHTML;
+    out.push({ html, len: node.textContent.length });
+  }
+  return out;
+}
+function textBefore(root, el) { try { const r = root.ownerDocument.createRange(); r.setStart(root, 0); r.setEndBefore(el); return !!r.toString().trim(); } catch (e) { return true; } }
+function ensureSplit(b, F) {
+  if (F.parts) return Promise.resolve(F);
+  if (!F.prom) F.prom = (async () => {
+    const body = await bodyOf(b, { href: F.href });
+    const want = new Set(b.toc.filter(x => x.F === F && x.f).map(x => x.f));
+    const ps = body ? splitBody(body, F.n, want) : Array.from({ length: F.n }, () => ({ html: '', len: 0 }));
+    F.parts = ps.map(p => p.html); F.len = ps.map(p => p.len);
+    const tl = F.len.reduce((a, z) => a + z, 0) || 1;
+    /* peso real de cada trozo (para el progreso) y a qué trozo apunta cada entrada del índice */
+    F.len.forEach((L, k) => { b.w[F.b + k] = Math.max(1, F.size * L / tl); });
+    b.cum = null;
+    for (const x of b.toc) {
+      if (x.F !== F) continue;
+      let k = 0;
+      if (x.f) { const key = 'data-lxid="' + String(x.f).replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"'; const q = F.parts.findIndex(h => h.includes(key)); if (q >= 0) k = q; }
+      x.i = F.b + k;
+    }
+    const cnt = new Map(); b.toc.forEach(x => cnt.set(x.i, (cnt.get(x.i) || 0) + 1)); b.toc.forEach(x => { x.sh = !!(x.f && cnt.get(x.i) > 1); });
+    b.fragP = null; b.fragPg = null;
+    return F;
+  })();
+  return F.prom;
+}
+async function partBody(b, item) {
+  const F = await ensureSplit(b, item.F);
+  const d = document.implementation.createHTMLDocument('');
+  d.body.innerHTML = F.parts[item.k] || '';
+  return d.body;
+}
+/* Libros abiertos antes de partir sus archivos grandes: la posición, marcadores, subrayados y búsquedas guardados
+   apuntan a la hoja "entera". Se pasan una vez a la hoja-trozo que toca (y quedan marcados con sp:1). */
+async function migrateRecs(b, kb, v) {
+  if (!b || !kb || !kb.split) return false;
+  const mine = r => r && !r.sp && verOf(r) === v && typeof r.i === 'number';
+  const recs = [b.pos, ...(b.marks || []), ...(b.hl || []), ...(b.looks || [])].filter(mine);
+  if (!recs.length) return false;
+  for (const r of recs) {
+    const g = kb.orig[r.i];
+    if (!g) { r.sp = 1; continue; }
+    if (g.n === 1) { r.i = g.b; r.sp = 1; continue; }
+    const F = await ensureSplit(kb, kb.spine[g.b].F);
+    const tl = F.len.reduce((a, z) => a + z, 0) || 1;
+    const at = off => { let c = 0; for (let k = 0; k < F.n; k++) { if (off < c + F.len[k] || k === F.n - 1) return { k, c }; c += F.len[k]; } return { k: 0, c: 0 }; };
+    if (r.s != null && r.e != null) {
+      const { k, c } = at(r.s); r.i = g.b + k; r.e = Math.max(r.s - c + 1, Math.min(r.e - c, F.len[k])); r.s = r.s - c;
+    } else {
+      const off = typeof r.o === 'number' ? r.o : (+r.p || 0) * tl;
+      const { k, c } = at(off); r.i = g.b + k;
+      r.p = +Math.max(0, Math.min(0.9999, (off - c) / Math.max(1, F.len[k]))).toFixed(4);
+      if (typeof r.o === 'number') r.o = Math.max(0, Math.round(off - c));
+    }
+    r.sp = 1;
+  }
+  return true;
 }
 
 /* ---------- estado ---------- */
@@ -863,33 +989,56 @@ function snapImgs(lhp, ch) {
    archivos distintos con el mismo dibujo, no basta comparar el nombre: se comparan las imágenes de
    verdad, reducidas a 8x8 en blanco y negro, y si son la misma se deja solo la grande. */
 const AH = new Map();
-function aHash(im) {
+/* huella de una imagen: se reduce a 16x16 en gris y se normaliza (se le quita su brillo y su contraste medios).
+   Dos huellas se comparan por correlación, que aguanta bien que una sea la versión pequeña de la otra;
+   el método anterior (blanco o negro según la mediana) fallaba justo con los dibujos a línea. */
+function aSig(im) {
   const k = im.currentSrc || im.src || '';
   if (k && AH.has(k)) return AH.get(k);
-  let h = null;
+  let out = null;
   try {
-    const n = 8, cv = document.createElement('canvas');
-    cv.width = n; cv.height = n;
-    const c = cv.getContext('2d', { willReadFrequently: true });
-    c.drawImage(im, 0, 0, n, n);
-    const d = c.getImageData(0, 0, n, n).data, g = [];
-    for (let i = 0; i < n * n; i++) {
-      const al = d[i * 4 + 3] / 255;
-      /* lo transparente cuenta como blanco: si no, dos dibujos distintos con fondo claro se parecerían */
-      const v = (d[i * 4] * 0.299 + d[i * 4 + 1] * 0.587 + d[i * 4 + 2] * 0.114) * al + 255 * (1 - al);
-      g.push(v);
+    const M = 64, T = 16;
+    let w = im.naturalWidth, h = im.naturalHeight;
+    if (!w || !h) return null;
+    /* se baja de tamaño a la mitad cada vez: de golpe, el navegador se salta píxeles y la versión grande
+       y la pequeña del mismo dibujo salen distintas */
+    let cur = im;
+    while (w > M * 2 && h > M * 2) {
+      const nw = Math.max(M, w >> 1), nh = Math.max(M, h >> 1);
+      const c2 = document.createElement('canvas'); c2.width = nw; c2.height = nh;
+      const x2 = c2.getContext('2d');
+      x2.imageSmoothingEnabled = true; try { x2.imageSmoothingQuality = 'high'; } catch (e) {}
+      x2.fillStyle = '#fff'; x2.fillRect(0, 0, nw, nh);   /* lo transparente cuenta como blanco */
+      x2.drawImage(cur, 0, 0, nw, nh);
+      cur = c2; w = nw; h = nh;
     }
-    /* el corte es el valor de en medio (no la media): en un dibujo a línea sobre blanco la media
-       se va hacia el blanco y la huella sale casi vacía */
-    const so = g.slice().sort((a, z) => a - z), mid = (so[31] + so[32]) / 2;
-    h = g.map(v => v > mid ? 1 : 0);
+    const cv = document.createElement('canvas'); cv.width = M; cv.height = M;
+    const c = cv.getContext('2d', { willReadFrequently: true });
+    c.imageSmoothingEnabled = true; try { c.imageSmoothingQuality = 'high'; } catch (e) {}
+    c.fillStyle = '#fff'; c.fillRect(0, 0, M, M);
+    c.drawImage(cur, 0, 0, M, M);
+    const d = c.getImageData(0, 0, M, M).data, g = new Float64Array(T * T), B = M / T;
+    let sum = 0;
+    for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) {
+      let v = 0;
+      for (let b = 0; b < B; b++) for (let a = 0; a < B; a++) {
+        const p = ((y * B + b) * M + (x * B + a)) * 4;
+        v += d[p] * 0.299 + d[p + 1] * 0.587 + d[p + 2] * 0.114;
+      }
+      v /= B * B; g[y * T + x] = v; sum += v;
+    }
+    const mean = sum / g.length;
+    let vr = 0;
+    for (let i = 0; i < g.length; i++) { g[i] -= mean; vr += g[i] * g[i]; }
+    const sd = Math.sqrt(vr / g.length);
     /* una imagen casi lisa (un color de fondo) se parecería a cualquier otra: no sirve para comparar */
-    if (so[63] - so[0] < 25) h = null;
-  } catch (e) { h = null; }
-  if (k) AH.set(k, h);
-  return h;
+    if (sd >= 6) { for (let i = 0; i < g.length; i++) g[i] /= sd; out = g; }
+  } catch (e) { out = null; }
+  if (k) AH.set(k, out);
+  return out;
 }
-const hDist = (a, z) => { let n = 0; for (let i = 0; i < a.length; i++) if (a[i] !== z[i]) n++; return n; };
+/* 1 = iguales, 0 = nada que ver */
+const aCorr = (a, z) => { let n = 0; for (let i = 0; i < a.length; i++) n += a[i] * z[i]; return n / a.length; };
 /* ¿hay texto de verdad entre estas dos imágenes? */
 function textBetween(a, z) {
   try { const r = document.createRange(); r.setStartAfter(a); r.setEndBefore(z); return !!r.toString().replace(/[\s ]/g, ''); }
@@ -914,8 +1063,8 @@ function findTwins() {
     if (textBetween(a, b)) continue;
     const ra = a.naturalWidth / a.naturalHeight, rb = b.naturalWidth / b.naturalHeight;
     if (Math.abs(ra - rb) > Math.max(ra, rb) * 0.08) continue;
-    const ha = aHash(a), hb = aHash(b);
-    if (!ha || !hb || hDist(ha, hb) > 10) continue;
+    const sa = aSig(a), sb = aSig(b);
+    if (!sa || !sb || aCorr(sa, sb) < 0.85) continue;
     /* se queda la de más resolución */
     const small = a.naturalWidth * a.naturalHeight >= b.naturalWidth * b.naturalHeight ? i + 1 : i;
     twins.add(small);
@@ -1240,7 +1389,7 @@ function writePos() {
   const b = curBook();
   if (!b || !bk) return;
   if (srAway) return;      /* de visita en un resultado de búsqueda: el progreso solo se mueve al confirmar con la X */
-  b.pos = { i: si, p: +frac().toFixed(4) };
+  b.pos = { i: si, p: +frac().toFixed(4), sp: 1 };
   /* ancla: el carácter con el que empieza la página. Al volver a abrir (con otra altura de pantalla,
      otra barra del sistema…) se vuelve a esa misma frase y no a "la página 7", que puede ser otra */
   let off = null;
@@ -1312,10 +1461,12 @@ function realign() {
     if (moveEl.style.transform.replace(/\s/g, '') !== want.replace(/\s/g, '')) { moveEl.style.transition = 'none'; moveEl.style.transform = want; void moveEl.offsetWidth; moveEl.style.transition = ''; }
     if (moveEl.style.opacity && moveEl.style.opacity !== '1') moveEl.style.opacity = '';
     if (slv && slv.classList.contains('on')) { slv.classList.remove('on'); slSh.classList.remove('on'); }
-    if (adj && adj.el.style.visibility === 'visible') adj.el.style.visibility = 'hidden';
+    if (adj && adj.el.style.transform === 'none') adj.el.style.transform = ADJ_OFF;
     wrapEl.querySelectorAll('.lx-snap').forEach(x => x.remove());
   }, 700);
 }
+/* la capa del capítulo vecino espera fuera de la pantalla (no con visibility: se hereda y re-estiliza todo su contenido) */
+const ADJ_OFF = 'translate3d(0,-200%,0)';
 function adjDrop() {
   clearTimeout(adjT);
   if (adj) { adj.el.remove(); if (adj.top) adj.top.remove(); adj = null; }
@@ -1323,12 +1474,18 @@ function adjDrop() {
 /* lo que cambia la maquetación: si cambia, lo preparado de antemano ya no vale */
 const laySig = () => [P.fs, P.lh, P.pad, P.font, P.paras, P.cols, P.mode, wrapEl ? wrapEl.clientWidth : 0, wrapEl ? wrapEl.clientHeight : 0].join('|');
 /* foto de la página actual, para que al cambiar de capítulo la animación arranque sin tener que copiar el capítulo entero en ese momento */
-function mkSnap(tx) {
+function mkSnap(tx, clip) {
   const snap = moveEl.cloneNode(true);
   snap.removeAttribute('id'); snap.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
   const nv = snap.querySelector('.lx-chnav'); if (nv) nv.remove();
   snap.className = 'lx-cp lx-snap';
   snap.style.cssText = 'position:absolute;top:0;bottom:0;left:0;transition:none;pointer-events:none;background:var(--lx-bg);width:' + snapW() + 'px';
+  if (clip && snap.firstElementChild) {
+    /* marco del tamaño de la pantalla que recorta, con la columna movida por dentro: se pinta una sola página */
+    snap.style.cssText = 'position:absolute;inset:0;transition:none;pointer-events:none;overflow:hidden;contain:paint;background:var(--lx-bg)';
+    snap.firstElementChild.style.transform = `translate3d(${tx}px,0,0)`;
+    return snap;
+  }
   snap.style.transform = `translate3d(${tx}px,0,0)`;
   return snap;
 }
@@ -1357,7 +1514,7 @@ async function adjPrep(d, s0, p0) {
     const W = wrapEl.clientWidth; if (!W) return;
     /* capa opaca del tamaño de la pantalla (tapa la página actual) con el capítulo vecino dentro */
     const c = document.createElement('div'); c.className = 'lx-adj';
-    c.style.cssText = 'position:absolute;inset:0;overflow:hidden;background:var(--lx-bg);visibility:hidden;pointer-events:none';
+    c.style.cssText = 'position:absolute;inset:0;overflow:hidden;background:var(--lx-bg);pointer-events:none;transform:' + ADJ_OFF;
     const mv = document.createElement('div'); mv.className = 'lx-move';
     mv.style.cssText = 'position:absolute;inset:0;transition:none';
     const col = colEl.cloneNode(false); col.removeAttribute('id');
@@ -1379,7 +1536,7 @@ async function adjPrep(d, s0, p0) {
     /* la foto de la página que sale, ya maquetada y escondida encima (solo para deslizar) */
     if (P.anim === 'slide' && P.mode === 'page') {
       const top = document.createElement('div'); top.className = 'lx-slv';
-      top.appendChild(mkSnap(-p0 * W)); c.after(top); adj.top = top;
+      top.appendChild(mkSnap(-p0 * W, true)); c.after(top); adj.top = top;
     }
   } catch (e) { /* sin vecino preparado se usa la carga normal */ }
   finally { adjBusy = false; }
@@ -1420,6 +1577,9 @@ async function show(i, o) {
   /* con imágenes, se espera a que carguen para contar bien las páginas */
   const pend = [...col.querySelectorAll('img')].filter(i => !i.complete);
   if (pend.length) await Promise.race([Promise.all(pend.map(i => new Promise(r => { i.onload = i.onerror = r; }))), sleep(1800)]);
+  /* descodificadas de verdad: si no, la huella de la imagen sale vacía y no se detecta la repetida */
+  const ims0 = [...col.querySelectorAll('img')].slice(0, 12).filter(i => i.decode);
+  if (ims0.length) await Promise.race([Promise.all(ims0.map(i => i.decode().catch(() => {}))), sleep(700)]);
   findTwins();
   relayout();
   if (o.para != null) { if (o.pf != null) goPoint(o.para, o.pf); else gotoPara(o.para); }
@@ -1543,7 +1703,7 @@ function chapTurnA(A, d, i, o, from, W, oldTx, ty, was) {
   const pre = P.anim === 'slide' && A.top && A.top.firstChild ? A.top : null;
   const snap = pre ? pre.firstChild : mkSnap(oldTx);
   const hold = pre ? document.createElement('div') : snapHold(snap);
-  A.el.style.visibility = 'visible';
+  A.el.style.transform = 'none';
   let done = false; const anims = [], extra = [];
   busy = true;                                  /* durante la animación no se aceptan más gestos */
   const finish = () => {
@@ -1677,7 +1837,7 @@ function slPrep() {
   const c = moveEl.cloneNode(true);
   c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
   const nv = c.querySelector('.lx-chnav'); if (nv) nv.remove();
-  c.className = 'lx-cp lx-sla'; c.style.cssText = 'position:absolute;inset:0;transition:none';
+  c.className = 'lx-cp lx-sla'; c.style.cssText = 'position:absolute;inset:0;transition:none;overflow:hidden;contain:paint';
   slSh = document.createElement('div'); slSh.className = 'lx-slsh';
   slv = document.createElement('div'); slv.className = 'lx-slv'; slv.appendChild(c);
   moveEl.after(slSh); slSh.after(slv); slA = c;
@@ -1705,10 +1865,11 @@ function stBegin(d, n, bound) {
   if (!slPrep()) return false;
   if (stk) stDone(stk.ok);
   stk = { d, n, W, x: 0, fin: false, ok: false, anims: [], bound: !!bound };
-  slA.style.transform = slX(-page * W);
+  /* se mueve la columna DENTRO de un marco del tamaño de la pantalla (que recorta): así solo se pinta una página, no las cientos del capítulo */
+  const sc = slA.firstElementChild; if (sc) sc.style.transform = slX(-page * W);
   slv.style.transform = slX(0); slv.classList.add('on');
   slSh.style.opacity = SL_SH; slSh.classList.add('on');
-  if (bound) adj.el.style.visibility = 'visible';
+  if (bound) adj.el.style.transform = 'none';
   else { moveEl.style.transition = 'none'; moveEl.style.transform = slX(-n * W); }
   return true;
 }
@@ -1745,7 +1906,7 @@ function stDone(ok) {
   stk = null;
   s.anims.forEach(a => { try { a.cancel(); } catch (e) {} });
   slv.classList.remove('on'); slSh.classList.remove('on');
-  if (s.bound) { if (adj) adj.el.style.visibility = 'hidden'; return; }
+  if (s.bound) { if (adj) adj.el.style.transform = ADJ_OFF; return; }
   moveEl.style.transition = 'none';
   if (ok) { page = s.n; paint(); } else moveEl.style.transform = slX(-page * s.W);
   void moveEl.offsetWidth; moveEl.style.transition = '';
@@ -1964,7 +2125,7 @@ function toggleBm() {
     toast(T('bmDel'));
   } else {
     const [a] = viewRange();
-    (b.marks = b.marks || []).push({ id: 'm' + Date.now().toString(36), i: si, p: +a.toFixed(4), tx: snippetAt(a), ts: Date.now(), ...(ver ? { v: 1 } : {}) });
+    (b.marks = b.marks || []).push({ id: 'm' + Date.now().toString(36), i: si, sp: 1, p: +a.toFixed(4), tx: snippetAt(a), ts: Date.now(), ...(ver ? { v: 1 } : {}) });
     toast(T('bmAdd'));
   }
   try { save(); } catch (e) {}
@@ -2166,7 +2327,7 @@ function addHl(c, note) {
   const { s, e, q } = selInfo;
   /* un subrayado nuevo reemplaza a los que se le crucen */
   b.hl = (b.hl || []).filter(h => !(verOf(h) === ver && h.i === si && h.s < e && h.e > s));
-  b.hl.push({ id: 'h' + Date.now().toString(36), i: si, s, e, q: q.slice(0, 160), c, ...(note ? { n: note } : {}), ts: Date.now(), ...(ver ? { v: 1 } : {}) });
+  b.hl.push({ id: 'h' + Date.now().toString(36), i: si, sp: 1, s, e, q: q.slice(0, 160), c, ...(note ? { n: note } : {}), ts: Date.now(), ...(ver ? { v: 1 } : {}) });
   try { save(); } catch (e2) {}
   const sel = getSelection(); if (sel) sel.removeAllRanges();
   selInfo = null; hideDock();
@@ -2231,7 +2392,7 @@ const when = ts => { try { return new Date(ts).toLocaleDateString(isEn() ? 'en' 
 /* ---- varios capítulos en un mismo archivo: posición de cada ancla dentro de su hoja ---- */
 const tagless = tx => tx.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
 function rawFragPct(raw, f) {
-  const re = new RegExp('\\b(?:id|name)\\s*=\\s*["\']' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '["\']');
+  const re = new RegExp('\\b(?:id|name|data-lxid)\\s*=\\s*["\']' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '["\']');
   const m = re.exec(raw); if (!m) return 0;
   const st = raw.lastIndexOf('<', m.index);
   const total = tagless(raw).length || 1;
@@ -2241,9 +2402,12 @@ function fragPcts(b) {
   if (!b) return null;
   if (b.fragP) return b.fragP;
   const grp = new Map(); b.toc.forEach(x => { if (x.sh) (grp.get(x.i) || grp.set(x.i, []).get(x.i)).push(x); });
-  if (!grp.size) return (b.fragP = Promise.resolve());
+  if (!grp.size && !b.toc.some(x => x.F)) return (b.fragP = Promise.resolve());
   b.fragP = (async () => {
-    for (const [i, xs] of grp) { let raw = ''; try { raw = await b.grab(b.spine[i].href); } catch (e) {} xs.forEach(x => { x.pct = raw ? rawFragPct(raw, x.f) : 0; }); }
+    /* primero se parten los archivos grandes a los que apunta el índice: así cada entrada sabe en qué trozo está */
+    for (const F of new Set(b.toc.filter(x => x.F).map(x => x.F))) { try { await ensureSplit(b, F); } catch (e) {} }
+    const grp2 = new Map(); b.toc.forEach(x => { if (x.sh) (grp2.get(x.i) || grp2.set(x.i, []).get(x.i)).push(x); });
+    for (const [i, xs] of grp2) { let raw = ''; try { const it = b.spine[i]; raw = it.F ? (it.F.parts[it.k] || '') : await b.grab(it.href); } catch (e) {} xs.forEach(x => { x.pct = raw ? rawFragPct(raw, x.f) : 0; }); }
     b.fragShared = true;
     if (bk === b && el && el.classList.contains('on')) syncLabel(true);
   })();
@@ -3085,7 +3249,7 @@ async function openVersion(v) {
   if (bks[v]) return bks[v];
   if (vOpening[v]) return vOpening[v];
   const b = curBook(), ref = v ? b.file2 : b.file;
-  const pr = (async () => { const k = await openEpub(await bookSrc(ref)); if (curBook() === b) { bks[v] = k; setTimeout(() => markJunk(k), 900); } return k; })();
+  const pr = (async () => { const k = await openEpub(await bookSrc(ref)); try { if (await migrateRecs(b, k, v)) save(); } catch (e) {} if (curBook() === b) { bks[v] = k; setTimeout(() => markJunk(k), 900); } return k; })();
   vOpening[v] = pr;
   try { return await pr; } finally { if (vOpening[v] === pr) vOpening[v] = null; }
 }
@@ -3096,7 +3260,7 @@ async function openVersion(v) {
    traductor, índices) y luego los párrafos, aunque una versión parta o junte alguno. Es el método
    clásico de los alineadores de textos paralelos (Gale y Church), con las anclas como pista extra.
    Sale una tabla de equivalencias que se calcula una vez por libro y se guarda. */
-const ALV = 'a3';
+const ALV = 'a4';
 const alKey2 = b => alKey(b) + '|' + ALV;
 const nrm = s => String(s || '').replace(/\s+/g, ' ').trim();
 /* Todo el cálculo va autocontenido aquí: se ejecuta en un hilo aparte (Web Worker) para que el lector
@@ -3833,7 +3997,12 @@ async function lookUp(q, kind) {
   addLook(text, kind);
   const fo = API.FO && API.FO();
   if (fo && fo.lookup) {
-    try { await fo.lookup({ text, mode: kind === 't' ? 'translate' : 'define' }); return; }
+    try {
+      const r = await fo.lookup({ text, mode: kind === 't' ? 'translate' : 'define' });
+      /* algún diccionario de la lista solo se puede abrir (no acepta la palabra): se copió para pegarla en su buscador */
+      if (r && r.copied) toast(T('dictPaste'));
+      return;
+    }
     catch (e) {
       const m = String(e && (e.message || e));
       if (/cancel|abort/i.test(m)) return;
@@ -3850,7 +4019,7 @@ function addLook(q, k) {
   const key = norm(q);
   const old = (b.looks || []).find(x => x.k === k && norm(x.q) === key);
   b.looks = (b.looks || []).filter(x => x !== old);
-  b.looks.push({ id: old ? old.id : 'l' + Date.now().toString(36), q: q.slice(0, 160), k, i: si, p: +a.toFixed(4), ts: Date.now(), ...(ver ? { v: 1 } : {}) });
+  b.looks.push({ id: old ? old.id : 'l' + Date.now().toString(36), q: q.slice(0, 160), k, i: si, sp: 1, p: +a.toFixed(4), ts: Date.now(), ...(ver ? { v: 1 } : {}) });
   if (b.looks.length > 300) b.looks = b.looks.slice(-300);
   try { save(); } catch (e) {}
 }
@@ -3988,6 +4157,10 @@ async function open(b) {
     if (ver === 1) { ver = 0; try { bks[0] = await openEpub(await bookSrc(b.file)); bk = bks[0]; } catch (e2) { loadErr(e2); return; } }
     else { loadErr(e); return; }
   }
+  /* posiciones guardadas antes de partir los archivos grandes del libro: se pasan a su trozo */
+  try { if (await migrateRecs(b, bk, ver)) { try { save(); } catch (e) {} } } catch (e) {}
+  const p1 = b.pos && typeof b.pos.i === 'number' && verOf(b.pos) === ver ? b.pos : p0;
+  if (p1 !== p0) Object.assign(p0, { i: p1.i, p: p1.p, o: p1.o });
   loadEl.hidden = true;
   /* si algo falla al pintar, el aviso sale DENTRO del lector (con el motivo), no en una pantalla en blanco */
   try {
@@ -4008,5 +4181,5 @@ async function open(b) {
 /* guardar ya (la app se va a segundo plano o la quitan de recientes) */
 function saveNow() { if (el && el.classList.contains('on') && bk) { clearTimeout(posT); rtMark(true); writePos(); } }
 window.__LECTOR__ = { open, close, back, save: saveNow, isOpen: () => !!(el && el.classList.contains('on')) };
-if (window.__LXTEST__) window.__LXTEST__.lx = { where: () => alWhere, getAlign, alPos, herePos, paraMap, refineSel, isoOf, webTr, askReading, anc: f => { const a = anchorEl(f); const sel = '[data-lxid="' + CSS.escape(f) + '"]'; return { found: !!a, sel, q: !!colEl.querySelector(sel), pg: anchorPage(a), page, pages }; }, dbg: () => ({ o: anchorOff(), p: pageOfOff(anchorOff()), page, cur: curOff }), state: () => ({ ver, si, page, pages, busy, curling }) };
+if (window.__LXTEST__) window.__LXTEST__.lx = { where: () => alWhere, getAlign, alPos, herePos, paraMap, refineSel, isoOf, webTr, twinsDbg: () => { const ims = imgsOf(colEl); const o = []; for (let i = 0; i + 1 < ims.length; i++) { const a = ims[i], b = ims[i + 1]; const sa = aSig(a), sb = aSig(b); o.push({ aw: a.naturalWidth, bw: b.naturalWidth, txt: textBetween(a, b), ra: +(a.naturalWidth / a.naturalHeight).toFixed(2), rb: +(b.naturalWidth / b.naturalHeight).toFixed(2), sa: !!sa, sb: !!sb, c: sa && sb ? +aCorr(sa, sb).toFixed(3) : -9 }); } return o; }, askReading, anc: f => { const a = anchorEl(f); const sel = '[data-lxid="' + CSS.escape(f) + '"]'; return { found: !!a, sel, q: !!colEl.querySelector(sel), pg: anchorPage(a), page, pages }; }, dbg: () => ({ o: anchorOff(), p: pageOfOff(anchorOff()), page, cur: curOff }), state: () => ({ ver, si, page, pages, busy, curling }) };
 })();

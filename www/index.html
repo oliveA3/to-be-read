@@ -478,7 +478,7 @@ body.magic .empty{background:rgba(250,245,252,.7);border-radius:12px;color:var(-
 .row .cov{margin-left:-4px}.gbody .row .cov{margin-left:-3px}
 .row .br{padding-left:2px;margin-left:-6px}.gbody .row .br{margin-left:-5px}
 .row .br+.pen,.row .br+.openb{margin-left:-4px}.gbody .row .br+.pen,.gbody .row .br+.openb{margin-left:-3px}
-.sic.pill{background:var(--plum2);color:#fff;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;line-height:1.2}
+.sic.pill{display:inline-flex;align-items:center;justify-content:center;height:auto;min-height:0;min-width:0;background:var(--plum2);color:#fff;font-size:13px;font-weight:600;padding:0 14px;height:28px;border-radius:999px;line-height:1;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
 /* Mostrar/ocultar Por leer o Leídos: solo se esconde con CSS (no se reconstruye la lista) y las primeras
    tarjetas que aparecen entran con un fundido corto; animar la lista entera era lo que se trababa. */
 #list.hd>[data-rk="2"],#list.hp>[data-rk="1"]{display:none}
@@ -538,7 +538,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const KEY='por-leer-v2',SKEY='por-leer-ajustes';
 /* Versión semántica MAYOR.MENOR.PARCHE · BUILD = versionCode de Android (sube +1 en cada actualización) */
-const VERSION='0.19.63',BUILD=164;
+const VERSION='0.19.68',BUILD=169;
 /* App instalada (Capacitor): plugins nativos para compartir, guardar archivos y botón atrás */
 const CAP=(()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()?C.Plugins:null}catch(e){return null}})();
 async function nativeShareFile(name,text){
@@ -629,7 +629,7 @@ const I18N={
   stLength:'Longitud',stLongest:'El más largo',stShortest:'El más corto',stAvgPages:'Media de páginas',stAvgOf:'páginas de media',pagesU:'págs.',
   back:'Volver',
   lxT:'Lector integrado',lxD:'Lee sin salir de la app',fileFiltL:'Archivo enlazado',fileWith:'Con archivo',fileWithout:'Sin archivo',fileBroken:'Enlace perdido',fileRelink:'No encuentro el archivo. Elígelo otra vez para volver a enlazarlo',fileRelinked:'Archivo enlazado de nuevo',lxUpdated:'Lector integrado actualizado',updWithLx:'Incluye la actualización del lector integrado',
-  lxGet:'Descargar lector integrado',lxGetD:'Se baja una sola vez y queda guardado en el teléfono',
+  lxUpdating:'Actualizando el lector…',lxGet:'Descargar lector integrado',lxGetD:'Se baja una sola vez y queda guardado en el teléfono',
   lxWin:'Abrir el lector en ventana aparte',lxWinD:'Como una app suya: queda en los recientes y puedes fijarla; la lista se abre aparte',
   lxOn:'Usar el lector integrado',lxOnD:'Apagado, los libros se abren con tu app de lectura de siempre',
   verBoth:'Este libro tiene dos versiones (bilingüe)',lxDel:'Eliminar lector',lxDelSure:'Toca otra vez para eliminar',lxDelD:'Borra el módulo y libera el espacio',
@@ -724,7 +724,7 @@ const I18N={
   stLength:'Length',stLongest:'Longest',stShortest:'Shortest',stAvgPages:'Average pages',stAvgOf:'pages on average',pagesU:'pages',
   back:'Back',
   lxT:'Built-in reader',lxD:'Read without leaving the app',fileFiltL:'Linked file',fileWith:'With file',fileWithout:'No file',fileBroken:'Broken link',fileRelink:'I can\u2019t find the file. Pick it again to re-link it',fileRelinked:'File linked again',lxUpdated:'Built-in reader updated',updWithLx:'Includes the built-in reader update',
-  lxGet:'Download built-in reader',lxGetD:'Downloaded once and kept on your phone',
+  lxUpdating:'Updating the reader…',lxGet:'Download built-in reader',lxGetD:'Downloaded once and kept on your phone',
   lxWin:'Open the reader in its own window',lxWinD:'Like its own app: it stays in recents and you can pin it; the list opens separately',
   lxOn:'Use the built-in reader',lxOnD:'When off, books open in your usual reading app',
   verBoth:'This book has two versions (bilingual)',lxDel:'Remove reader',lxDelSure:'Tap again to remove',lxDelD:'Deletes the module and frees the space',
@@ -826,15 +826,15 @@ function migrate(o){o.universes=Array.isArray(o.universes)?o.universes:[];o.saga
     if(b.pages)delete b.pagesNo;
     /* posición de lectura del lector integrado */
     if(b.pos){const i=Math.round(Number(b.pos.i)),q=Number(b.pos.p);
-      if(i>=0&&isFinite(i)){const v1=Number(b.pos.v)===1,oo=Math.round(Number(b.pos.o));b.pos={i,p:q>=0&&q<1&&isFinite(q)?q:0};if(oo>=0&&isFinite(oo))b.pos.o=oo;if(v1)b.pos.v=1}else delete b.pos}
+      if(i>=0&&isFinite(i)){const v1=Number(b.pos.v)===1,sp1=Number(b.pos.sp)===1,oo=Math.round(Number(b.pos.o));b.pos={i,p:q>=0&&q<1&&isFinite(q)?q:0};if(oo>=0&&isFinite(oo))b.pos.o=oo;if(v1)b.pos.v=1;if(sp1)b.pos.sp=1}else delete b.pos}
     /* segunda versión del libro (modo bilingüe), marcadores y subrayados del lector: se validan al cargar */
     if(b.file2&&!(typeof b.file2==='object'&&(b.file2.uri||b.file2.idb)))delete b.file2;
     if(!b.file2&&b.pos&&b.pos.v)delete b.pos.v;
     if(b.marks!==undefined){const okv=v=>v===1?{v:1}:{};
-      const m=(Array.isArray(b.marks)?b.marks:[]).map(x=>{const i=Math.round(Number(x&&x.i)),p=Number(x&&x.p);return i>=0&&isFinite(i)&&p>=0&&p<1?{id:String(x.id||('m'+Math.random().toString(36).slice(2,8))),i,p,tx:String(x.tx||'').slice(0,120),ts:Number(x.ts)||0,...okv(x.v)}:null}).filter(Boolean);
+      const m=(Array.isArray(b.marks)?b.marks:[]).map(x=>{const i=Math.round(Number(x&&x.i)),p=Number(x&&x.p);return i>=0&&isFinite(i)&&p>=0&&p<1?{id:String(x.id||('m'+Math.random().toString(36).slice(2,8))),i,p,tx:String(x.tx||'').slice(0,120),ts:Number(x.ts)||0,...okv(x.v),...(x.sp===1?{sp:1}:{})}:null}).filter(Boolean);
       if(m.length)b.marks=m;else delete b.marks}
     if(b.hl!==undefined){const m=(Array.isArray(b.hl)?b.hl:[]).map(x=>{const i=Math.round(Number(x&&x.i)),s0=Math.round(Number(x&&x.s)),e0=Math.round(Number(x&&x.e));
-        return i>=0&&s0>=0&&e0>s0&&isFinite(e0)?{id:String(x.id||('h'+Math.random().toString(36).slice(2,8))),i,s:s0,e:e0,q:String(x.q||'').slice(0,200),c:'ygbp'.includes(x.c)&&x.c?x.c:'y',...(x.n?{n:String(x.n).slice(0,2000)}:{}),ts:Number(x.ts)||0,...(x.v===1?{v:1}:{})}:null}).filter(Boolean);
+        return i>=0&&s0>=0&&e0>s0&&isFinite(e0)?{id:String(x.id||('h'+Math.random().toString(36).slice(2,8))),i,s:s0,e:e0,q:String(x.q||'').slice(0,200),c:'ygbp'.includes(x.c)&&x.c?x.c:'y',...(x.n?{n:String(x.n).slice(0,2000)}:{}),ts:Number(x.ts)||0,...(x.v===1?{v:1}:{}),...(x.sp===1?{sp:1}:{})}:null}).filter(Boolean);
       if(m.length)b.hl=m;else delete b.hl}
     /* ISBN: se guarda sin guiones ni espacios; si no es un ISBN válido se descarta */
     if(b.isbn!==undefined){const v=isbnOk(String(b.isbn));if(v)b.isbn=v;else delete b.isbn}
@@ -3105,9 +3105,9 @@ async function exportBackup(){
 /* ---- Ajustes ---- */
 function sw(id,on){return `<button type="button" class="switch" role="switch" id="${id}" aria-checked="${on}"><span></span></button>`}
 /* la sección del lector cambia según esté sin instalar, descargando o ya instalado */
-let rdrBusy=false,rdrPct=-1;
+let rdrBusy=false,rdrPct=-1,rdrUpd=false;
 function rdrSection(){
-  if(rdrBusy)return `<div class="srow"><div class="stx"><div>${t('lxDling')}</div><small>${rdrPct>=0?rdrPct+'%':'…'}</small></div></div>`;
+  if(rdrBusy)return `<div class="srow"><div class="stx"><div>${t(rdrUpd?'lxUpdating':'lxDling')}</div><small>${rdrPct>=0?rdrPct+'%':'…'}</small></div></div>`;
   if(!rdrInstalled())return `<button type="button" class="srow" id="srdrget"><div class="stx"><div>${t('lxGet')}</div><small>${t('lxGetD')}</small></div><span class="sic">${SIC_DN}</span></button>`;
   return `<label class="srow" for="srdron"><div class="stx"><div>${t('lxOn')}</div><small>${t('lxOnD')}</small></div>${sw('srdron',rdrActive())}</label>`
     +((NATIVE&&rdrActive())?`<label class="srow" for="srdrwin"><div class="stx"><div>${t('lxWin')}</div><small>${t('lxWinD')}</small></div>${sw('srdrwin',CFG.rdrWin!==false)}</label>`:'')
@@ -3706,7 +3706,13 @@ autoUpdateCheck();
    se baja el lector nuevo en segundo plano. Si el lector no está instalado no se hace nada. */
 function rdrAutoUpdate(){
   if(!CAP||!CFG.rdrVer||CFG.rdrVer===VERSION||navigator.onLine===false)return;
-  setTimeout(async()=>{try{await rdrInstall();toast(t('lxUpdated'))}catch(e){}},5000);
+  setTimeout(async()=>{
+    if(rdrBusy)return;
+    /* mientras se actualiza, la sección del lector en Ajustes lo dice */
+    rdrBusy=true;rdrUpd=true;rdrPct=-1;rdrPaint();
+    try{await rdrInstall(p=>{rdrPct=p;const e=$('#srdr .stx small');if(e)e.textContent=p>=0?p+'%':'…'});toast(t('lxUpdated'))}catch(e){}
+    rdrBusy=false;rdrUpd=false;rdrPaint();
+  },5000);
 }
 rdrAutoUpdate();
 </script>

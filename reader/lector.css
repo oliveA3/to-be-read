@@ -257,13 +257,14 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
   background:linear-gradient(to right,rgba(0,0,0,.32),rgba(0,0,0,.12) 8%,rgba(255,255,255,.16) 30%,rgba(255,255,255,.05) 60%,rgba(0,0,0,.10));will-change:transform}
 .lx-cv.lx-run,.lx-cf.lx-run,.lx-csh.lx-run{visibility:visible}
 .lx-cp{will-change:transform;backface-visibility:hidden}
-.lx-slv{position:absolute;inset:0;overflow:hidden;background:var(--lx-bg);z-index:3;visibility:hidden;will-change:transform;box-shadow:0 0 24px rgba(0,0,0,.45);pointer-events:none}
-.lx-slv.on{visibility:visible}
+.lx-slv{position:absolute;inset:0;overflow:hidden;background:var(--lx-bg);z-index:3;will-change:transform;box-shadow:0 0 24px rgba(0,0,0,.45);pointer-events:none}
+/* escondida = fuera de la pantalla (no con visibility: se hereda y obliga a recalcular el estilo de cada nodo de la copia) */
+.lx-slv:not(.on){transform:translate3d(0,-200%,0)!important}
 /* la copia del capítulo dentro de la capa de deslizar NO es capa propia: al ser enorme (todas las páginas en fila) el móvil la rasterizaba
    a baja resolución y el texto se veía pálido/borroso durante el pase; así se pinta solo la parte visible, a resolución normal */
 .lx-slv .lx-cp{will-change:auto;backface-visibility:visible}
-.lx-slsh{position:absolute;inset:0;background:#000;opacity:0;z-index:2;visibility:hidden;pointer-events:none}
-.lx-slsh.on{visibility:visible}
+.lx-slsh{position:absolute;inset:0;background:#000;opacity:0;z-index:2;pointer-events:none}
+.lx-slsh:not(.on){transform:translate3d(0,-200%,0)}
 .lx-cpb{opacity:.2}
 .lx-lite .lx-cpb{visibility:hidden}
 
