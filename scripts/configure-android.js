@@ -159,6 +159,22 @@ fs.writeFileSync(gradlePath, g);
     fs.writeFileSync(mp, m);
     console.log('Manifiesto: permiso para instalar actualizaciones añadido');
   }
+  // Aviso diario de versión nueva: notificación (Android 13+ pide permiso), arranque tras reiniciar y receptor de la alarma
+  m = fs.readFileSync(mp, 'utf8');
+  if (!/POST_NOTIFICATIONS/.test(m)) {
+    m = m.replace(/<application\b/, '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <application');
+  }
+  if (!/\.UpdateReceiver/.test(m)) {
+    const rcv2 = '        <receiver android:name=".UpdateReceiver" android:exported="false">\n'
+      + '            <intent-filter>\n'
+      + '                <action android:name="android.intent.action.BOOT_COMPLETED" />\n'
+      + '                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n'
+      + '            </intent-filter>\n'
+      + '        </receiver>\n';
+    m = m.replace('</application>', rcv2 + '    </application>');
+  }
+  fs.writeFileSync(mp, m);
+  console.log('Manifiesto: aviso diario de versión nueva añadido');
 })();
 
 /* ---------- 2c. Enlaces a archivos de libros (plugin propio, sin copiar el archivo) ---------- */
@@ -216,8 +232,12 @@ fs.writeFileSync(gradlePath, g);
     'import com.getcapacitor.annotation.CapacitorPlugin;',
     'import java.io.ByteArrayOutputStream;',
     'import java.io.InputStream;',
+    'import java.util.LinkedHashMap;',
+    'import android.graphics.Bitmap;',
+    'import android.graphics.Canvas;',
+    'import android.graphics.drawable.Drawable;',
     '',
-    '@CapacitorPlugin(name = "FileOpener")',
+    '@CapacitorPlugin(name = "FileOpener", permissions = { @com.getcapacitor.annotation.Permission(strings = { "android.permission.POST_NOTIFICATIONS" }, alias = "notif") })',
     'public class FileOpenerPlugin extends Plugin {',
     '',
     '    /** Abre el selector de archivos del sistema y guarda el permiso de lectura de forma permanente. */',
@@ -495,6 +515,76 @@ fs.writeFileSync(gradlePath, g);
     '        } catch (Exception e) {',
     '            call.reject(String.valueOf(e.getMessage()));',
     '        }',
+    '    }',
+    '',
+    '    /** Aviso diario de versión nueva (sin abrir la app): enciende o apaga la alarma y guarda los textos de la notificación. */',
+    '    @PluginMethod',
+    '    public void updateWatch(PluginCall call) {',
+    '        boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));',
+    '        android.content.Context c = getContext().getApplicationContext();',
+    '        android.content.SharedPreferences.Editor e = c.getSharedPreferences(UpdateReceiver.PREFS, 0).edit().putBoolean("on", on);',
+    '        String repo = call.getString("repo");',
+    '        if (repo != null && repo.matches("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")) e.putString("repo", repo);',
+    '        String ti = call.getString("title");',
+    '        if (ti != null) e.putString("title", ti);',
+    '        String tx = call.getString("text");',
+    '        if (tx != null) e.putString("text", tx);',
+    '        e.apply();',
+    '        if (on) UpdateReceiver.arm(c); else UpdateReceiver.disarm(c);',
+    '        call.resolve();',
+    '    }',
+    '',
+    '    /** Permiso para mostrar notificaciones (Android 13 o superior; antes no hace falta). */',
+    '    @PluginMethod',
+    '    public void notifPerm(PluginCall call) {',
+    '        boolean ask = Boolean.TRUE.equals(call.getBoolean("ask", true));',
+    '        if (Build.VERSION.SDK_INT < 33 || getPermissionState("notif") == com.getcapacitor.PermissionState.GRANTED) {',
+    '            JSObject r = new JSObject();',
+    '            r.put("granted", true);',
+    '            call.resolve(r);',
+    '        } else if (!ask) {',
+    '            JSObject r = new JSObject();',
+    '            r.put("granted", false);',
+    '            call.resolve(r);',
+    '        } else {',
+    '            requestPermissionForAlias("notif", call, "notifPermDone");',
+    '        }',
+    '    }',
+    '',
+    '    @com.getcapacitor.annotation.PermissionCallback',
+    '    private void notifPermDone(PluginCall call) {',
+    '        JSObject r = new JSObject();',
+    '        r.put("granted", getPermissionState("notif") == com.getcapacitor.PermissionState.GRANTED);',
+    '        call.resolve(r);',
+    '    }',
+    '',
+    '    private static String pendingOpen = null;',
+    '',
+    '    /** Al tocar la notificación la app se abre con una orden ("update"); la web la recoge con esto o con el evento openAction. */',
+    '    @Override',
+    '    protected void handleOnNewIntent(Intent i) {',
+    '        super.handleOnNewIntent(i);',
+    '        String a = i == null ? null : i.getStringExtra("tbr_open");',
+    '        if (a != null) {',
+    '            pendingOpen = a;',
+    '            i.removeExtra("tbr_open");',
+    '            JSObject o = new JSObject();',
+    '            o.put("action", a);',
+    '            notifyListeners("openAction", o, true);',
+    '        }',
+    '    }',
+    '',
+    '    @PluginMethod',
+    '    public void launchAction(PluginCall call) {',
+    '        String a = pendingOpen;',
+    '        pendingOpen = null;',
+    '        if (a == null && getActivity() != null) {',
+    '            Intent i = getActivity().getIntent();',
+    '            if (i != null) { a = i.getStringExtra("tbr_open"); i.removeExtra("tbr_open"); }',
+    '        }',
+    '        JSObject r = new JSObject();',
+    '        r.put("action", a == null ? "" : a);',
+    '        call.resolve(r);',
     '    }',
     '',
     '    /** Descarga la nueva version (APK) desde GitHub y abre el instalador del sistema. */',
@@ -1003,6 +1093,175 @@ fs.writeFileSync(gradlePath, g);
     '        }',
     '    }',
     '',
+    '',
+    '    /* ---- Diccionario / traductor elegido una vez (como ReadEra): lista propia y apertura directa ---- */',
+    '    private static final String[] DICT_URLS = {',
+    '        \"https://www.merriam-webster.com/dictionary/%s\", \"https://www.dictionary.com/browse/%s\",',
+    '        \"https://www.wordreference.com/definicion/%s\", \"https://dictionary.cambridge.org/dictionary/english/%s\",',
+    '        \"https://www.collinsdictionary.com/dictionary/english/%s\", \"https://www.oxfordlearnersdictionaries.com/definition/english/%s\",',
+    '        \"https://www.thefreedictionary.com/%s\", \"https://www.vocabulary.com/dictionary/%s\", \"https://dle.rae.es/%s\",',
+    '        \"https://www.wordnik.com/words/%s\", \"https://en.wiktionary.org/wiki/%s\", \"https://es.wiktionary.org/wiki/%s\"',
+    '    };',
+    '    private static boolean trLike(String low) {',
+    '        low = low.toLowerCase();',
+    '        return low.contains(\"translat\") || low.contains(\"deepl\") || low.contains(\"papago\") || low.contains(\"reverso\")',
+    '            || low.contains(\"traduc\") || low.contains(\"tradu\") || low.contains(\"yandex.translate\");',
+    '    }',
+    '    private static HashSet<String> browserPkgs(PackageManager pm) {',
+    '        HashSet<String> b = new HashSet<String>();',
+    '        try {',
+    '            Intent bp = new Intent(Intent.ACTION_VIEW, Uri.parse(\"https://example.com\"));',
+    '            bp.addCategory(Intent.CATEGORY_BROWSABLE);',
+    '            for (ResolveInfo ri : pm.queryIntentActivities(bp, PackageManager.MATCH_ALL)) if (ri.activityInfo != null) b.add(ri.activityInfo.packageName);',
+    '        } catch (Exception e) { }',
+    '        return b;',
+    '    }',
+    '    /** Formas de pedirle a una app que busque el texto, de la mejor a la peor. */',
+    '    private static ArrayList<Intent> textIntents(String text, boolean tr) {',
+    '        ArrayList<Intent> l = new ArrayList<Intent>();',
+    '        Intent pt = new Intent(Intent.ACTION_PROCESS_TEXT);',
+    '        pt.setType(\"text/plain\");',
+    '        pt.putExtra(Intent.EXTRA_PROCESS_TEXT, text);',
+    '        pt.putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, true);',
+    '        l.add(pt);',
+    '        if (!tr) {',
+    '            Intent cd = new Intent(\"colordict.intent.action.SEARCH\");',
+    '            cd.putExtra(\"EXTRA_QUERY\", text);',
+    '            cd.putExtra(\"EXTRA_FULLSCREEN\", false);',
+    '            l.add(cd);',
+    '            Intent ad = new Intent(\"aard2.lookup\");',
+    '            ad.putExtra(\"query\", text);',
+    '            ad.putExtra(SearchManager.QUERY, text);',
+    '            l.add(ad);',
+    '            Intent sr = new Intent(Intent.ACTION_SEARCH);',
+    '            sr.putExtra(SearchManager.QUERY, text);',
+    '            l.add(sr);',
+    '            String w = Uri.encode(text);',
+    '            for (String u : DICT_URLS) {',
+    '                Intent v = new Intent(Intent.ACTION_VIEW, Uri.parse(String.format(u, w)));',
+    '                v.addCategory(Intent.CATEGORY_BROWSABLE);',
+    '                l.add(v);',
+    '            }',
+    '        }',
+    '        Intent sd = new Intent(Intent.ACTION_SEND);',
+    '        sd.setType(\"text/plain\");',
+    '        sd.putExtra(Intent.EXTRA_TEXT, text);',
+    '        l.add(sd);',
+    '        return l;',
+    '    }',
+    '    private static String iconB64(PackageManager pm, String pkg) {',
+    '        try {',
+    '            Drawable d = pm.getApplicationIcon(pkg);',
+    '            Bitmap bm = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888);',
+    '            Canvas c = new Canvas(bm);',
+    '            d.setBounds(0, 0, 96, 96);',
+    '            d.draw(c);',
+    '            ByteArrayOutputStream bo = new ByteArrayOutputStream();',
+    '            bm.compress(Bitmap.CompressFormat.PNG, 100, bo);',
+    '            return \"data:image/png;base64,\" + Base64.encodeToString(bo.toByteArray(), Base64.NO_WRAP);',
+    '        } catch (Exception e) { return \"\"; }',
+    '    }',
+    '    /** Lista de diccionarios (o traductores) instalados: nombre, paquete e icono. */',
+    '    @PluginMethod',
+    '    public void textApps(PluginCall call) {',
+    '        final boolean tr = \"translate\".equals(call.getString(\"mode\", \"define\"));',
+    '        try {',
+    '            PackageManager pm = getContext().getPackageManager();',
+    '            String me = getContext().getPackageName();',
+    '            HashSet<String> browsers = browserPkgs(pm);',
+    '            LinkedHashMap<String, String> found = new LinkedHashMap<String, String>();',
+    '            for (Intent probe : textIntents(\"word\", tr)) {',
+    '                String act = String.valueOf(probe.getAction());',
+    '                List<ResolveInfo> l;',
+    '                try { l = pm.queryIntentActivities(probe, PackageManager.MATCH_ALL); } catch (Exception e) { continue; }',
+    '                for (ResolveInfo ri : l) {',
+    '                    if (ri.activityInfo == null || !ri.activityInfo.exported) continue;',
+    '                    String pkg = ri.activityInfo.packageName;',
+    '                    if (pkg == null || pkg.equals(me) || found.containsKey(pkg)) continue;',
+    '                    if (Intent.ACTION_VIEW.equals(act) && browsers.contains(pkg)) continue;',
+    '                    String label;',
+    '                    try { label = String.valueOf(pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0))); } catch (Exception e) { label = String.valueOf(ri.loadLabel(pm)); }',
+    '                    String low = pkg + \" \" + label;',
+    '                    boolean ok;',
+    '                    if (Intent.ACTION_PROCESS_TEXT.equals(act)) ok = tr == trLike(low);',
+    '                    else if (Intent.ACTION_SEND.equals(act)) ok = tr ? trLike(low) : dictLike(low);',
+    '                    else if (Intent.ACTION_SEARCH.equals(act)) ok = dictLike(low);',
+    '                    else ok = true;',
+    '                    if (ok) found.put(pkg, label);',
+    '                }',
+    '            }',
+    '            // apps instaladas que parecen diccionarios/traductores aunque no acepten ningún aviso (se abren y la palabra se copia)',
+    '            try {',
+    '                Intent lm = new Intent(Intent.ACTION_MAIN);',
+    '                lm.addCategory(Intent.CATEGORY_LAUNCHER);',
+    '                for (ResolveInfo ri : pm.queryIntentActivities(lm, 0)) {',
+    '                    if (ri.activityInfo == null) continue;',
+    '                    String pkg = ri.activityInfo.packageName;',
+    '                    if (pkg == null || pkg.equals(me) || found.containsKey(pkg) || browsers.contains(pkg)) continue;',
+    '                    String label = String.valueOf(ri.loadLabel(pm));',
+    '                    if (tr ? trLike(pkg + \" \" + label) : dictLike(pkg + \" \" + label)) found.put(pkg, label);',
+    '                }',
+    '            } catch (Exception e) { }',
+    '            JSArray arr = new JSArray();',
+    '            for (String pkg : found.keySet()) {',
+    '                JSObject o = new JSObject();',
+    '                o.put(\"pkg\", pkg);',
+    '                o.put(\"label\", found.get(pkg));',
+    '                o.put(\"icon\", iconB64(pm, pkg));',
+    '                arr.put(o);',
+    '            }',
+    '            JSObject out = new JSObject();',
+    '            out.put(\"apps\", arr);',
+    '            call.resolve(out);',
+    '        } catch (Exception e) {',
+    '            call.reject(String.valueOf(e.getMessage()));',
+    '        }',
+    '    }',
+    '    /** Abre directamente la app elegida buscando el texto (o, si no acepta la palabra, la abre y copia el texto). */',
+    '    @PluginMethod',
+    '    public void textOpen(PluginCall call) {',
+    '        String pkg = call.getString(\"pkg\");',
+    '        String text = call.getString(\"text\");',
+    '        boolean tr = \"translate\".equals(call.getString(\"mode\", \"define\"));',
+    '        if (pkg == null || pkg.isEmpty() || text == null || text.isEmpty()) { call.reject(\"missing\"); return; }',
+    '        try {',
+    '            PackageManager pm = getContext().getPackageManager();',
+    '            for (Intent probe : textIntents(text, tr)) {',
+    '                Intent t = new Intent(probe);',
+    '                t.setPackage(pkg);',
+    '                List<ResolveInfo> l;',
+    '                try { l = pm.queryIntentActivities(t, PackageManager.MATCH_ALL); } catch (Exception e) { continue; }',
+    '                ResolveInfo pick = null;',
+    '                for (ResolveInfo ri : l) if (ri.activityInfo != null && ri.activityInfo.exported) { pick = ri; break; }',
+    '                if (pick == null) continue;',
+    '                t.setClassName(pick.activityInfo.packageName, pick.activityInfo.name);',
+    '                t.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);',
+    '                try {',
+    '                    getContext().startActivity(t);',
+    '                    JSObject out = new JSObject();',
+    '                    out.put(\"copied\", false);',
+    '                    out.put(\"how\", String.valueOf(probe.getAction()));',
+    '                    call.resolve(out);',
+    '                    return;',
+    '                } catch (Exception e) { /* se prueba la siguiente forma */ }',
+    '            }',
+    '            Intent op = pm.getLaunchIntentForPackage(pkg);',
+    '            if (op == null) { call.reject(\"gone\"); return; }',
+    '            try {',
+    '                ClipboardManager cb = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);',
+    '                if (cb != null) cb.setPrimaryClip(ClipData.newPlainText(\"\", text));',
+    '            } catch (Exception e) { }',
+    '            op.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);',
+    '            getContext().startActivity(op);',
+    '            JSObject out = new JSObject();',
+    '            out.put(\"copied\", true);',
+    '            call.resolve(out);',
+    '        } catch (Exception e) {',
+    '            call.reject(String.valueOf(e.getMessage()));',
+    '        }',
+    '    }',
+    '',
+    '',
     '    /** Cierra la ventana del lector. Si el libro se abrió desde la lista, vuelve a ella; si se abrió',
     '     *  desde el widget (o desde la propia tarjeta del lector), se cierra del todo y no deja tarjeta. */',
     '    @PluginMethod',
@@ -1287,6 +1546,148 @@ fs.writeFileSync(gradlePath, g);
     ].join('\n'));
     console.log('Android: widget del libro listo (clase, diseño y datos)');
   })();
+
+  fs.writeFileSync(path.join(javaDir, 'UpdateReceiver.java'), String.raw`package __APPID__;
+
+import android.app.AlarmManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/** Una vez al día (sin abrir la app) mira si hay una versión nueva en GitHub y, si la hay, avisa con una notificación. */
+public class UpdateReceiver extends BroadcastReceiver {
+    static final String PREFS = "tbr_upd";
+    static final String ACT = "__APPID__.UPD_CHECK";
+
+    static PendingIntent pi(Context c, int flags) {
+        Intent i = new Intent(c, UpdateReceiver.class);
+        i.setAction(ACT);
+        return PendingIntent.getBroadcast(c, 7410, i, flags | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0));
+    }
+
+    /** Enciende la alarma diaria (si ya estaba encendida no se toca, para no retrasarla cada vez que se abre la app). */
+    static void arm(Context c) {
+        try {
+            AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+            if (am == null) return;
+            if (pi(c, PendingIntent.FLAG_NO_CREATE) != null) return;
+            am.setInexactRepeating(AlarmManager.RTC, System.currentTimeMillis() + 3L * 3600L * 1000L, AlarmManager.INTERVAL_DAY, pi(c, PendingIntent.FLAG_UPDATE_CURRENT));
+        } catch (Exception e) { }
+    }
+
+    static void disarm(Context c) {
+        try {
+            AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+            PendingIntent p = pi(c, PendingIntent.FLAG_NO_CREATE);
+            if (p != null) { if (am != null) am.cancel(p); p.cancel(); }
+        } catch (Exception e) { }
+    }
+
+    @Override
+    public void onReceive(final Context ctx, Intent intent) {
+        String a = intent == null ? null : intent.getAction();
+        SharedPreferences sp = ctx.getSharedPreferences(PREFS, 0);
+        if (!sp.getBoolean("on", false)) { disarm(ctx); return; }
+        if (!ACT.equals(a)) { arm(ctx); return; }      // al reiniciar o actualizar la app se vuelve a encender la alarma
+        final PendingResult pr = goAsync();
+        final Context app = ctx.getApplicationContext();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                try { check(app); } catch (Throwable t) { } finally { pr.finish(); }
+            }
+        }).start();
+    }
+
+    static int cmp(String a, String b) {
+        String[] x = a.split("\\."), y = b.split("\\.");
+        for (int i = 0; i < 3; i++) {
+            int p = 0, q = 0;
+            try { p = i < x.length ? Integer.parseInt(x[i].replaceAll("[^0-9]", "")) : 0; } catch (Exception e) { }
+            try { q = i < y.length ? Integer.parseInt(y[i].replaceAll("[^0-9]", "")) : 0; } catch (Exception e) { }
+            if (p != q) return p > q ? 1 : -1;
+        }
+        return 0;
+    }
+
+    static void check(Context c) throws Exception {
+        SharedPreferences sp = c.getSharedPreferences(PREFS, 0);
+        String repo = sp.getString("repo", "");
+        if (repo.length() == 0) return;
+        HttpURLConnection h = (HttpURLConnection) new URL("https://api.github.com/repos/" + repo + "/releases/latest").openConnection();
+        h.setConnectTimeout(10000);
+        h.setReadTimeout(10000);
+        h.setRequestProperty("Accept", "application/vnd.github+json");
+        try {
+            if (h.getResponseCode() != 200) return;
+            InputStream in = h.getInputStream();
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+            JSONObject j = new JSONObject(bo.toString("UTF-8"));
+            String tag = j.optString("tag_name", "");
+            Matcher m = Pattern.compile("(\\d+\\.\\d+\\.\\d+)(?:-build(\\d+))?").matcher(tag);
+            if (!m.find()) return;
+            String ver = m.group(1);
+            long bld = m.group(2) == null ? 0 : Long.parseLong(m.group(2));
+            boolean apk = false;
+            JSONArray as = j.optJSONArray("assets");
+            if (as != null) for (int i = 0; i < as.length(); i++) {
+                if (as.getJSONObject(i).optString("name", "").toLowerCase().endsWith(".apk")) apk = true;
+            }
+            if (!apk) return;
+            PackageInfo pk = c.getPackageManager().getPackageInfo(c.getPackageName(), 0);
+            long cur = Build.VERSION.SDK_INT >= 28 ? pk.getLongVersionCode() : pk.versionCode;
+            boolean newer = bld > 0 ? bld > cur : cmp(ver, pk.versionName == null ? "0.0.0" : pk.versionName) > 0;
+            if (!newer) return;
+            if (tag.equals(sp.getString("seen", ""))) return;     // de esta versión ya se avisó
+            if (notifyNew(c, ver, sp)) sp.edit().putString("seen", tag).apply();
+        } finally { h.disconnect(); }
+    }
+
+    static boolean notifyNew(Context c, String ver, SharedPreferences sp) {
+        if (Build.VERSION.SDK_INT >= 33 && c.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) return false;
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null || !nm.areNotificationsEnabled()) return false;
+        String title = sp.getString("title", "To be read");
+        String text = sp.getString("text", "%s").replace("%s", ver);
+        Notification.Builder b;
+        if (Build.VERSION.SDK_INT >= 26) {
+            nm.createNotificationChannel(new NotificationChannel("updates", title, NotificationManager.IMPORTANCE_DEFAULT));
+            b = new Notification.Builder(c, "updates");
+        } else {
+            b = new Notification.Builder(c);
+        }
+        Intent open = new Intent(c, MainActivity.class);
+        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        open.putExtra("tbr_open", "update");
+        PendingIntent tap = PendingIntent.getActivity(c, 7411, open, PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0));
+        b.setSmallIcon(android.R.drawable.stat_sys_download_done)
+         .setContentTitle(title)
+         .setContentText(text)
+         .setContentIntent(tap)
+         .setAutoCancel(true);
+        nm.notify(7412, b.build());
+        return true;
+    }
+}
+`.replace(/__APPID__/g, appId));
+  console.log('Android: aviso diario de versión nueva listo');
 
   fs.writeFileSync(path.join(javaDir, 'MainActivity.java'), [
     'package ' + appId + ';',

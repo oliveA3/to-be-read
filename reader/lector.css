@@ -425,3 +425,9 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
 
 .lx-qsz{flex-wrap:wrap}
 .lx-qsz .lx-range{flex:1 1 100%}
+/* lista propia de diccionarios / traductores */
+.lx-item.lx-app{display:flex;align-items:center;gap:14px;padding:10px 16px}
+.lx-app img,.lx-app i{flex:none;width:36px;height:36px;border-radius:9px;object-fit:contain}
+.lx-app i{background:var(--lx-sel)}
+.lx-app span{min-width:0;flex:1;overflow-wrap:anywhere}
+.lx-app.cur span::after{content:" ✓";color:var(--lx-ac)}
