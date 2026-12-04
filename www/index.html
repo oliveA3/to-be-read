@@ -28,6 +28,8 @@
 }
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+/* sin rebote/estiramiento al llegar arriba o abajo: movía también la barra inferior */
+html,body{overscroll-behavior-y:none}
 button,label,[role=button]{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 body{
   margin:0;background-color:var(--parch);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.35;
@@ -618,7 +620,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const KEY='por-leer-v2',SKEY='por-leer-ajustes';
 /* Versión semántica MAYOR.MENOR.PARCHE · BUILD = versionCode de Android (sube +1 en cada actualización) */
-const VERSION='1.0.0',BUILD=189;
+const VERSION='1.0.2',BUILD=191;
 /* App instalada (Capacitor): plugins nativos para compartir, guardar archivos y botón atrás */
 const CAP=(()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()?C.Plugins:null}catch(e){return null}})();
 async function nativeShareFile(name,text){
@@ -730,6 +732,9 @@ const I18N={
   pgDone:n=>n?`Se rellenaron ${n} ${n===1?'libro':'libros'}`:'No encontré las páginas de ninguno',
   pgRun:'Buscar páginas que faltan',pgRunD:'Consulta Open Library y rellena el número de páginas de los libros que no lo tengan',
   pgNone:'Todos tus libros ya tienen las páginas',pgOffline:'Necesitas conexión a internet',
+  cvRun:'Buscar portadas que faltan',cvRunD:'Consulta Open Library y pone la portada de los libros que no tengan',cvT:'Rellenar las portadas',
+  cvAsk:n=>`${n===1?'Hay 1 libro':'Hay '+n+' libros'} sin portada. ¿Quieres buscarlas automáticamente en Open Library (openlibrary.org)?`,
+  cvDone:n=>n?`Se pusieron ${n} ${n===1?'portada':'portadas'}`:'No encontré portadas nuevas',cvNone:'Todos tus libros ya tienen portada',
   yrBooks:'libros',yrPages:'páginas',
   wipe:'Borrar todos los datos',wipeD:'Deja la lista vacía. No se puede deshacer',wipeSure:'Toca otra vez para borrar',impSure:'Reemplaza todos tus datos. Toca otra vez',wiped:'Lista borrada',
   exported:'Copia descargada',noExport:'No se pudo descargar la copia aquí',imported:'Copia importada',badBackup:'Ese archivo no es una copia válida',
@@ -825,6 +830,9 @@ const I18N={
   pgDone:n=>n?`Filled in ${n} ${n===1?'book':'books'}`:'I couldn’t find page counts for any of them',
   pgRun:'Look up missing page counts',pgRunD:'Checks Open Library and fills in the page count of books that don’t have one',
   pgNone:'All your books already have page counts',pgOffline:'You need an internet connection',
+  cvRun:'Look up missing covers',cvRunD:'Checks Open Library and adds a cover to books that don’t have one',cvT:'Fill in covers',
+  cvAsk:n=>`${n===1?'1 book has':n+' books have'} no cover. Do you want to look for them automatically on Open Library (openlibrary.org)?`,
+  cvDone:n=>n?`Added ${n} ${n===1?'cover':'covers'}`:'No new covers found',cvNone:'All your books already have a cover',
   yrBooks:'books',yrPages:'pages',
   wipe:'Delete all data',wipeD:'Leaves the list empty. Can’t be undone',wipeSure:'Tap again to delete',impSure:'Replaces all your data. Tap again',wiped:'List deleted',
   exported:'Backup downloaded',noExport:'Couldn’t download the backup here',imported:'Backup imported',badBackup:'That file isn’t a valid backup',
@@ -2998,6 +3006,54 @@ function pagesForm(manual){
     else{closeSheet();toast(t('pgDone',found))}
   };
 }
+/* ---- rellenar portadas que faltan (a mano, desde Ajustes) ---- */
+const coversMissing=()=>S.books.filter(b=>b.title&&!b.cover);
+/* devuelve una portada (dataURL), null = Open Library no la tiene, undefined = falló la red */
+async function lookupCover(b){
+  if(navigator.onLine===false)return undefined;
+  let fail=false;
+  const isbn=String(b.isbn||'').replace(/[^0-9Xx]/g,'');
+  if(isbn.length>=10){
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),9000);
+    try{
+      const r=await fetch('https://covers.openlibrary.org/b/isbn/'+isbn+'-M.jpg?default=false',{signal:ctl.signal});
+      if(r.ok){const bl=await r.blob();if(bl.size>=1500){const u=URL.createObjectURL(bl);try{return await shrink(u)}finally{URL.revokeObjectURL(u)}}}
+      else if(r.status>=500)fail=true;
+    }catch(e){fail=true}finally{clearTimeout(to)}
+  }
+  /* por título y autor: solo se acepta si el título coincide, para no poner la portada de otro libro */
+  try{
+    const docs=await olSearch(b.title),nq=norm(b.title),na=norm(b.author||'');
+    const ok=docs.filter(d=>d.cover_i&&(norm(d.title)===nq||norm(d.title).includes(nq)||nq.includes(norm(d.title)))&&(!na||d.author_name.some(a=>norm(a).includes(na)||na.includes(norm(a)))));
+    for(const d of ok.slice(0,3)){try{return await olCoverImg(d.cover_i)}catch(e){fail=true}}
+  }catch(e){fail=true}
+  if(fail)return undefined;
+  return (await netOk())?null:undefined;
+}
+const I_CV='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="M20 16l-4.5-4.5L7 20"/></svg>';
+function coversForm(){
+  const miss=coversMissing();
+  if(!miss.length){toast(t('cvNone'));return}
+  if(navigator.onLine===false){toast(t('pgOffline'));return}
+  openSheet(`${hero(medal(I_CV),t('cvT'),'')}
+    <p class="lead" id="cvtx">${t('cvAsk',miss.length)}</p>
+    <div class="btns"><button type="button" class="btn" id="cvno">${t('pgLater')}</button><button type="button" class="btn main" id="cvyes">${t('pgGo')}</button></div>`);
+  $('#cvno').onclick=closeSheet;
+  $('#cvyes').onclick=async()=>{
+    let stop=false,found=0;
+    const tx=$('#cvtx'),btns=$('#sheet').querySelector('.btns');
+    btns.innerHTML=`<button type="button" class="btn" id="cvstop">${t('pgStop')}</button>`;
+    $('#cvstop').onclick=()=>{stop=true};
+    for(let i=0;i<miss.length&&!stop;i++){
+      if(tx)tx.textContent=t('pgWork',i+1,miss.length);
+      const b=book(miss[i].id);if(!b||b.cover)continue;
+      const u=await lookupCover(b);
+      if(u){b.cover=u;found++;if(found%5===0){save();render(false)}}
+      if(i<miss.length-1&&!stop)await new Promise(r=>setTimeout(r,120));
+    }
+    save();render();closeSheet();toast(t('cvDone',found));
+  };
+}
 function pagesMissingList(list){
   openSheet(`${hero(medal(I_PG),t('pgMissT'),'')}
     <p class="lead">${t('pgMissLead',list.length)}</p>
@@ -3395,6 +3451,7 @@ function settingsForm(){
       <button type="button" class="srow" id="sadd"><div class="stx"><div>${t('addJson')}</div><small>${t('addJsonD')}</small></div><span class="sic">${SIC_PLUS}</span></button>
       <button type="button" class="srow" id="sscan"><div class="stx"><div>${t('scT')}</div><small>${t('scD')}</small></div><span class="sic">${I_FOLD.replace('width="26" height="26"','width="18" height="18"')}</span></button>
       <button type="button" class="srow" id="spg"><div class="stx"><div>${t('pgRun')}</div><small>${t('pgRunD')}</small></div><span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span></button>
+      <button type="button" class="srow" id="scov"><div class="stx"><div>${t('cvRun')}</div><small>${t('cvRunD')}</small></div><span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="M20 16l-4.5-4.5L7 20"/></svg></span></button>
       <button type="button" class="srow danger" id="swipe"><div class="stx"><div class="wl">${t('wipe')}</div><small>${t('wipeD')}</small></div><span class="sic">${SIC_TRASH}</span></button>
     </div>
     <div class="sec">${t('about')}</div>
@@ -3421,6 +3478,7 @@ function settingsForm(){
       S=migrate({books:d.books,sagas:d.sagas,universes:d.universes,gcolors:d.gcolors});if(j.settings&&typeof j.settings==='object'){CFG=Object.assign({},DEF,j.settings);if(j.settings.sortReading===undefined&&j.settings.sortPend!==undefined)CFG.sortReading=j.settings.sortPend;cfgFix(CFG);applyCfg()}if(j.reader&&typeof j.reader==='object'&&!Array.isArray(j.reader)){try{const o=Object.assign({},j.reader);delete o.bright;const cur=JSON.parse(localStorage.getItem('por-leer-lector')||'{}');if(cur&&cur.bright!=null)o.bright=cur.bright;localStorage.setItem('por-leer-lector',JSON.stringify(o))}catch(e){}}ui.open={};render();closeView();toast(t('imported'))}catch(err){toast(t('badBackup'))}};fi.click()},null,t('impSure'));
   rdrWire();
   $('#spg').onclick=()=>pagesForm(true);
+  $('#scov').onclick=()=>coversForm();
   $('#sscan').onclick=()=>{cfgSnap=null;saveCfg();scanStart()};
   $('#sadd').onclick=()=>{const fi=$('#jsonfile');fi.onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
     try{

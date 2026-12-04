@@ -1693,6 +1693,7 @@ public class UpdateReceiver extends BroadcastReceiver {
     'package ' + appId + ';',
     '',
     'import android.os.Bundle;',
+    'import android.view.View;',
     'import com.getcapacitor.BridgeActivity;',
     '',
     'public class MainActivity extends BridgeActivity {',
@@ -1700,6 +1701,8 @@ public class UpdateReceiver extends BroadcastReceiver {
     '    public void onCreate(Bundle savedInstanceState) {',
     '        registerPlugin(FileOpenerPlugin.class);',
     '        super.onCreate(savedInstanceState);',
+    '        // sin el efecto de "estirar" al llegar al borde: estiraba toda la vista y movía la barra de abajo',
+    '        try { getBridge().getWebView().setOverScrollMode(View.OVER_SCROLL_NEVER); } catch (Exception e) { }',
     '    }',
     '}',
     ''
