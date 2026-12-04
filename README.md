@@ -7,7 +7,9 @@ GitHub Actions compila el APK automáticamente en cada cambio.
 
 | Carpeta / archivo | Qué es |
 |---|---|
-| `www/index.html` | La app completa. Aquí viven `VERSION` y `BUILD`. |
+| `www/index.html` | Solo la estructura de la pantalla. Aquí viven `VERSION` y `BUILD`. |
+| `www/styles.css` | Todos los estilos de la app. |
+| `www/app.js` | Toda la lógica de la app. |
 | `www/lib/` | Librerías para leer .epub (JSZip) y .pdf (pdf.js). |
 | `assets/` | Icono y pantalla de inicio (se generan los tamaños de Android solos). |
 | `scripts/configure-android.js` | Pone versión, icono y firma en el proyecto Android. La clave de firma va dentro de este archivo: **siempre la misma**, por eso el APK se actualiza sin desinstalar. |
@@ -15,7 +17,7 @@ GitHub Actions compila el APK automáticamente en cada cambio.
 
 ## Actualizar la app
 
-1. Sustituye `www/index.html` por la versión nueva.
+1. Sustituye `www/index.html`, `www/styles.css` y `www/app.js` por las versiones nuevas.
 2. Comprueba que `VERSION` y `BUILD` subieron (el `BUILD` **siempre** tiene que ser mayor que el anterior).
 3. Haz commit en `main`. En unos minutos aparece el APK nuevo en **Releases**.
 4. Descárgalo e instálalo encima de la app que ya tienes: tus libros se conservan.
