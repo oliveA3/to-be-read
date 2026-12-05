@@ -48,7 +48,7 @@ const I18N={
   noMatch:'Ningún libro coincide con estos filtros.',emptyList:'Tu lista está vacía. Pulsa + para añadir tu primer libro.',
   newBook:'Nuevo libro',addCover:'Añadir portada',removeCover:'Quitar portada',detected:'Datos detectados en el archivo. Revísalos antes de guardar.',
   title:'Título',author:'Autor',status:'Estado',toRead:'Por leer',isRead:'Leído',rating:'Valoración',halfHint:'Toca la mitad izquierda de una estrella para media.',
-  noSaga:'Sin serie',newSagaOpt:'Nueva serie…',sagaNo:'Orden',none:'Ninguno',uniOrder:'Orden',newSagaName:'Nombre de la nueva serie',readAtL:'Fecha de lectura',themeT:'Tema',thSys:'Sistema',thLight:'Claro',thDark:'Oscuro',wrapBtn:'Resumen del año',wrapNone:'Sin lecturas',wrapT:y=>`Resumen ${y}`,wrapSub:'Tu año de lectura',wrapShare:'Compartir imagen',wrapSave:'Guardar',wrapMaking:'Creando la imagen…',wrapSaved:'Imagen guardada en Descargas',wrapErr:'No se pudo crear la imagen',wrapMore:n=>`+${n} más`,wrapEmpty:y=>`No hay libros leídos con fecha en ${y}.`,wrapTop:'Mes con más libros',wrapTime:'Tiempo',wrapBk:n=>`${n} ${n===1?'libro':'libros'}`,noDateL:'Sin fecha',stUndated:n=>`${n} ${n===1?'libro leído sin fecha':'libros leídos sin fecha'}`,pgMissT:'Sin páginas',pgMissLead:n=>`No encontré las páginas de ${n===1?'este libro':'estos '+n+' libros'}. Si las sabes, escríbelas aquí.`,pgMissSave:'Guardar',pgMissSaved:n=>`Se guardaron ${n} ${n===1?'libro':'libros'}`,yearPrev:'Año anterior',yearNext:'Año siguiente',
+  noSaga:'Sin serie',newSagaOpt:'Nueva serie…',sagaNo:'Orden',none:'Ninguno',uniOrder:'Orden',newSagaName:'Nombre de la nueva serie',readAtL:'Fecha de lectura',themeT:'Tema',thSys:'Sistema',thLight:'Claro',thDark:'Oscuro',wrapBtn:'Resumen del año',wrapNone:'Sin lecturas',wrapT:y=>`Resumen ${y}`,wrapSub:'Tu año de lectura',wrapShare:'Compartir',wrapSave:'Guardar',wrapImgT:'Imagen del resumen',wrapImgAsk:'Crea una imagen vertical con tu año de lectura para compartirla o guardarla.',wrapMaking:'Creando la imagen…',wrapSaved:'Imagen guardada en Descargas',wrapErr:'No se pudo crear la imagen',wrapMore:n=>`+${n} más`,wrapEmpty:y=>`No hay libros leídos con fecha en ${y}.`,wrapTop:'Mes con más libros',wrapTime:'Tiempo',wrapBk:n=>`${n} ${n===1?'libro':'libros'}`,noDateL:'Sin fecha',stUndated:n=>`${n} ${n===1?'libro leído sin fecha':'libros leídos sin fecha'}`,pgMissT:'Sin páginas',pgMissLead:n=>`No encontré las páginas de ${n===1?'este libro':'estos '+n+' libros'}. Si las sabes, escríbelas aquí.`,pgMissSave:'Guardar',pgMissSaved:n=>`Se guardaron ${n} ${n===1?'libro':'libros'}`,yearPrev:'Año anterior',yearNext:'Año siguiente',
   del:'Eliminar',sure:'¿Seguro?',cancel:'Cancelar',save:'Guardar',create:'Crear',
   bookDeleted:'Libro eliminado',missTitle:'Falta el título',missName:'Falta el nombre',unknown:'Autor desconocido',saved:'Cambios guardados',bookAdded:'Libro añadido',
   yourRating:'Tu valoración',ratingSaved:'Valoración guardada',
@@ -146,7 +146,7 @@ const I18N={
   noMatch:'No books match these filters.',emptyList:'Your list is empty. Tap + to add your first book.',
   newBook:'New book',addCover:'Add cover',removeCover:'Remove cover',detected:'Details found in the file. Check them before saving.',
   title:'Title',author:'Author',status:'Status',toRead:'To read',isRead:'Read',rating:'Rating',halfHint:'Tap the left half of a star for a half.',
-  noSaga:'No series',newSagaOpt:'New series…',sagaNo:'Order',none:'None',uniOrder:'Order',newSagaName:'New series name',readAtL:'Date read',themeT:'Theme',thSys:'System',thLight:'Light',thDark:'Dark',wrapBtn:'Year wrap',wrapNone:'Nothing read',wrapT:y=>`Wrap ${y}`,wrapSub:'Your reading year',wrapShare:'Share image',wrapSave:'Save',wrapMaking:'Creating the image…',wrapSaved:'Image saved to Downloads',wrapErr:'Couldn’t create the image',wrapMore:n=>`+${n} more`,wrapEmpty:y=>`No read books with a date in ${y}.`,wrapTop:'Top month',wrapTime:'Time',wrapBk:n=>`${n} ${n===1?'book':'books'}`,noDateL:'No date',stUndated:n=>`${n} ${n===1?'read book with no date':'read books with no date'}`,pgMissT:'No page count',pgMissLead:n=>`I couldn’t find the pages for ${n===1?'this book':'these '+n+' books'}. If you know them, type them here.`,pgMissSave:'Save',pgMissSaved:n=>`Saved ${n} ${n===1?'book':'books'}`,yearPrev:'Previous year',yearNext:'Next year',
+  noSaga:'No series',newSagaOpt:'New series…',sagaNo:'Order',none:'None',uniOrder:'Order',newSagaName:'New series name',readAtL:'Date read',themeT:'Theme',thSys:'System',thLight:'Light',thDark:'Dark',wrapBtn:'Year wrap',wrapNone:'Nothing read',wrapT:y=>`Wrap ${y}`,wrapSub:'Your reading year',wrapShare:'Share',wrapSave:'Save',wrapImgT:'Wrap image',wrapImgAsk:'Creates a vertical image of your reading year to share or save.',wrapMaking:'Creating the image…',wrapSaved:'Image saved to Downloads',wrapErr:'Couldn’t create the image',wrapMore:n=>`+${n} more`,wrapEmpty:y=>`No read books with a date in ${y}.`,wrapTop:'Top month',wrapTime:'Time',wrapBk:n=>`${n} ${n===1?'book':'books'}`,noDateL:'No date',stUndated:n=>`${n} ${n===1?'read book with no date':'read books with no date'}`,pgMissT:'No page count',pgMissLead:n=>`I couldn’t find the pages for ${n===1?'this book':'these '+n+' books'}. If you know them, type them here.`,pgMissSave:'Save',pgMissSaved:n=>`Saved ${n} ${n===1?'book':'books'}`,yearPrev:'Previous year',yearNext:'Next year',
   del:'Delete',sure:'Sure?',cancel:'Cancel',save:'Save',create:'Create',
   bookDeleted:'Book deleted',missTitle:'Title is missing',missName:'Name is missing',unknown:'Unknown author',saved:'Changes saved',bookAdded:'Book added',
   yourRating:'Your rating',ratingSaved:'Rating saved',
@@ -2295,13 +2295,14 @@ const coreTitle=t=>norm(t).replace(/[\(\[][^\)\]]*[\)\]]/g,' ').split(/\s[:\-–
 const titleOk=(a,b)=>{const x=coreTitle(a),y=coreTitle(b);if(!x||!y)return false;return x===y||(Math.min(x.length,y.length)>=8&&(x.startsWith(y)||y.startsWith(x)))};
 const medianOf=a=>{const v=a.slice().sort((x,y)=>x-y);return v[v.length>>1]};
 /* devuelve {ok:boolean (¿respondió el servicio?), docs:[...]} */
-async function getJson(url,ms){
+async function getJson(url,ms,tries){
   if(navigator.onLine===false)return null;
   /* los servicios gratuitos contestan 429/5xx cuando se les pregunta mucho seguido: se reintenta con espera */
-  for(let k=0;k<3;k++){
+  const T=tries||3;
+  for(let k=0;k<T;k++){
     const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms||8000);
     try{const r=await fetch(url,{signal:ctl.signal});if(r.ok)return await r.json();if(r.status!==429&&r.status<500)return null}catch(e){}finally{clearTimeout(to)}
-    if(k<2)await new Promise(r=>setTimeout(r,900*(k+1)));
+    if(k<T-1)await new Promise(r=>setTimeout(r,900*(k+1)));
   }
   return null;
 }
@@ -2313,12 +2314,13 @@ const okPg=x=>{const n=Math.round(Number(x));return n>=40&&isFinite(n)?n:0};
 async function lookupPages(title,author){
   if(navigator.onLine===false||!title)return undefined;
   const hasA=!!author&&norm(author)!==norm(t('unknown'));
-  const a1=hasA?String(author).split(/;|&|\/| y | and /)[0].trim():'';
+  const a1=hasA?String(author).split(/;|&|\/|,(?=\s*\S+\s+\S)| y | and /)[0].trim():'';
   const tq=queryTitle(title)||title;
   let answered=false;
   /* 1) Open Library: primero título+autor y, si no sale, solo título (el autor se comprueba después, con tolerancia) */
   const ol=async u=>{const j=await getJson(u);if(!j)return 0;answered=true;
-    const ns=[];(j.docs||[]).forEach(x=>{const n=okPg(x.number_of_pages_median);if(n&&titleOk(x.title,title)&&(!hasA||(x.author_name||[]).some(a=>aSim(a,author))))ns.push(n)});
+    const ns=[];(j.docs||[]).forEach(x=>{if(!(titleOk(x.title,title)&&(!hasA||(x.author_name||[]).some(a=>aSim(a,author)))))return;
+      const n=okPg(x.number_of_pages_median);if(n)ns.push(n)});
     return ns.length?medianOf(ns):0};
   const F='&fields=title,author_name,number_of_pages_median&limit=20';
   let n=await ol('https://openlibrary.org/search.json?title='+encodeURIComponent(tq)+(a1?'&author='+encodeURIComponent(a1):'')+F);
@@ -2331,7 +2333,33 @@ async function lookupPages(title,author){
   if(j){answered=true;
     const ns=[];(j.items||[]).forEach(it=>{const v=it.volumeInfo||{},c=okPg(v.pageCount);if(c&&titleOk(v.title,title)&&(!hasA||(v.authors||[]).some(a=>aSim(a,author))))ns.push(c)});
     if(ns.length)return medianOf(ns)}
+  /* 3) Wikidata: dato de una edición concreta, solo si el libro (título y autor) coincide */
+  const w=await wikidataPages(tq,a1,title,hasA);
+  if(w===undefined&&!answered)return undefined;
+  if(w)return w;
   return answered?null:undefined;
+}
+async function wikidataPages(tq,a1,title,hasA){
+  const W='https://www.wikidata.org/w/api.php?format=json&origin=*&';
+  const s=await getJson(W+'action=wbsearchentities&type=item&language=en&limit=10&search='+encodeURIComponent(tq),6000,1);
+  if(!s)return undefined;
+  const ids=(s.search||[]).map(x=>x.id).filter(Boolean);
+  if(!ids.length)return 0;
+  const e=await getJson(W+'action=wbgetentities&props=claims|labels|descriptions&languages=en&ids='+ids.join('|'),6000,1);
+  if(!e||!e.entities)return undefined;
+  const last=hasA?norm(a1).split(/\s+/).filter(x=>x.length>2).pop():'';
+  const vals=[];
+  Object.values(e.entities).forEach(it=>{
+    const lb=it.labels&&it.labels.en&&it.labels.en.value;if(!lb||!titleOk(lb,title))return;
+    const ds=norm(it.descriptions&&it.descriptions.en&&it.descriptions.en.value);
+    if(last&&!ds.includes(last))return;
+    const c=it.claims&&it.claims.P1104;if(!c)return;
+    c.forEach(cl=>{const v=cl.mainsnak&&cl.mainsnak.datavalue&&cl.mainsnak.datavalue.value;const n=okPg(v&&v.amount);if(n)vals.push(n)});
+  });
+  if(!vals.length)return 0;
+  /* nada de promedios: el valor que más se repite; si todos son distintos, el primero que devolvió Wikidata */
+  const cnt=new Map();vals.forEach(v=>cnt.set(v,(cnt.get(v)||0)+1));
+  return [...cnt.entries()].sort((a,b)=>b[1]-a[1])[0][0];
 }
 /* Varios ISBN en una sola petición: Open Library acepta una lista de bibkeys y devuelve
    las páginas de cada edición. Devuelve un Map isbn -> páginas (solo los que trajeron dato). */
@@ -2691,7 +2719,7 @@ function wrapForm(year){
     return `<div class="wmon"><h3>${esc(cap(mname.format(new Date(year,i,1))))}</h3><small>${sm.join(' · ')}</small></div><div class="lcards">${l.map(card).join('')}</div>`}).join('');
   const I='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>';
   openView(medal(I),t('wrapT',year),t('wrapSub'),
-    bs.length?`<div class="wshare"><button type="button" class="btn main" id="wimg">${WI('<path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/>')}<span>${t('wrapShare')}</span></button><button type="button" class="btn" id="wimgsave">${t('wrapSave')}</button></div><div class="wsum">${tiles.map(([ic,l,v])=>`<div><span class="wsi">${ic}</span><span class="wsl">${esc(cap(String(l)))}</span><b>${esc(String(v))}</b></div>`).join('')}</div>${mon}`:`<p class="lead">${t('wrapEmpty',year)}</p>`,true);
+    bs.length?`<div class="wsum">${tiles.map(([ic,l,v])=>`<div><span class="wsi">${ic}</span><span class="wsl">${esc(cap(String(l)))}</span><b>${esc(String(v))}</b></div>`).join('')}</div>${mon}`:`<p class="lead">${t('wrapEmpty',year)}</p>`,true);
   /* la flecha (y el botón atrás del teléfono) vuelve a Estadísticas, en el mismo año */
   onViewDismiss=()=>{statsForm(year);return 'keep'};
   fitTileLabels();
@@ -2699,8 +2727,18 @@ function wrapForm(year){
     /* para la imagen: lo mejor valorado primero (a igual valoración, por fecha) */
     const ranked=bs.slice().sort((a,z)=>((z.rating||0)-(a.rating||0))||(a.readAt-z.readAt));
     const info={year,title:t('wrapT',year),sub:t('wrapSub'),tiles:tiles.map(([ic,l,v])=>[cap(String(l)),String(v)]),books:ranked,more:Math.max(0,ranked.length-15),moreT:t('wrapMore',Math.max(0,ranked.length-15)),foot:'To be read'};
-    $('#wimg').onclick=()=>wrapImage(info,'share');
-    $('#wimgsave').onclick=()=>wrapImage(info,'save');
+    /* botón de compartir en la cabecera; abre una hoja con las dos opciones */
+    const hr=document.querySelector('#view .vhrow');
+    if(hr){
+      hr.insertAdjacentHTML('beforeend',`<button type="button" class="vback vact" id="wimg" aria-label="${esc(t('wrapShare'))}">${WI('<path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/>').replace('width="18" height="18"','width="20" height="20"')}</button>`);
+      $('#wimg').onclick=()=>{
+        openSheet(`${hero(medal(WI('<path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/>').replace('width="18" height="18"','width="26" height="26"')),t('wrapImgT'),'')}
+          <p class="lead">${t('wrapImgAsk')}</p>
+          <div class="btns"><button type="button" class="btn" id="wsv">${t('wrapSave')}</button><button type="button" class="btn main" id="wsh">${t('wrapShare')}</button></div>`);
+        $('#wsv').onclick=()=>{closeSheet();wrapImage(info,'save')};
+        $('#wsh').onclick=()=>{closeSheet();wrapImage(info,'share')};
+      };
+    }
   }
 }
 function statsForm(yr){

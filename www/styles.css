@@ -162,6 +162,7 @@ body.nostrike .read .btitle,body.nostrike .read .bauth{text-decoration:none}
   background:radial-gradient(circle at 85% -20%,rgba(255,255,255,.28),transparent 45%),linear-gradient(135deg,var(--fill2),var(--fill) 70%,#43195d)}
 .view .vhrow{display:flex;align-items:center;gap:12px;min-width:0}
 .vback{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fbf4fe;display:flex;align-items:center;justify-content:center;padding:0}
+.vact{margin-left:auto}
 .vback:active{background:rgba(255,255,255,.26)}
 .view .vhero h2{font-family:var(--font-title);font-weight:600;font-size:22px;margin:0;line-height:1.1}
 .view .vhero .hs{opacity:.85;font-size:14px;margin-top:2px;line-height:1.25;overflow-wrap:anywhere}
@@ -370,7 +371,6 @@ body.vpg .app,body.vpg .nav{display:none}
 .myrsum{position:absolute;left:0;top:0;text-align:left;font-size:11px;line-height:1.35;color:var(--ink2);pointer-events:none}
 .myrsum b{font-weight:700;color:var(--plum2)}
 .ywrap{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--plum);font-size:12px;font-weight:600}
-.wshare{display:flex;gap:10px;margin:12px 0 0}.wshare .btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px}.wshare .btn.main{flex:1}
 .wsum{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 14px;margin:12px 0 2px}
 .wsum>div{display:flex;align-items:center;gap:10px;padding:10px 0}.wsum>div+div{border-top:1px solid var(--line)}
 .wsi{flex:none;color:var(--plum2);display:grid;place-items:center}.wsl{flex:1;min-width:0;color:var(--ink2);font-size:14px}

@@ -48,7 +48,7 @@ const X = {
     verPrep: 'Preparando las dos versiones…', verAdded: 'Versión añadida. Toca ES/EN para cambiar',
     verBad: 'No pude leer ese epub', verDel: 'Segunda versión quitada', verAsk: 'Elige el mismo libro en otro idioma',
     note: 'Nota', notePh: 'Escribe una nota…', save: 'Guardar', del: 'Eliminar', edit: 'Editar',
-    dict: 'Diccionario', dictPick: 'Elige tu diccionario', trPick: 'Elige tu traductor', pickHint: 'Se usará siempre esta app. Para cambiarla, mantén pulsado el botón.', pickSys: 'Preguntar cada vez (selector de Android)', pickNone: 'No encontré apps instaladas para esto.', copy: 'Copiar', copied: 'Copiado', dictPaste: 'Palabra copiada: pégala en el buscador del diccionario', hlDel: 'Quitar',
+    dict: 'Diccionario', dictPick: 'Elige tu diccionario', trPick: 'Elige tu traductor', pickHint: 'Se usará siempre esta app. Para cambiarla, mantén pulsado el botón.', pickHow: 'Última forma de abrirla', pickSys: 'Preguntar cada vez (selector de Android)', pickNone: 'No encontré apps instaladas para esto.', copy: 'Copiar', copied: 'Copiado', dictPaste: 'Palabra copiada: pégala en el buscador del diccionario', hlDel: 'Quitar',
     c_y: 'Amarillo', c_g: 'Verde', c_b: 'Azul', c_p: 'Rosa',
     relink: 'Elegir el archivo otra vez', finished: 'Llegaste al final del libro', rdAsk: '¿Marcar este libro como leyendo?', rdYes: 'Sí, leyendo', markRead: 'Marcar como leído', notNow: 'Ahora no', finT: 'Has completado', finSub: 'Terminaste este libro', finTime: 'Tiempo leído', finDaysAll: 'Días en total', finDaysRd: 'Días leyendo', finHl: 'Subrayados', finRate: 'Tu valoración', finNotePh: 'Un comentario sobre el libro (opcional)', finDone: 'Listo', finHr: 'h', finLess: '<1 min', schT: 'Modo según la hora', schOff: 'Apagado', schSys: 'Del sistema', schTime: 'Horario', schFrom: 'De noche, desde / hasta', schNight: 'Tema de noche', schDayT: 'Tema de día', schBr: 'Brillo de noche', schNoBr: 'sin cambios', schHint: 'De día se usa el tema de día y vuelve tu brillo de siempre.', srPrev: 'Resultado anterior', srNext: 'Resultado siguiente', srList: 'Volver a la lista de resultados', srExit: 'Salir de la búsqueda', markedRead: 'Marcado como leído', prevCh: 'Capítulo anterior', nextCh: 'Capítulo siguiente', speed: 'Velocidad', speaking: 'Leyendo en voz alta',
     ver: n => n === 0 ? 'Versión 1' : 'Versión 2',
@@ -66,7 +66,7 @@ const X = {
     verPrep: 'Preparing both versions…', verAdded: 'Version added. Tap ES/EN to switch',
     verBad: 'Couldn’t read that epub', verDel: 'Second version removed', verAsk: 'Pick the same book in another language',
     note: 'Note', notePh: 'Write a note…', save: 'Save', del: 'Delete', edit: 'Edit',
-    dict: 'Dictionary', dictPick: 'Choose your dictionary', trPick: 'Choose your translator', pickHint: 'This app will always be used. To change it, press and hold the button.', pickSys: 'Ask every time (Android chooser)', pickNone: 'No installed apps found for this.', copy: 'Copy', copied: 'Copied', dictPaste: 'Word copied: paste it in the dictionary’s search box', hlDel: 'Remove',
+    dict: 'Dictionary', dictPick: 'Choose your dictionary', trPick: 'Choose your translator', pickHint: 'This app will always be used. To change it, press and hold the button.', pickHow: 'Last way it was opened', pickSys: 'Ask every time (Android chooser)', pickNone: 'No installed apps found for this.', copy: 'Copy', copied: 'Copied', dictPaste: 'Word copied: paste it in the dictionary’s search box', hlDel: 'Remove',
     c_y: 'Yellow', c_g: 'Green', c_b: 'Blue', c_p: 'Pink',
     relink: 'Pick the file again', finished: 'You reached the end of the book', rdAsk: 'Mark this book as reading?', rdYes: 'Yes, reading', markRead: 'Mark as read', notNow: 'Not now', finT: 'You completed', finSub: 'You finished this book', finTime: 'Time read', finDaysAll: 'Days in total', finDaysRd: 'Days reading', finHl: 'Highlights', finRate: 'Your rating', finNotePh: 'A comment about the book (optional)', finDone: 'Done', finHr: 'h', finLess: '<1 min', schT: 'Mode by time of day', schOff: 'Off', schSys: 'System', schTime: 'Schedule', schFrom: 'Night, from / to', schNight: 'Night theme', schDayT: 'Day theme', schBr: 'Night brightness', schNoBr: 'unchanged', schHint: 'By day the day theme is used and your usual brightness comes back.', srPrev: 'Previous result', srNext: 'Next result', srList: 'Back to the results list', srExit: 'Leave search', markedRead: 'Marked as read', prevCh: 'Previous chapter', nextCh: 'Next chapter', speed: 'Speed', speaking: 'Reading aloud',
     ver: n => n === 0 ? 'Version 1' : 'Version 2',
@@ -4326,7 +4326,7 @@ async function lookUp(q, kind) {
     const key = kind === 't' ? 'trApp' : 'dictApp', ch = P[key];
     if (ch === 'sys') return sysLookup(fo, text, kind);
     if (ch && ch.pkg) {
-      try { const r = await fo.textOpen({ pkg: ch.pkg, text, mode: kind === 't' ? 'translate' : 'define' }); if (r && r.copied) toast(T('dictPaste')); return; }
+      try { const r = await fo.textOpen({ pkg: ch.pkg, text, mode: kind === 't' ? 'translate' : 'define' }); if (r && r.how) { P.lookHow = r.how; savePrefs(); } if (r && r.copied) toast(T('dictPaste')); return; }
       catch (e) { delete P[key]; savePrefs(); }     /* la app ya no está (otro teléfono, desinstalada): se vuelve a elegir */
     }
     return appPicker(kind, text, true);
@@ -4374,13 +4374,13 @@ async function appPicker(kind, q, fresh) {
   panel(`<div class="lx-phead"><button type="button" class="lx-ico" data-x="pclose">${I.back}</button><b>${esc(T(kind === 't' ? 'trPick' : 'dictPick'))}</b></div>
     <div class="lx-plist">${apps.length ? apps.map(row).join('') : `<p class="lx-note">${esc(T('pickNone'))}</p>`}
     <button type="button" class="lx-item lx-app${cur === 'sys' ? ' cur' : ''}" data-app="sys"><i></i><span>${esc(T('pickSys'))}</span></button>
-    <p class="lx-note">${esc(T('pickHint'))}</p></div>`);
+    <p class="lx-note">${esc(T('pickHint'))}</p>${P.lookHow ? `<p class="lx-note" style="opacity:.6;font-size:12px">${esc(T('pickHow'))}: ${esc(P.lookHow)}</p>` : ''}</div>`);
   panelEl.querySelectorAll('[data-app]').forEach(b => b.onclick = async () => {
     const v = b.dataset.app; closePanel();
     if (v === 'sys') { P[key] = 'sys'; savePrefs(); return sysLookup(fo, text, kind); }
     const a = apps[+v]; if (!a) return;
     P[key] = { pkg: a.pkg, label: a.label }; savePrefs();
-    try { const r = await fo.textOpen({ pkg: a.pkg, text, mode: kind === 't' ? 'translate' : 'define' }); if (r && r.copied) toast(T('dictPaste')); }
+    try { const r = await fo.textOpen({ pkg: a.pkg, text, mode: kind === 't' ? 'translate' : 'define' }); if (r && r.how) { P.lookHow = r.how; savePrefs(); } if (r && r.copied) toast(T('dictPaste')); }
     catch (e) { delete P[key]; savePrefs(); sysLookup(fo, text, kind); }
   });
 }

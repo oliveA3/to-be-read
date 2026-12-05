@@ -436,4 +436,4 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
 .lx-ch{position:fixed;z-index:8;width:0;height:0;display:none;touch-action:none}
 .lx-ch.on{display:block}
 .lx-ch::before{content:"";position:absolute;left:-26px;top:-6px;width:52px;height:64px}
-.lx-ch i{position:absolute;left:-13px;top:2px;width:26px;height:26px;background:var(--lx-ac);border-radius:0 50% 50% 50%;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.lx-ch i{position:absolute;left:-13px;top:8px;width:26px;height:26px;background:var(--lx-ac);border-radius:0 50% 50% 50%;transform:rotate(45deg);box-shadow:0 2px 6px rgba(0,0,0,.3)}
