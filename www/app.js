@@ -48,7 +48,7 @@ const I18N={
   noMatch:'Ningún libro coincide con estos filtros.',emptyList:'Tu lista está vacía. Pulsa + para añadir tu primer libro.',
   newBook:'Nuevo libro',addCover:'Añadir portada',removeCover:'Quitar portada',detected:'Datos detectados en el archivo. Revísalos antes de guardar.',
   title:'Título',author:'Autor',status:'Estado',toRead:'Por leer',isRead:'Leído',rating:'Valoración',halfHint:'Toca la mitad izquierda de una estrella para media.',
-  noSaga:'Sin serie',newSagaOpt:'Nueva serie…',sagaNo:'Orden',none:'Ninguno',uniOrder:'Orden',newSagaName:'Nombre de la nueva serie',readAtL:'Fecha de lectura',themeT:'Tema',thSys:'Sistema',thLight:'Claro',thDark:'Oscuro',wrapBtn:'Wrap del año',wrapNone:'Sin lecturas',wrapT:y=>`Wrap ${y}`,wrapSub:'Tu año de lectura',wrapEmpty:y=>`No hay libros leídos con fecha en ${y}.`,wrapTop:'Mes con más libros',wrapTime:'Tiempo',wrapBk:n=>`${n} ${n===1?'libro':'libros'}`,noDateL:'Sin fecha',stUndated:n=>`${n} ${n===1?'libro leído sin fecha':'libros leídos sin fecha'}`,pgMissT:'Sin páginas',pgMissLead:n=>`No encontré las páginas de ${n===1?'este libro':'estos '+n+' libros'}. Si las sabes, escríbelas aquí.`,pgMissSave:'Guardar',pgMissSaved:n=>`Se guardaron ${n} ${n===1?'libro':'libros'}`,yearPrev:'Año anterior',yearNext:'Año siguiente',
+  noSaga:'Sin serie',newSagaOpt:'Nueva serie…',sagaNo:'Orden',none:'Ninguno',uniOrder:'Orden',newSagaName:'Nombre de la nueva serie',readAtL:'Fecha de lectura',themeT:'Tema',thSys:'Sistema',thLight:'Claro',thDark:'Oscuro',wrapBtn:'Resumen del año',wrapNone:'Sin lecturas',wrapT:y=>`Resumen ${y}`,wrapSub:'Tu año de lectura',wrapShare:'Compartir imagen',wrapSave:'Guardar',wrapMaking:'Creando la imagen…',wrapSaved:'Imagen guardada en Descargas',wrapErr:'No se pudo crear la imagen',wrapMore:n=>`+${n} más`,wrapEmpty:y=>`No hay libros leídos con fecha en ${y}.`,wrapTop:'Mes con más libros',wrapTime:'Tiempo',wrapBk:n=>`${n} ${n===1?'libro':'libros'}`,noDateL:'Sin fecha',stUndated:n=>`${n} ${n===1?'libro leído sin fecha':'libros leídos sin fecha'}`,pgMissT:'Sin páginas',pgMissLead:n=>`No encontré las páginas de ${n===1?'este libro':'estos '+n+' libros'}. Si las sabes, escríbelas aquí.`,pgMissSave:'Guardar',pgMissSaved:n=>`Se guardaron ${n} ${n===1?'libro':'libros'}`,yearPrev:'Año anterior',yearNext:'Año siguiente',
   del:'Eliminar',sure:'¿Seguro?',cancel:'Cancelar',save:'Guardar',create:'Crear',
   bookDeleted:'Libro eliminado',missTitle:'Falta el título',missName:'Falta el nombre',unknown:'Autor desconocido',saved:'Cambios guardados',bookAdded:'Libro añadido',
   yourRating:'Tu valoración',ratingSaved:'Valoración guardada',
@@ -146,7 +146,7 @@ const I18N={
   noMatch:'No books match these filters.',emptyList:'Your list is empty. Tap + to add your first book.',
   newBook:'New book',addCover:'Add cover',removeCover:'Remove cover',detected:'Details found in the file. Check them before saving.',
   title:'Title',author:'Author',status:'Status',toRead:'To read',isRead:'Read',rating:'Rating',halfHint:'Tap the left half of a star for a half.',
-  noSaga:'No series',newSagaOpt:'New series…',sagaNo:'Order',none:'None',uniOrder:'Order',newSagaName:'New series name',readAtL:'Date read',themeT:'Theme',thSys:'System',thLight:'Light',thDark:'Dark',wrapBtn:'Year wrap',wrapNone:'Nothing read',wrapT:y=>`Wrap ${y}`,wrapSub:'Your reading year',wrapEmpty:y=>`No read books with a date in ${y}.`,wrapTop:'Top month',wrapTime:'Time',wrapBk:n=>`${n} ${n===1?'book':'books'}`,noDateL:'No date',stUndated:n=>`${n} ${n===1?'read book with no date':'read books with no date'}`,pgMissT:'No page count',pgMissLead:n=>`I couldn’t find the pages for ${n===1?'this book':'these '+n+' books'}. If you know them, type them here.`,pgMissSave:'Save',pgMissSaved:n=>`Saved ${n} ${n===1?'book':'books'}`,yearPrev:'Previous year',yearNext:'Next year',
+  noSaga:'No series',newSagaOpt:'New series…',sagaNo:'Order',none:'None',uniOrder:'Order',newSagaName:'New series name',readAtL:'Date read',themeT:'Theme',thSys:'System',thLight:'Light',thDark:'Dark',wrapBtn:'Year wrap',wrapNone:'Nothing read',wrapT:y=>`Wrap ${y}`,wrapSub:'Your reading year',wrapShare:'Share image',wrapSave:'Save',wrapMaking:'Creating the image…',wrapSaved:'Image saved to Downloads',wrapErr:'Couldn’t create the image',wrapMore:n=>`+${n} more`,wrapEmpty:y=>`No read books with a date in ${y}.`,wrapTop:'Top month',wrapTime:'Time',wrapBk:n=>`${n} ${n===1?'book':'books'}`,noDateL:'No date',stUndated:n=>`${n} ${n===1?'read book with no date':'read books with no date'}`,pgMissT:'No page count',pgMissLead:n=>`I couldn’t find the pages for ${n===1?'this book':'these '+n+' books'}. If you know them, type them here.`,pgMissSave:'Save',pgMissSaved:n=>`Saved ${n} ${n===1?'book':'books'}`,yearPrev:'Previous year',yearNext:'Next year',
   del:'Delete',sure:'Sure?',cancel:'Cancel',save:'Save',create:'Create',
   bookDeleted:'Book deleted',missTitle:'Title is missing',missName:'Name is missing',unknown:'Unknown author',saved:'Changes saved',bookAdded:'Book added',
   yourRating:'Your rating',ratingSaved:'Rating saved',
@@ -696,19 +696,31 @@ let onDismiss=null,sheetGuard=null;
    del de las hojas, porque desde una vista se puede abrir una hoja encima. */
 let onViewDismiss=null;
 const I_BACK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-function openView(icon,title,sub,html){
+/* Modo "página" (Ajustes, Estadísticas, Wrap): la vista hace scroll como una página normal en vez de dentro de un
+   contenedor propio. Así la captura de pantalla larga del teléfono puede seguir bajando todo lo que haga falta.
+   Mientras está abierta se oculta la lista de debajo, y al cerrar se vuelve a la misma posición. */
+let VPG_Y=0;
+const inPg=()=>document.body.classList.contains('vpg');
+function exitPg(){if(!inPg())return;document.body.classList.remove('vpg');window.scrollTo({top:VPG_Y,behavior:'instant'})}
+const vGet=()=>{const v=$('#view');return v.classList.contains('pg')?window.scrollY:v.scrollTop};
+const vSet=y=>{const v=$('#view');if(v.classList.contains('pg'))window.scrollTo({top:y,behavior:'instant'});else v.scrollTop=y};
+function openView(icon,title,sub,html,page){
   onViewDismiss=null;
-  const v=$('#view');
+  const v=$('#view'),pg=!!page;
+  v.classList.toggle('pg',pg);if(!pg)exitPg();
   v.innerHTML=`<div class="vhero"><div class="vhrow">`
     +`<button type="button" class="vback" id="vback" aria-label="${t('back')}">${I_BACK}</button>`
     +`${icon}<div style="min-width:0"><h2>${title}</h2><div class="hs">${sub||''}</div></div></div></div>`
     +html;
   v.scrollTop=0;
+  if(pg&&inPg())window.scrollTo({top:0,behavior:'instant'});
   $('#vback').onclick=dismissView;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('on')));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(pg&&!inPg()){VPG_Y=window.scrollY;document.body.classList.add('vpg');window.scrollTo({top:0,behavior:'instant'})}
+    v.classList.add('on')}));
 }
 const viewOpen=()=>$('#view').classList.contains('on');
-function closeView(){ const v=$('#view'); v.classList.remove('on'); onViewDismiss=null; cfgSnap=null; }
+function closeView(){ const v=$('#view'); v.classList.remove('on'); exitPg(); onViewDismiss=null; cfgSnap=null; }
 /* salir descartando (flecha, Escape, botón atrás): igual que deslizar una hoja hacia abajo */
 function dismissView(){ const f=onViewDismiss; onViewDismiss=null; if(f&&f()==='keep')return; closeView(); }
 function closeSheet(){ const sh=$('#sheet'),bk=$('#back'); sh.classList.remove('on','drag'); sh.style.transform=''; bk.classList.remove('on','drag'); bk.style.opacity=''; onDismiss=null; sheetGuard=null; cfgSnap=null; }
@@ -2279,14 +2291,22 @@ async function lookupSeriesByTitle(title,author){
 /* El título del epub suele traer cosas que no están en las bases de datos: subtítulo, la serie entre paréntesis,
    "(Spanish Edition)"… Se comparan sin eso, y sin artículos iniciales, para que "El nombre del viento" y
    "El nombre del viento: Crónica del asesino de reyes 1" cuenten como el mismo libro. */
-const coreTitle=t=>norm(t).replace(/[\(\[][^\)\]]*[\)\]]/g,' ').split(/\s[:\-–—]\s|:/)[0].replace(/^(the|a|an|el|la|los|las|un|una)\s+/,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const coreTitle=t=>norm(t).replace(/[\(\[][^\)\]]*[\)\]]/g,' ').split(/\s[:\-–—]\s|:/)[0].replace(/^(the|a|an|el|la|los|las|un|una)\s+/,'').replace(/['’‘`´]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 const titleOk=(a,b)=>{const x=coreTitle(a),y=coreTitle(b);if(!x||!y)return false;return x===y||(Math.min(x.length,y.length)>=8&&(x.startsWith(y)||y.startsWith(x)))};
 const medianOf=a=>{const v=a.slice().sort((x,y)=>x-y);return v[v.length>>1]};
 /* devuelve {ok:boolean (¿respondió el servicio?), docs:[...]} */
 async function getJson(url,ms){
-  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms||8000);
-  try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)return null;return await r.json()}catch(e){return null}finally{clearTimeout(to)}
+  if(navigator.onLine===false)return null;
+  /* los servicios gratuitos contestan 429/5xx cuando se les pregunta mucho seguido: se reintenta con espera */
+  for(let k=0;k<3;k++){
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms||8000);
+    try{const r=await fetch(url,{signal:ctl.signal});if(r.ok)return await r.json();if(r.status!==429&&r.status<500)return null}catch(e){}finally{clearTimeout(to)}
+    if(k<2)await new Promise(r=>setTimeout(r,900*(k+1)));
+  }
+  return null;
 }
+/* título para PREGUNTAR a las bases de datos: sin paréntesis ni subtítulo, y con el apóstrofo normal (’ -> ') */
+const queryTitle=t=>String(t||'').replace(/[’‘`´]/g,"'").replace(/[\(\[][^\)\]]*[\)\]]/g,' ').split(/\s[:\-–—]\s|:/)[0].replace(/\s+/g,' ').trim();
 /* menos de 40 páginas casi siempre es un dato de muestra o de otro libro con el mismo título: mejor sin dato que uno falso */
 const okPg=x=>{const n=Math.round(Number(x));return n>=40&&isFinite(n)?n:0};
 /* Devuelve páginas (número), null = los servicios respondieron y no hay dato, undefined = fallo de red */
@@ -2294,7 +2314,7 @@ async function lookupPages(title,author){
   if(navigator.onLine===false||!title)return undefined;
   const hasA=!!author&&norm(author)!==norm(t('unknown'));
   const a1=hasA?String(author).split(/;|&|\/| y | and /)[0].trim():'';
-  const tq=coreTitle(title)||title;
+  const tq=queryTitle(title)||title;
   let answered=false;
   /* 1) Open Library: primero título+autor y, si no sale, solo título (el autor se comprueba después, con tolerancia) */
   const ol=async u=>{const j=await getJson(u);if(!j)return 0;answered=true;
@@ -2303,6 +2323,8 @@ async function lookupPages(title,author){
   const F='&fields=title,author_name,number_of_pages_median&limit=20';
   let n=await ol('https://openlibrary.org/search.json?title='+encodeURIComponent(tq)+(a1?'&author='+encodeURIComponent(a1):'')+F);
   if(!n&&a1)n=await ol('https://openlibrary.org/search.json?title='+encodeURIComponent(tq)+F);
+  /* búsqueda libre (q=): más tolerante cuando el campo título falla */
+  if(!n)n=await ol('https://openlibrary.org/search.json?q='+encodeURIComponent(tq+(a1?' '+a1:''))+F);
   if(n)return n;
   /* 2) Google Books: más cobertura en ediciones en español; pageCount de cada edición, se toma la mediana */
   const j=await getJson('https://www.googleapis.com/books/v1/volumes?printType=books&maxResults=20&fields=items(volumeInfo(title,authors,pageCount))&q='+encodeURIComponent('intitle:'+tq+(a1?' inauthor:'+a1:'')));
@@ -2372,13 +2394,23 @@ function pagesForm(manual){
       if(i+50<conIsbn.length&&!stop)await new Promise(r=>setTimeout(r,120));
     }
     /* los que no tienen ISBN siguen buscándose por título, uno a uno */
+    const again=[];
     for(let i=0;i<sinIsbn.length&&!stop;i++){
       if(tx)tx.textContent=t('pgWork',Math.min(done+1,miss.length),miss.length);
       const b=book(sinIsbn[i].id);done++;if(!b||b.pages)continue;
       const n=await lookupPages(b.title,b.author);
-      if(n){b.pages=n;found++}else if(n===null)b.pagesNo=true;   /* undefined = fallo de red: no se marca */
+      if(n){b.pages=n;found++}else if(n===null)b.pagesNo=true;else again.push(b.id);   /* undefined = fallo de red: no se marca */
       /* pequeña pausa para no castigar una API gratuita con cientos de peticiones seguidas */
-      if(i<sinIsbn.length-1&&!stop)await new Promise(r=>setTimeout(r,120));
+      if(i<sinIsbn.length-1&&!stop)await new Promise(r=>setTimeout(r,300));
+    }
+    /* los que fallaron por red/saturación se reintentan una vez, más despacio */
+    if(again.length&&!stop)await new Promise(r=>setTimeout(r,3000));
+    for(let i=0;i<again.length&&!stop;i++){
+      if(tx)tx.textContent=t('pgWork',Math.min(miss.length-again.length+i+1,miss.length),miss.length);
+      const b=book(again[i]);if(!b||b.pages)continue;
+      const n=await lookupPages(b.title,b.author);
+      if(n){b.pages=n;found++}else if(n===null)b.pagesNo=true;
+      if(i<again.length-1&&!stop)await new Promise(r=>setTimeout(r,700));
     }
     CFG.pgSkip=false;saveCfg();
     save();render();
@@ -2431,7 +2463,7 @@ function coversForm(){
       const b=book(miss[i].id);if(!b||b.cover)continue;
       const u=await lookupCover(b);
       if(u){b.cover=u;found++;if(found%5===0){save();render(false)}}
-      if(i<miss.length-1&&!stop)await new Promise(r=>setTimeout(r,120));
+      if(i<miss.length-1&&!stop)await new Promise(r=>setTimeout(r,300));
     }
     save();render();closeSheet();toast(t('cvDone',found));
   };
@@ -2567,6 +2599,67 @@ function fitTileLabels(){
   set();
   while(size>6.5&&sps.some(s=>s.scrollWidth>s.clientWidth+.5)){size-=.5;set()}
 }
+/* Imagen del Wrap: tarjeta vertical 1080x1920 (tipo historia) dibujada a propósito, no una captura de la pantalla */
+async function wrapCard(o){
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;
+  const x=c.getContext('2d');
+  try{await Promise.race([Promise.all([document.fonts.load('600 90px Fraunces'),document.fonts.load('600 40px "DM Sans"')]),new Promise(r=>setTimeout(r,1200))])}catch(e){}
+  const SER="Fraunces, Georgia, serif",SANS="'DM Sans', system-ui, sans-serif";
+  const rr=(px,py,w,h,r)=>{x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()};
+  const g=x.createLinearGradient(0,0,W*.6,H);g.addColorStop(0,'#5d2680');g.addColorStop(.5,'#3b1552');g.addColorStop(1,'#1d0a2b');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const rg=x.createRadialGradient(W*.92,-60,0,W*.92,-60,980);rg.addColorStop(0,'rgba(255,255,255,.24)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+  const rg2=x.createRadialGradient(-80,H*.62,0,-80,H*.62,700);rg2.addColorStop(0,'rgba(190,120,230,.16)');rg2.addColorStop(1,'rgba(190,120,230,0)');x.fillStyle=rg2;x.fillRect(0,0,W,H);
+  const fit=(txt,font,max,px)=>{let n=px;do{x.font=font.replace('#',n);if(x.measureText(txt).width<=max)break;n-=2}while(n>20);return n};
+  x.textBaseline='alphabetic';x.textAlign='left';
+  x.fillStyle='rgba(255,255,255,.78)';x.font=`600 38px ${SANS}`;x.fillText('To be read',80,130);
+  x.fillStyle='#fff';const ty=o.title;fit(ty,`600 #px ${SER}`,920,170);x.fillText(ty,80,300);
+  x.fillStyle='rgba(255,255,255,.72)';x.font=`500 40px ${SANS}`;x.fillText(o.sub,80,372);
+  /* estadísticas: 2 columnas */
+  const T=o.tiles.slice(0,4),cw=440,ch=190,gx=40,gy=34;
+  T.forEach((it,i)=>{const px=80+(i%2)*(cw+gx),py=450+Math.floor(i/2)*(ch+gy);
+    x.fillStyle='rgba(255,255,255,.12)';rr(px,py,cw,ch,34);x.fill();
+    x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=2;rr(px,py,cw,ch,34);x.stroke();
+    x.fillStyle='rgba(255,255,255,.75)';x.font=`600 30px ${SANS}`;x.fillText(String(it[0]).toUpperCase(),px+32,py+58);
+    x.fillStyle='#fff';const f=fit(String(it[1]),`600 #px ${SER}`,cw-64,82);x.font=`600 ${f}px ${SER}`;x.fillText(String(it[1]),px+32,py+152)});
+  const gTop=450+Math.ceil(T.length/2)*(ch+gy)+30,gBot=1790;
+  /* portadas */
+  const list=o.books.slice(0,15),n=list.length,cols=n<=6?3:n<=8?4:5,gap=24,cwid=Math.floor((920-(cols-1)*gap)/cols),chei=Math.round(cwid*1.5),rows=Math.ceil(n/cols);
+  const load=u=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=u});
+  const imgs=await Promise.all(list.map(b=>b.cover?load(b.cover):null));
+  const gh=rows*chei+(rows-1)*gap,y0=gTop+Math.max(0,Math.round((gBot-gTop-gh)/2));
+  list.forEach((b,i)=>{const r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols),rowW=inRow*cwid+(inRow-1)*gap,px=Math.round((W-rowW)/2)+(i%cols)*(cwid+gap),py=y0+r*(chei+gap);
+    x.save();x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=24;x.shadowOffsetY=10;x.fillStyle='#2a0f3b';rr(px,py,cwid,chei,16);x.fill();x.restore();
+    x.save();rr(px,py,cwid,chei,16);x.clip();
+    if(imgs[i]){x.drawImage(imgs[i],px,py,cwid,chei)}
+    else{let h=0;for(const ch2 of String(b.title||''))h=(h*31+ch2.charCodeAt(0))%360;const gg=x.createLinearGradient(px,py,px+cwid,py+chei);gg.addColorStop(0,`hsl(${h} 45% 42%)`);gg.addColorStop(1,`hsl(${(h+40)%360} 50% 26%)`);x.fillStyle=gg;x.fillRect(px,py,cwid,chei);
+      x.fillStyle='rgba(255,255,255,.9)';x.textAlign='center';x.font=`600 ${Math.round(cwid*.42)}px ${SER}`;x.fillText((String(b.title||'·').trim()[0]||'·').toUpperCase(),px+cwid/2,py+chei/2+cwid*.15);x.textAlign='left'}
+    x.restore();x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;rr(px,py,cwid,chei,16);x.stroke()});
+  if(o.more>0){x.fillStyle='rgba(255,255,255,.8)';x.font=`600 34px ${SANS}`;x.textAlign='right';x.fillText(o.moreT,1000,y0+gh+56);x.textAlign='left'}
+  x.fillStyle='rgba(255,255,255,.55)';x.font=`500 30px ${SANS}`;x.textAlign='center';x.fillText(o.foot,W/2,1868);
+  return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.92));
+}
+const blobB64=bl=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(bl)});
+async function wrapImage(o,mode){
+  try{
+    toast(t('wrapMaking'));
+    const blob=await wrapCard(o),name=`wrap-${o.year}.jpg`;
+    if(mode==='save'){
+      const FO=CAP&&CAP.FileOpener;
+      if(FO&&FO.saveDownload){await FO.saveDownload({name,data:await blobB64(blob),mime:'image/jpeg'});toast(t('wrapSaved'))}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+      return;
+    }
+    if(CAP&&CAP.Filesystem&&CAP.Share){
+      await CAP.Filesystem.writeFile({path:name,data:await blobB64(blob),directory:'CACHE'});
+      const {uri}=await CAP.Filesystem.getUri({path:name,directory:'CACHE'});
+      try{await CAP.Share.share({title:name,files:[uri]})}catch(e){if(/cancel/i.test(String(e&&(e.message||e))))return;throw e}
+      return;
+    }
+    const f=new File([blob],name,{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name})}catch(e){if(e&&e.name==='AbortError')return;throw e}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  }catch(e){toast(t('wrapErr'))}
+}
 /* Wrap del año: los libros leídos ese año (por su fecha de lectura) agrupados por mes, con sus páginas y,
    si lo tienen registrado, el tiempo de lectura. Los leídos "sin fecha" no entran (no se sabe de qué año son). */
 function wrapForm(year){
@@ -2598,16 +2691,23 @@ function wrapForm(year){
     return `<div class="wmon"><h3>${esc(cap(mname.format(new Date(year,i,1))))}</h3><small>${sm.join(' · ')}</small></div><div class="lcards">${l.map(card).join('')}</div>`}).join('');
   const I='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>';
   openView(medal(I),t('wrapT',year),t('wrapSub'),
-    bs.length?`<div class="wsum">${tiles.map(([ic,l,v])=>`<div><span class="wsi">${ic}</span><span class="wsl">${esc(cap(String(l)))}</span><b>${esc(String(v))}</b></div>`).join('')}</div>${mon}`:`<p class="lead">${t('wrapEmpty',year)}</p>`);
+    bs.length?`<div class="wshare"><button type="button" class="btn main" id="wimg">${WI('<path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/>')}<span>${t('wrapShare')}</span></button><button type="button" class="btn" id="wimgsave">${t('wrapSave')}</button></div><div class="wsum">${tiles.map(([ic,l,v])=>`<div><span class="wsi">${ic}</span><span class="wsl">${esc(cap(String(l)))}</span><b>${esc(String(v))}</b></div>`).join('')}</div>${mon}`:`<p class="lead">${t('wrapEmpty',year)}</p>`,true);
   /* la flecha (y el botón atrás del teléfono) vuelve a Estadísticas, en el mismo año */
   onViewDismiss=()=>{statsForm(year);return 'keep'};
   fitTileLabels();
+  if(bs.length){
+    /* para la imagen: lo mejor valorado primero (a igual valoración, por fecha) */
+    const ranked=bs.slice().sort((a,z)=>((z.rating||0)-(a.rating||0))||(a.readAt-z.readAt));
+    const info={year,title:t('wrapT',year),sub:t('wrapSub'),tiles:tiles.map(([ic,l,v])=>[cap(String(l)),String(v)]),books:ranked,more:Math.max(0,ranked.length-15),moreT:t('wrapMore',Math.max(0,ranked.length-15)),foot:'To be read'};
+    $('#wimg').onclick=()=>wrapImage(info,'share');
+    $('#wimgsave').onclick=()=>wrapImage(info,'save');
+  }
 }
 function statsForm(yr){
   const I_ST='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>';
   try{rdrPatchApply()}catch(e){}   /* lo último que anotó el lector (tiempo, progreso) entra antes de contar */
   const B=S.books,readB=B.filter(b=>stOf(b)==='read'),nReading=B.filter(b=>stOf(b)==='reading').length,nDropped=B.filter(b=>stOf(b)==='dropped').length,nUnread=B.filter(b=>stOf(b)==='unread').length;
-  if(!B.length){openView(medal(I_ST),t('statsT'),t('statsSub'),`<p class="lead">${t('stEmpty')}</p>`);return}
+  if(!B.length){openView(medal(I_ST),t('statsT'),t('statsSub'),`<p class="lead">${t('stEmpty')}</p>`,true);return}
   /* la barra se escala por libros LEÍDOS (no por el total que tienes en la lista) */
   const bar=(name,tot,rd,max,styleVars)=>`<div class="bar" ${styleVars!=null?`style="${styleVars}"`:''}><span class="bn">${esc(name)}</span><span class="bt2"><i style="width:${Math.max(4,Math.round(rd/max*100))}%"><b style="width:100%"></b></i></span><span class="bv">${rd}/${tot}</span></div>`;
   /* géneros */
@@ -2694,7 +2794,7 @@ function statsForm(yr){
     ${gl.length?gl.map(([g,o])=>bar(gname(g),o.t,o.r,gmax,gvars(g))).join(''):`<p class="note">${t('stNoGenres')}</p>`}
     ${al.length?`<div class="sec">${t('stAuthors')}</div>`+al.map(([a,o])=>bar(a,o.t,o.r,amax)).join(''):''}
     ${lenRows}
-`);
+`,true);
   fitTileLabels();
   if(hasAnyDated){
     const hasYear=y=>readB.some(b=>b.readAt&&new Date(b.readAt).getFullYear()===y);
@@ -2827,22 +2927,22 @@ function settingsForm(){
     <div class="group" id="srdr">${rdrSection()}</div>
     <div class="sec">${t('data')}</div>
     <div class="group">
+      <button type="button" class="srow" id="sscan"><div class="stx"><div>${t('scT')}</div><small>${t('scD')}</small></div><span class="sic">${I_FOLD.replace('width="26" height="26"','width="18" height="18"')}</span></button>
+      <button type="button" class="srow" id="spg"><div class="stx"><div>${t('pgRun')}</div><small>${t('pgRunD')}</small></div><span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span></button>
+      <button type="button" class="srow" id="scov"><div class="stx"><div>${t('cvRun')}</div><small>${t('cvRunD')}</small></div><span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="M20 16l-4.5-4.5L7 20"/></svg></span></button>
       <button type="button" class="srow" id="sshare"><div class="stx"><div>${t('share')}</div><small>${t('shareD')}</small></div><span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></span></button>
       <button type="button" class="srow" id="sexp"><div class="stx"><div>${t('export')}</div><small>${t('exportD')}</small></div><span class="sic">${SIC_UP}</span></button>
       <button type="button" class="srow" id="simp"><div class="stx"><div>${t('importB')}</div><small>${t('importD')}</small></div><span class="sic">${SIC_DN}</span></button>
       <button type="button" class="srow" id="sadd"><div class="stx"><div>${t('addJson')}</div><small>${t('addJsonD')}</small></div><span class="sic">${SIC_PLUS}</span></button>
-      <button type="button" class="srow" id="sscan"><div class="stx"><div>${t('scT')}</div><small>${t('scD')}</small></div><span class="sic">${I_FOLD.replace('width="26" height="26"','width="18" height="18"')}</span></button>
-      <button type="button" class="srow" id="spg"><div class="stx"><div>${t('pgRun')}</div><small>${t('pgRunD')}</small></div><span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span></button>
-      <button type="button" class="srow" id="scov"><div class="stx"><div>${t('cvRun')}</div><small>${t('cvRunD')}</small></div><span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="M20 16l-4.5-4.5L7 20"/></svg></span></button>
       <button type="button" class="srow danger" id="swipe"><div class="stx"><div class="wl">${t('wipe')}</div><small>${t('wipeD')}</small></div><span class="sic">${SIC_TRASH}</span></button>
     </div>
     <div class="sec">${t('about')}</div>
     <div class="group"><div class="srow"><div class="stx"><div>${t('app')} · ${t('version')} ${VERSION} <span style="color:var(--ink2)">(build ${BUILD})</span></div><small>${t('stats',S.books.length,S.sagas.length,S.universes.length)}<br>${t('storage')}</small></div></div></div>
-    <div style="height:8px"></div>`);
+    <div style="height:8px"></div>`,true);
   $('#ssortpend').value=CFG.sortPend;$('#ssortreading').value=CFG.sortReading;$('#ssortdone').value=CFG.sortDone;$('#sgsort').value=CFG.groupSort;
   const set=(k,v)=>{CFG[k]=v;saveCfg();render(false)};
   $('#slang').onclick=e=>{const x=e.target.closest('[data-l]');if(!x||x.dataset.l===CFG.lang)return;
-    CFG.lang=x.dataset.l;applyCfg();try{updWatch(!!CFG.updNotify,false)}catch(e){}const st=$('#view').scrollTop;settingsForm();$('#view').scrollTop=st};
+    CFG.lang=x.dataset.l;applyCfg();try{updWatch(!!CFG.updNotify,false)}catch(e){}const st=vGet();settingsForm();vSet(st)};
   $('#ssortpend').onchange=e=>set('sortPend',e.target.value);
   $('#ssortreading').onchange=e=>set('sortReading',e.target.value);
   $('#ssortdone').onchange=e=>set('sortDone',e.target.value);

@@ -169,6 +169,12 @@ body.nostrike .read .btitle,body.nostrike .read .bauth{text-decoration:none}
 .view .vhero{padding-bottom:12px}
 .view .f{margin:10px 0}.view .btns{margin-top:14px}.view .box{padding:8px 12px}
 @media (prefers-reduced-motion:reduce){.view{transition:visibility 0s .01s}.view.on{transition:none}}
+/* modo página (Ajustes, Estadísticas, Wrap): scroll normal de la ventana; se oculta lo de debajo */
+.view.pg{position:relative;inset:auto;min-height:100vh;min-height:100dvh;overflow:visible;transform:none;transition:none;visibility:visible;display:none;will-change:auto}
+.view.pg.on{display:block;animation:vpgin .22s ease-out}
+@keyframes vpgin{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
+body.vpg .app,body.vpg .nav{display:none}
+@media (prefers-reduced-motion:reduce){.view.pg.on{animation:none}}
 .back{position:fixed;inset:0;background:rgba(35,15,50,.5);z-index:30;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s .22s}
 .back.on{opacity:1;visibility:visible;transition:opacity .22s ease}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-width:var(--w);margin:0 auto;max-height:92%;overflow:auto;z-index:31;
@@ -364,6 +370,7 @@ body.nostrike .read .btitle,body.nostrike .read .bauth{text-decoration:none}
 .myrsum{position:absolute;left:0;top:0;text-align:left;font-size:11px;line-height:1.35;color:var(--ink2);pointer-events:none}
 .myrsum b{font-weight:700;color:var(--plum2)}
 .ywrap{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--plum);font-size:12px;font-weight:600}
+.wshare{display:flex;gap:10px;margin:12px 0 0}.wshare .btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px}.wshare .btn.main{flex:1}
 .wsum{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 14px;margin:12px 0 2px}
 .wsum>div{display:flex;align-items:center;gap:10px;padding:10px 0}.wsum>div+div{border-top:1px solid var(--line)}
 .wsi{flex:none;color:var(--plum2);display:grid;place-items:center}.wsl{flex:1;min-width:0;color:var(--ink2);font-size:14px}

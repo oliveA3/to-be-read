@@ -2544,7 +2544,82 @@ function selGrow(d) {
   try { if (d > 0) sel.setBaseAndExtent(A.n, A.o, Z.n, Z.o); else sel.setBaseAndExtent(Z.n, Z.o, A.n, A.o); } catch (er) { return false; }
   edgeT = Date.now(); edgeD = d; edgeSel = ns + '|' + ne;
   onSelection();
+  chShow(d);
   return true;
+}
+/* ---------- asa propia para seguir seleccionando tras cruzar de página ----------
+   Las asas nativas de Android a veces no reaparecen en la página nueva. Tras cruzar con la flecha se dibuja
+   una asa propia en el extremo que sigue "abierto": se arrastra para alargar la selección y, si se lleva al
+   borde, pasa la página sola. Desaparece en cuanto la selección cambia por otro camino (asas nativas, nueva selección). */
+let chEl = null, chD = 0, chKey = '', chDrag = null, chTm = 0, chEdgeT = 0;
+function chHide() { chD = 0; chKey = ''; chDrag = null; clearInterval(chTm); chTm = 0; if (chEl) chEl.classList.remove('on'); }
+function chPlace() {
+  if (!chD || !chEl) return;
+  const sel = getSelection();
+  if (!sel || !sel.rangeCount || sel.isCollapsed) { chHide(); return; }
+  const rs = [...sel.getRangeAt(0).getClientRects()].filter(r => r.width > 0 && r.height > 0);
+  if (!rs.length) return;
+  const r = chD > 0 ? rs[rs.length - 1] : rs[0];
+  chEl.style.left = Math.round(chD > 0 ? r.right : r.left) + 'px';
+  chEl.style.top = Math.round(r.bottom) + 'px';
+}
+function chTick() {
+  if (!chD || !el || !el.classList.contains('on') || P.mode === 'scroll') { chHide(); return; }
+  const sel = getSelection();
+  if (!sel || !sel.rangeCount || sel.isCollapsed) { chHide(); return; }
+  if (!chDrag) { const so = selOffsets(); if (!so || so.s + '|' + so.e !== chKey) { chHide(); return; } }
+  chPlace();
+}
+function chShow(d) {
+  if (!el) return;
+  if (!chEl) { chEl = document.createElement('div'); chEl.className = 'lx-ch'; chEl.innerHTML = '<i></i>'; el.appendChild(chEl); chWire(); }
+  chD = d; const so = selOffsets(); chKey = so ? so.s + '|' + so.e : '';
+  chEl.classList.add('on'); chPlace();
+  clearInterval(chTm); chTm = setInterval(chTick, 140);
+}
+function chMove(x, y) {
+  const sel = getSelection(), wr = wrapEl.getBoundingClientRect(); if (!sel || !chDrag) return;
+  const cx = Math.min(Math.max(x, wr.left + 1), wr.right - 1), cy = Math.min(Math.max(y - 40, wr.top + 1), wr.bottom - 1);   /* el dedo tapa el texto: se apunta un poco más arriba */
+  let cr = null; try { cr = document.caretRangeFromPoint(cx, cy); } catch (e) {}
+  if (cr && colEl.contains(cr.startContainer) && cr.startContainer.nodeType === 3) {
+    let n = cr.startContainer, o = cr.startOffset; const v = n.nodeValue;
+    let after = true;
+    try { const a = document.createRange(); a.setStart(chDrag.an, chDrag.ao); a.collapse(true); after = a.comparePoint(n, o) >= 0; } catch (e) {}
+    /* se ajusta a palabra entera */
+    if (after) { while (o < v.length && !/\s/.test(v[o])) o++; } else { while (o > 0 && !/\s/.test(v[o - 1])) o--; }
+    if (!(n === chDrag.an && o === chDrag.ao)) { try { sel.setBaseAndExtent(chDrag.an, chDrag.ao, n, o); } catch (e) {} }
+  }
+  chPlace();
+  /* llevada al borde: pasa la página (una vez cada poco) y sigue alargando */
+  const now = Date.now();
+  if (now - chEdgeT > 800 && P.mode !== 'scroll' && !busy && !curling) {
+    const so = selOffsets();
+    if (so) {
+      const d = x > wr.right - 46 ? 1 : x < wr.left + 46 ? -1 : 0;
+      if (d && d === chD && selAtEdge(so, d)) {
+        chEdgeT = now;
+        if (selGrow(d)) { const s2 = getSelection(); if (s2 && chDrag) { chDrag.an = s2.anchorNode; chDrag.ao = s2.anchorOffset; } }
+      }
+    }
+  }
+}
+function chWire() {
+  chEl.addEventListener('touchstart', e => {
+    const t = e.touches[0], sel = getSelection(); if (!t || !sel || !sel.rangeCount) return;
+    e.preventDefault(); e.stopPropagation();
+    chDrag = { an: sel.anchorNode, ao: sel.anchorOffset };
+  }, { passive: false });
+  chEl.addEventListener('touchmove', e => {
+    if (!chDrag) return; const t = e.touches[0]; if (!t) return;
+    e.preventDefault(); e.stopPropagation(); chMove(t.clientX, t.clientY);
+  }, { passive: false });
+  const fin = e => {
+    if (!chDrag) return; chDrag = null; e.preventDefault(); e.stopPropagation();
+    const so = selOffsets(); chKey = so ? so.s + '|' + so.e : ''; onSelection();
+  };
+  chEl.addEventListener('touchend', fin, { passive: false });
+  chEl.addEventListener('touchcancel', fin, { passive: false });
+  chEl.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); });
 }
 function selCross(d) {
   if (!selInfo || P.mode === 'scroll') return;
@@ -2594,7 +2669,7 @@ function noteSheet(onSave, text, onDel) {
   setTimeout(() => { const ta = $('#lxNt', el); if (ta) ta.focus(); }, 120);
 }
 function dock(html) { const d = dockEl; d.innerHTML = html; d.classList.remove('lx-dtop'); d.classList.add('on'); }
-function hideDock() { const d = dockEl; if (!d) return; selUnlift(); if (tts && tts.on) { ttsDock(); return; } d.classList.remove('on'); hlEdit = null; }
+function hideDock() { const d = dockEl; if (!d) return; selUnlift(); chHide(); if (tts && tts.on) { ttsDock(); return; } d.classList.remove('on'); hlEdit = null; }
 
 /* ---------- paneles ---------- */
 function panel(html) {
