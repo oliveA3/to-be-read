@@ -437,3 +437,26 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
 .lx-ch.on{display:block}
 .lx-ch::before{content:"";position:absolute;left:-26px;top:-6px;width:52px;height:64px}
 .lx-ch i{position:absolute;left:-13px;top:8px;width:26px;height:26px;background:var(--lx-ac);border-radius:0 50% 50% 50%;transform:rotate(45deg);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+
+/* ---------- lector de PDF ---------- */
+.lxp{position:absolute;inset:0;overflow:hidden;background:var(--lx-bg);color:var(--lx-fg);-webkit-user-select:none;user-select:none}
+.lx.lxp-on .lx-tap{display:none}
+.lxp-trk{position:absolute;inset:0;will-change:transform}
+.lxp-sl{position:absolute;inset:0;overflow:hidden}
+.lxp-in{position:absolute;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.25)}
+.lxp-in canvas{display:block;width:100%;height:100%}
+.lxp-sc,.lxp-col{position:relative}
+.lxp-col{margin:0 auto;transform-origin:0 0}
+.lxp-ph{position:relative;margin-bottom:8px;background:transparent}
+.lxp-ph .lxp-in{position:relative;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+/* temas: la página es blanca; sepia la tiñe, oscuro la invierte */
+.lxp[data-t=sepia] .lxp-in{background:#f3e9d6}
+.lxp[data-t=sepia] .lxp-in canvas{mix-blend-mode:multiply}
+.lxp[data-t=dark][data-inv="1"] .lxp-in,.lxp[data-t=amoled][data-inv="1"] .lxp-in{background:var(--lx-bg);box-shadow:none}
+.lxp[data-t=dark][data-inv="1"] .lxp-in canvas,.lxp[data-t=amoled][data-inv="1"] .lxp-in canvas{filter:invert(1) hue-rotate(180deg);mix-blend-mode:lighten}
+/* capa de texto: invisible, solo para poder seleccionar */
+.lxp .textLayer{position:absolute;inset:0;overflow:clip;opacity:1;line-height:1;text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0;z-index:2;-webkit-user-select:text;user-select:text}
+.lxp .textLayer :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0;-webkit-user-select:text;user-select:text}
+.lxp .textLayer ::selection{background:rgba(120,90,200,.35)}
+.lxp .textLayer .lxp-hit{background:rgba(255,214,0,.45);border-radius:2px}
+.lx-scrollmode .lxp{position:relative;inset:auto;overflow:visible}

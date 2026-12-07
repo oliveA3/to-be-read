@@ -36,6 +36,12 @@ const I = {
 /* ---------- textos propios del módulo (con respaldo en los de la app) ---------- */
 const X = {
   es: {
+    pdfPage: n => `Página ${n}`, pdfPages: 'Páginas', pdfInv: 'Invertir colores en oscuro', pdfOn: 'Sí', pdfOff: 'No',
+    pdfInvHint: 'En los temas oscuros la página se invierte (texto claro sobre fondo oscuro). Las imágenes pueden verse en negativo.',
+    pdfFit: 'Ajuste de la página', pdfFitPage: 'Entera', pdfFitWidth: 'Al ancho',
+    pdfZoomHint: 'Pellizca para hacer zoom. Doble toque en el centro: acercar o volver.',
+    pdfGoPh: n => `Ir a la página (1–${n})`, pdfNoToc: 'Este PDF no tiene índice.', pdfTabToc: 'Índice',
+    pdfNoText: 'Sin resultados. Si el PDF es un escaneo (solo imágenes) no tiene texto que buscar.',
     lxAnimCurl: 'Pasar hoja', lxMode: 'Modo de lectura', lxModePage: 'Páginas', lxModeScroll: 'Desplazar',
     tabCh: 'Capítulos', tabMarks: 'Marcadores', tabNotes: 'Subrayados',
     noMarks: 'Aún no hay marcadores. Toca el marcador de arriba para guardar esta página.',
@@ -50,10 +56,16 @@ const X = {
     note: 'Nota', notePh: 'Escribe una nota…', save: 'Guardar', del: 'Eliminar', edit: 'Editar',
     dict: 'Diccionario', dictPick: 'Elige tu diccionario', trPick: 'Elige tu traductor', pickHint: 'Se usará siempre esta app. Para cambiarla, mantén pulsado el botón.', pickHow: 'Última forma de abrirla', pickSys: 'Preguntar cada vez (selector de Android)', pickNone: 'No encontré apps instaladas para esto.', copy: 'Copiar', copied: 'Copiado', dictPaste: 'Palabra copiada: pégala en el buscador del diccionario', hlDel: 'Quitar',
     c_y: 'Amarillo', c_g: 'Verde', c_b: 'Azul', c_p: 'Rosa',
-    relink: 'Elegir el archivo otra vez', finished: 'Llegaste al final del libro', rdAsk: '¿Marcar este libro como leyendo?', rdYes: 'Sí, leyendo', markRead: 'Marcar como leído', notNow: 'Ahora no', finT: 'Has completado', finSub: 'Terminaste este libro', finTime: 'Tiempo leído', finDaysAll: 'Días en total', finDaysRd: 'Días leyendo', finHl: 'Subrayados', finRate: 'Tu valoración', finNotePh: 'Un comentario sobre el libro (opcional)', finDone: 'Listo', finHr: 'h', finLess: '<1 min', schT: 'Modo según la hora', schOff: 'Apagado', schSys: 'Del sistema', schTime: 'Horario', schFrom: 'De noche, desde / hasta', schNight: 'Tema de noche', schDayT: 'Tema de día', schBr: 'Brillo de noche', schNoBr: 'sin cambios', schHint: 'De día se usa el tema de día y vuelve tu brillo de siempre.', srPrev: 'Resultado anterior', srNext: 'Resultado siguiente', srList: 'Volver a la lista de resultados', srExit: 'Salir de la búsqueda', markedRead: 'Marcado como leído', prevCh: 'Capítulo anterior', nextCh: 'Capítulo siguiente', speed: 'Velocidad', speaking: 'Leyendo en voz alta',
+    relink: 'Elegir el archivo otra vez', finished: 'Llegaste al final del libro', rdAsk: '¿Marcar este libro como leyendo?', wayAsk: '¿Salió la palabra buscada?', wayYes: 'Sí', wayNext: 'Probar otra forma', rdYes: 'Sí, leyendo', markRead: 'Marcar como leído', notNow: 'Ahora no', finT: 'Has completado', finSub: 'Terminaste este libro', finTime: 'Tiempo leído', finDaysAll: 'Días en total', finDaysRd: 'Días leyendo', finHl: 'Subrayados', finRate: 'Tu valoración', finNotePh: 'Un comentario sobre el libro (opcional)', finDone: 'Listo', finHr: 'h', finLess: '<1 min', schT: 'Modo según la hora', schOff: 'Apagado', schSys: 'Del sistema', schTime: 'Horario', schFrom: 'De noche, desde / hasta', schNight: 'Tema de noche', schDayT: 'Tema de día', schBr: 'Brillo de noche', schNoBr: 'sin cambios', schHint: 'De día se usa el tema de día y vuelve tu brillo de siempre.', srPrev: 'Resultado anterior', srNext: 'Resultado siguiente', srList: 'Volver a la lista de resultados', srExit: 'Salir de la búsqueda', markedRead: 'Marcado como leído', prevCh: 'Capítulo anterior', nextCh: 'Capítulo siguiente', speed: 'Velocidad', speaking: 'Leyendo en voz alta',
     ver: n => n === 0 ? 'Versión 1' : 'Versión 2',
   },
   en: {
+    pdfPage: n => `Page ${n}`, pdfPages: 'Pages', pdfInv: 'Invert colors in dark', pdfOn: 'On', pdfOff: 'Off',
+    pdfInvHint: 'In dark themes the page is inverted (light text on a dark background). Images may look like negatives.',
+    pdfFit: 'Page fit', pdfFitPage: 'Whole page', pdfFitWidth: 'Fit width',
+    pdfZoomHint: 'Pinch to zoom. Double-tap the center to zoom in or back.',
+    pdfGoPh: n => `Go to page (1–${n})`, pdfNoToc: 'This PDF has no table of contents.', pdfTabToc: 'Contents',
+    pdfNoText: 'No results. If the PDF is a scan (images only) it has no text to search.',
     lxAnimCurl: 'Page curl', lxMode: 'Reading mode', lxModePage: 'Pages', lxModeScroll: 'Scroll',
     tabCh: 'Chapters', tabMarks: 'Bookmarks', tabNotes: 'Highlights',
     noMarks: 'No bookmarks yet. Tap the bookmark above to save this page.',
@@ -68,7 +80,7 @@ const X = {
     note: 'Note', notePh: 'Write a note…', save: 'Save', del: 'Delete', edit: 'Edit',
     dict: 'Dictionary', dictPick: 'Choose your dictionary', trPick: 'Choose your translator', pickHint: 'This app will always be used. To change it, press and hold the button.', pickHow: 'Last way it was opened', pickSys: 'Ask every time (Android chooser)', pickNone: 'No installed apps found for this.', copy: 'Copy', copied: 'Copied', dictPaste: 'Word copied: paste it in the dictionary’s search box', hlDel: 'Remove',
     c_y: 'Yellow', c_g: 'Green', c_b: 'Blue', c_p: 'Pink',
-    relink: 'Pick the file again', finished: 'You reached the end of the book', rdAsk: 'Mark this book as reading?', rdYes: 'Yes, reading', markRead: 'Mark as read', notNow: 'Not now', finT: 'You completed', finSub: 'You finished this book', finTime: 'Time read', finDaysAll: 'Days in total', finDaysRd: 'Days reading', finHl: 'Highlights', finRate: 'Your rating', finNotePh: 'A comment about the book (optional)', finDone: 'Done', finHr: 'h', finLess: '<1 min', schT: 'Mode by time of day', schOff: 'Off', schSys: 'System', schTime: 'Schedule', schFrom: 'Night, from / to', schNight: 'Night theme', schDayT: 'Day theme', schBr: 'Night brightness', schNoBr: 'unchanged', schHint: 'By day the day theme is used and your usual brightness comes back.', srPrev: 'Previous result', srNext: 'Next result', srList: 'Back to the results list', srExit: 'Leave search', markedRead: 'Marked as read', prevCh: 'Previous chapter', nextCh: 'Next chapter', speed: 'Speed', speaking: 'Reading aloud',
+    relink: 'Pick the file again', finished: 'You reached the end of the book', rdAsk: 'Mark this book as reading?', wayAsk: 'Did the word show up?', wayYes: 'Yes', wayNext: 'Try another way', rdYes: 'Yes, reading', markRead: 'Mark as read', notNow: 'Not now', finT: 'You completed', finSub: 'You finished this book', finTime: 'Time read', finDaysAll: 'Days in total', finDaysRd: 'Days reading', finHl: 'Highlights', finRate: 'Your rating', finNotePh: 'A comment about the book (optional)', finDone: 'Done', finHr: 'h', finLess: '<1 min', schT: 'Mode by time of day', schOff: 'Off', schSys: 'System', schTime: 'Schedule', schFrom: 'Night, from / to', schNight: 'Night theme', schDayT: 'Day theme', schBr: 'Night brightness', schNoBr: 'unchanged', schHint: 'By day the day theme is used and your usual brightness comes back.', srPrev: 'Previous result', srNext: 'Next result', srList: 'Back to the results list', srExit: 'Leave search', markedRead: 'Marked as read', prevCh: 'Previous chapter', nextCh: 'Next chapter', speed: 'Speed', speaking: 'Reading aloud',
     ver: n => n === 0 ? 'Version 1' : 'Version 2',
   }
 };
@@ -785,9 +797,9 @@ function build() {
     /* Android intenta desplazar el texto hacia la derecha: es que el asa de selección está apretada contra el borde */
     unscroll();
   }, true);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && el.classList.contains('on')) { schTick(); rtLast = Date.now(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && el.classList.contains('on')) { schTick(); rtLast = Date.now(); if (wayAsk) setTimeout(wayCheck, 350); } });
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (P.sch === 'sys' && el.classList.contains('on')) schTick(); }); } catch (e) {}
-  document.addEventListener('visibilitychange', () => { if (document.hidden && el.classList.contains('on') && bk) { clearTimeout(posT); writePos(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && el.classList.contains('on') && (bk || PM)) { clearTimeout(posT); if (PM) pdfWritePos(); else writePos(); } });
 
   const w = wrapEl;
   /* tocar a los lados pasa página; mantener pulsado selecciona texto (no hay capas encima) */
@@ -795,6 +807,7 @@ function build() {
      después de pasar página); el click que llegue después se ignora. */
   let tapDone = -1e9;
   const tapAt = (tg, cx, cy) => {
+    if (PM) return;
     const hm = tg.closest && tg.closest('mark.lx-hl');
     if (hm && !hasSel()) { openHlEditor(hm.dataset.id); return; }
     if (hasSel()) return;
@@ -809,16 +822,17 @@ function build() {
     if (x < 0.3) go(-1); else if (x > 0.7) go(1); else toggleUi();
     tapY = null;
   };
-  w.addEventListener('click', e => { if (performance.now() - tapDone < 700) return; tapAt(e.target, e.clientX, e.clientY); });
+  w.addEventListener('click', e => { if (PM || performance.now() - tapDone < 700) return; tapAt(e.target, e.clientX, e.clientY); });
   /* deslizar para pasar página. Con "pasar hoja" la hoja sigue al dedo mientras arrastras */
   let x0 = null, y0 = null, lx = 0, lt = 0, t0 = 0, vx = 0, drag = false, bz = null, sd = null, selTouch = false, lateDrag = false, menuWas = false;
   w.addEventListener('touchstart', e => {
+    if (PM) return;
     if (e.touches.length !== 1) { lpStop(); if (drag) { drag = false; curlSettle(false); } if (sd) slideEnd(0, true); x0 = null; return; }
     const tch = e.touches[0]; x0 = tch.clientX; y0 = tch.clientY; lx = x0; lt = performance.now(); t0 = lt; vx = 0; drag = false; lpFire = false; lateDrag = false; selTouch = hasSel(); menuWas = menuEl.classList.contains('on'); lpStart(e, tch);
     bz = null;
   }, { passive: true });
   w.addEventListener('touchmove', e => {
-    if (x0 == null || menuWas) return;
+    if (PM || x0 == null || menuWas) return;
     if (lpT && (Math.abs(e.touches[0].clientX - x0) > 10 || Math.abs(e.touches[0].clientY - y0) > 10)) lpStop();
     /* un arrastre que empieza mucho después de posar el dedo es de las pinzas de selección, no un pase de página */
     if (!drag && !sd && !bz && !lateDrag && performance.now() - t0 > 350
@@ -866,8 +880,9 @@ function build() {
     }
     curlDragMove(dx, dy);
   }, { passive: true });
-  w.addEventListener('touchcancel', () => { realign(); lpStop(); selTouch = false; lateDrag = false; if (drag) { drag = false; curlSettle(false); } if (sd) slideEnd(0, true); if (bz) { bz = null; savePrefs(); } x0 = null; }, { passive: true });
+  w.addEventListener('touchcancel', () => { if (PM) return; realign(); lpStop(); selTouch = false; lateDrag = false; if (drag) { drag = false; curlSettle(false); } if (sd) slideEnd(0, true); if (bz) { bz = null; savePrefs(); } x0 = null; }, { passive: true });
   w.addEventListener('touchend', e => {
+    if (PM) return;
     realign();
     if (x0 == null) return;
     if (bz) { bz = null; x0 = null; savePrefs(); return; }
@@ -919,6 +934,7 @@ function build() {
   /* modo desplazar: el avance se calcula al mover el scroll */
   let raf = 0;
   w.addEventListener('scroll', () => {
+    if (PM) return;
     if (P.mode !== 'scroll') {
       if (w.scrollTop) w.scrollTop = 0; if (w.scrollLeft) w.scrollLeft = 0;
       return;
@@ -931,6 +947,8 @@ function build() {
   let st = null;
   document.addEventListener('selectionchange', () => {
     if (!el || !el.classList.contains('on')) return;
+    if (PM) { clearTimeout(st); st = setTimeout(pdfSelection, 220); return; }
+    guardBigSel();
     clearTimeout(st);
     st = setTimeout(onSelection, 220);
     /* pasar de página arrastrando el asa al borde quedó quitado: solo con las flechas de la barra */
@@ -945,7 +963,7 @@ function build() {
       const w2 = wrapEl.clientWidth, h2 = wrapEl.clientHeight;
       if (w2 === rzW && h2 === rzH) return;
       if (hasSel()) { rzT = setTimeout(onResize, 400); return; }
-      rzW = w2; rzH = h2; ensureOff(); relayout(true);
+      rzW = w2; rzH = h2; if (PM) { pdfResize(); return; } ensureOff(); relayout(true);
     }, 160);
   };
   addEventListener('resize', onResize);
@@ -972,10 +990,12 @@ function applyPrefs() {
   c.style.setProperty('--lx-font', FONTS[P.font] || FONTS.serif);
   if (P.fg) c.style.setProperty('--lx-text', P.fg); else c.style.removeProperty('--lx-text');
   dimEl.style.opacity = !nativeBr() && P.bright != null ? (1 - P.bright) * 0.75 : 0;
+  if (PM) pdfApply();
 }
 
 /* fracción del capítulo donde está el principio de lo que se ve */
 function frac() {
+  if (PM) return P.mode === 'scroll' ? (PM.fr || 0) : 0;
   if (P.mode === 'scroll') {
     const w = wrapEl;
     return w.scrollHeight > 0 ? Math.min(0.9999, w.scrollTop / w.scrollHeight) : 0;
@@ -984,6 +1004,7 @@ function frac() {
 }
 /* tramo [a,b) del capítulo que se ve ahora */
 function viewRange() {
+  if (PM) { const f = P.mode === 'scroll' ? (PM.fr || 0) : 0; return [f, Math.min(1, f + 0.0001)]; }
   if (P.mode === 'scroll') {
     const w = wrapEl, h = Math.max(1, w.scrollHeight);
     return [w.scrollTop / h, (w.scrollTop + w.clientHeight) / h];
@@ -1267,7 +1288,7 @@ function wts() {
 }
 let colsNow = 1;
 const chPages = () => P.mode === 'scroll' ? Math.max(1, Math.round(wrapEl.scrollHeight / Math.max(1, wrapEl.clientHeight))) : Math.max(1, pages * colsNow);
-function gdone() { wts(); return Math.min(1, (bk.cum[si] + frac() * bk.w[si]) / bk.W); }
+function gdone() { if (PM) return pdfF(); wts(); return Math.min(1, (bk.cum[si] + frac() * bk.w[si]) / bk.W); }
 /* páginas del libro: estimadas con cuánto texto cabe en una página con la letra elegida */
 function pageEst(f) {
   wts();
@@ -1305,6 +1326,7 @@ function paint() {
 }
 /* barra de progreso del capítulo (opcional): mismo punto y mismo arrastre que la del libro, pero solo dentro del capítulo actual */
 function paintCh() {
+  if (PM) return;
   if (P.chb !== 'show' || !dot2El) return;
   if (!trkW) trkW = trkEl.clientWidth;
   const f = frac();
@@ -1338,6 +1360,7 @@ function wireTrack2() {
 }
 /* texto y barra de capítulos (solo con las barras visibles) */
 function showProgress(f) {
+  if (PM) return pdfProgress(f);
   const e = pageEst(f);
   pgEl.textContent = T('pageOf', e.cur, e.total);
   pctEl.textContent = Math.round(f * 100) + '%';
@@ -1846,6 +1869,7 @@ function chapTurnA(A, d, i, o, from, W, oldTx, ty, was) {
   }
 }
 function go(d, keepUi, from) {
+  if (PM) return pdfGo(d);
   if (busy || P.mode === 'scroll') return;
   if (stk && stk.fin) stDone(stk.ok);
   if (chapDone) chapDone();
@@ -2273,6 +2297,7 @@ function marksHere() {
   return b.marks.filter(m => verOf(m) === ver && m.i === si && m.p >= a - 0.0005 && m.p < z - 0.0005);
 }
 function paintBm() {
+  if (PM) return pdfBmPaint();
   const on = marksHere().length > 0;
   if (on === lastBm) return;
   lastBm = on;
@@ -2286,6 +2311,7 @@ function snippetAt(p) {
   return text.slice(at, at + 80).trim();
 }
 function toggleBm() {
+  if (PM) return pdfToggleBm();
   const b = curBook(); if (!b) return;
   const here = marksHere();
   if (here.length) {
@@ -2620,6 +2646,43 @@ function chWire() {
   chEl.addEventListener('touchend', fin, { passive: false });
   chEl.addEventListener('touchcancel', fin, { passive: false });
   chEl.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); });
+}
+/* ---------- selección "de toda la página" ----------
+   A veces, al mantener pulsado sobre el último texto de la página, el sistema marca un trozo enorme (hasta toda la
+   página) en vez de una palabra. Una pulsación larga nueva siempre es UNA palabra: si sale mucho más, se deja solo
+   la palabra que está bajo el dedo. */
+let lpTouch = null, selWas = false;
+document.addEventListener('touchstart', e => { const t = e.touches && e.touches[0]; lpTouch = t && e.touches.length === 1 && wrapEl && wrapEl.contains(e.target) ? { x: t.clientX, y: t.clientY, t: Date.now(), mv: false } : null; }, { capture: true, passive: true });
+document.addEventListener('touchmove', e => { const t = e.touches && e.touches[0]; if (lpTouch && t && (Math.abs(t.clientX - lpTouch.x) > 14 || Math.abs(t.clientY - lpTouch.y) > 14)) lpTouch.mv = true; }, { capture: true, passive: true });
+const lpEnd = () => { if (lpTouch) lpTouch.up = true; };
+document.addEventListener('touchend', lpEnd, { capture: true, passive: true });
+document.addEventListener('touchcancel', lpEnd, { capture: true, passive: true });
+let selPrev = null;
+function guardBigSel() {
+  const sel = getSelection(), now = !!(sel && sel.rangeCount && !sel.isCollapsed);
+  const fresh = now && !selWas; selWas = now;
+  if (!now) { selPrev = null; return; }
+  const len = sel.toString().length;
+  if (!el || !el.classList.contains('on')) return;
+  /* Arrastrando el asa con el dedo aún puesto, la selección no puede pasar de golpe de unas pocas letras a toda la página
+     (pasa cuando el gesto se desliza un poco más allá de la última palabra de la página): se vuelve a lo último razonable */
+  if (!fresh && selPrev && len > 90 && len - selPrev.len > 70 && lpTouch && !lpTouch.up && Date.now() - lpTouch.t < 10000) {
+    try { sel.setBaseAndExtent(selPrev.an, selPrev.ao, selPrev.fn, selPrev.fo); } catch (e) {}
+    return;
+  }
+  if (len <= 90 && sel.anchorNode) selPrev = { len, an: sel.anchorNode, ao: sel.anchorOffset, fn: sel.focusNode, fo: sel.focusOffset };
+  /* una selección nueva ya enorme (se mueve el dedo un poco al mantener pulsado): se queda solo la palabra del punto donde se tocó */
+  if (!fresh || !lpTouch || Date.now() - lpTouch.t > 3000) return;
+  if (len <= 90) return;
+  let cr = null; try { cr = document.caretRangeFromPoint(lpTouch.x, lpTouch.y); } catch (e) {}
+  if (!cr || !colEl.contains(cr.startContainer) || cr.startContainer.nodeType !== 3) { try { sel.removeAllRanges(); } catch (e) {} return; }
+  const n = cr.startContainer, v = n.nodeValue, W = /[\p{L}\p{N}'’-]/u;
+  let a = Math.min(cr.startOffset, v.length), b = a;
+  if (a >= v.length || !W.test(v[a])) { if (a > 0 && W.test(v[a - 1])) { a--; b = a; } else { try { sel.removeAllRanges(); } catch (e) {} return; } }
+  while (a > 0 && W.test(v[a - 1])) a--;
+  b = Math.max(b, a); while (b < v.length && W.test(v[b])) b++;
+  if (b <= a) { try { sel.removeAllRanges(); } catch (e) {} return; }
+  try { sel.setBaseAndExtent(n, a, n, b); selWas = true; } catch (e) {}
 }
 function selCross(d) {
   if (!selInfo || P.mode === 'scroll') return;
@@ -3459,6 +3522,7 @@ function setPanel() {
 
 /* menú de "más" */
 function menu() {
+  if (PM) return pdfMenu();
   const b = curBook(), m = menuEl;
   if (m.classList.contains('on')) return hideMenu();
   const items = [];
@@ -4165,6 +4229,7 @@ async function delVersion() {
 
 /* ---------- interacción ---------- */
 function onTap(e) {
+  if (PM && pdfTapHook(e)) return;
   const rb = e.target.closest('[data-rs]');
   if (rb) {
     const r = $('#' + rb.dataset.rs, el); if (!r) return;
@@ -4175,6 +4240,9 @@ function onTap(e) {
   const s = e.target.closest('[data-set]');
   if (s) {
     const thChg = s.dataset.set === 'theme' && s.dataset.v !== P.theme;
+    /* Dónde vas se mide ANTES de tocar P.mode: frac() responde según el modo,
+       así que medirlo después daba siempre 0 y al cambiar de modo volvías al principio. */
+    const fPrev = s.dataset.set === 'mode' && s.dataset.v !== P.mode ? frac() : null;
     P[s.dataset.set] = s.dataset.v;
     if (thChg && P.fg) {      /* al cambiar de tema, el color de letra vuelve a "automático" (el que mejor va con ese fondo); después se puede cambiar */
       P.fg = '';
@@ -4183,7 +4251,7 @@ function onTap(e) {
     savePrefs();
     s.parentElement.querySelectorAll('[data-set]').forEach(b2 => b2.setAttribute('aria-pressed', String(b2.dataset.v === s.dataset.v)));
     if (s.dataset.set === 'mode') {
-      const f = frac(); applyPrefs();
+      const f = fPrev != null ? fPrev : frac(); applyPrefs();
       const ar = $('#lxAnimRow', el); if (ar) ar.hidden = P.mode !== 'page';
       const cr = $('#lxColsRow', el); if (cr) cr.hidden = P.mode !== 'page';
       relayout(false); gotoFrac(f);
@@ -4288,6 +4356,8 @@ function onTap(e) {
     case 'trate': { const rs = [0.8, 1, 1.25, 1.5, 2]; P.rate = rs[(rs.indexOf(P.rate) + 1) % rs.length]; savePrefs(); if (tts && !tts.paused) ttsGo(tts.k); else ttsDock(); return; }
     case 'tstop': return ttsStop();
     case 'dockx': hlEdit = null; return hideDock();
+    case 'wayok': { const a = wayAsk; wayAsk = null; if (a) { if (!P.dictOk || typeof P.dictOk !== 'object') P.dictOk = {}; P.dictOk[a.pkg] = 1; savePrefs(); } return hideDock(); }
+    case 'waynext': { const a = wayAsk; wayAsk = null; hideDock(); const fo = API.FO && API.FO(); if (a && fo && fo.textOpen) { openIn(fo, a.pkg, a.text, a.kind, true).catch(() => {}); } return; }
     case 'rdyes': hideDock(); return markAs('reading');
     case 'rdno': { const b = curBook(); try { if (b) localStorage.setItem('por-leer-rdq:' + b.id, String(Date.now())); } catch (e) {} return hideDock(); }
     case 'finyes': { const b = curBook(); hideDock(); if (b) { API.markRead(b); celebrate(b); } return; }
@@ -4326,7 +4396,7 @@ async function lookUp(q, kind) {
     const key = kind === 't' ? 'trApp' : 'dictApp', ch = P[key];
     if (ch === 'sys') return sysLookup(fo, text, kind);
     if (ch && ch.pkg) {
-      try { const r = await fo.textOpen({ pkg: ch.pkg, text, mode: kind === 't' ? 'translate' : 'define' }); if (r && r.how) { P.lookHow = r.how; savePrefs(); } if (r && r.copied) toast(T('dictPaste')); return; }
+      try { await openIn(fo, ch.pkg, text, kind); return; }
       catch (e) { delete P[key]; savePrefs(); }     /* la app ya no está (otro teléfono, desinstalada): se vuelve a elegir */
     }
     return appPicker(kind, text, true);
@@ -4379,10 +4449,33 @@ async function appPicker(kind, q, fresh) {
     const v = b.dataset.app; closePanel();
     if (v === 'sys') { P[key] = 'sys'; savePrefs(); return sysLookup(fo, text, kind); }
     const a = apps[+v]; if (!a) return;
-    P[key] = { pkg: a.pkg, label: a.label }; savePrefs();
-    try { const r = await fo.textOpen({ pkg: a.pkg, text, mode: kind === 't' ? 'translate' : 'define' }); if (r && r.how) { P.lookHow = r.how; savePrefs(); } if (r && r.copied) toast(T('dictPaste')); }
+    P[key] = { pkg: a.pkg, label: a.label }; if (P.dictOk && typeof P.dictOk === 'object') delete P.dictOk[a.pkg]; savePrefs();
+    try { await openIn(fo, a.pkg, text, kind); }
     catch (e) { delete P[key]; savePrefs(); sysLookup(fo, text, kind); }
   });
+}
+/* Cada app entiende la palabra de una forma distinta. Se usa la forma que funcionó la última vez con esa app;
+   al volver al libro se pregunta si salió la palabra buscada y, si no, se prueba la forma siguiente (hasta acertar). */
+let wayAsk = null;
+async function openIn(fo, pkg, text, kind, next) {
+  const ways = P.dictWay && typeof P.dictWay === 'object' ? P.dictWay : (P.dictWay = {});
+  const oks = P.dictOk && typeof P.dictOk === 'object' ? P.dictOk : (P.dictOk = {});
+  const w = (ways[pkg] | 0) + (next ? 1 : 0);
+  const r = await fo.textOpen({ pkg, text, mode: kind === 't' ? 'translate' : 'define', way: w });
+  if (r && r.how) P.lookHow = r.how;
+  if (r && typeof r.way === 'number') ways[pkg] = r.way;
+  if (next) delete oks[pkg];
+  savePrefs();
+  if (r && r.copied) { toast(T('dictPaste')); return; }
+  wayAsk = r && r.n > 1 && !oks[pkg] ? { pkg, text, kind, t: Date.now(), n: r.n, w: r.way } : null;
+}
+function wayCheck() {
+  const a = wayAsk; if (!a) return;
+  if (Date.now() - a.t > 10 * 60 * 1000) { wayAsk = null; return; }
+  if (panelEl.classList.contains('on')) return;
+  dock(`<span class="lx-dlbl">${esc(T('wayAsk'))}</span>
+    <button type="button" class="lx-dbtn pri" data-x="wayok">${esc(T('wayYes'))}</button>
+    <button type="button" class="lx-dbtn" data-x="waynext">${esc(T('wayNext'))} (${a.w + 2 > a.n ? 1 : a.w + 2}/${a.n})</button>`);
 }
 function dictionary() { if (selInfo) lookUp(selInfo.q, 'd'); }
 function translate() { if (selInfo) lookUp(selInfo.q, 't'); }
@@ -4476,7 +4569,7 @@ function close() {
   clearTimeout(sbT); sbSet(false); sbHide = null;
   lockPage(false);
   ttsStop();
-  if (bk) { rtMark(true); writePos(); }
+  if (PM) { rtMark(true); pdfWritePos(); } else if (bk) { rtMark(true); writePos(); }
   panelKind = null; closePanel(); hideMenu(); hideDock(); srExit(); lastS = null; clearInterval(schT);
   el.classList.remove('on');
   document.removeEventListener('keydown', onKey);
@@ -4484,6 +4577,7 @@ function close() {
     urlCache.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
     urlCache.clear(); AH.clear(); twins = null;
     const c = colEl; if (c) c.innerHTML = '';
+    pdfDrop();
     curlDrop();
     bk = null; bks = [null, null]; cur = null; chapHtml = '';
   }, 300);
@@ -4499,9 +4593,759 @@ function loadErr(e) {
   ld.innerHTML = `<div>${esc(gone ? t('fileGone') : t('lxBad'))}${det}${gone && API.relink ? `<br><button type="button" class="lx-dbtn pri" data-x="relink" style="margin-top:14px">${esc(T('relink'))}</button>` : ''}</div>`;
 }
 
+/* =====================================================================
+   LECTOR DE PDF (mismo lector, otro motor)
+   Reusa la ventana del lector (barras, ajustes, brillo, horario, progreso, marcadores, avisos) y
+   cambia lo que hay debajo: en vez del texto de un epub se dibujan las páginas del PDF con pdf.js.
+   Dos modos: "Páginas" (una página entera, con zoom) y "Desplazar" (todas las páginas en una columna).
+   Posición guardada: b.pos = { i: página (desde 0), p: fracción dentro de la página }.
+   ===================================================================== */
+let PM = null;                       /* motor activo (null = no se está leyendo un PDF) */
+const isPdfBook = b => !!(b && b.file && (/\.pdf$/i.test(b.file.name || '') || /pdf/i.test(b.file.type || '')));
+let pdfjsP = null;
+function pdfLib() {
+  if (!pdfjsP) pdfjsP = (async () => {
+    const L = await import(new URL('lib/pdf.min.js', document.baseURI).href);
+    if (!globalThis.pdfjsWorker) globalThis.pdfjsWorker = await import(new URL('lib/pdf.worker.min.js', document.baseURI).href);
+    return L;
+  })().catch(e => { pdfjsP = null; throw e; });
+  return pdfjsP;
+}
+async function pdfOpenDoc(b) {
+  const L = await pdfLib(), s0 = await bookSrc(b.file);
+  let src;
+  if (s0.rf) {
+    const rf = s0.rf, tr = new L.PDFDataRangeTransport(rf.size, await rf.read(0, Math.min(rf.size, 65536)));
+    tr.requestDataRange = (a, z) => { rf.read(a, Math.min(z, rf.size) - a).then(c => tr.onDataRange(a, c), () => {}); };
+    src = { range: tr, length: rf.size, disableAutoFetch: true, disableStream: true, isEvalSupported: false };
+  } else src = { data: new Uint8Array(await s0.blob.arrayBuffer()), isEvalSupported: false };
+  const task = L.getDocument(src);
+  const doc = await Promise.race([task.promise, new Promise((_, ko) => setTimeout(() => ko(new Error('timeout')), 45000))]);
+  return { L, doc, size: s0.rf ? s0.rf.size : (s0.blob && s0.blob.size) || 0 };
+}
+const pdfCl = (v, a, z) => Math.max(a, Math.min(z, v));
+const pdfSz = i => (PM.sz[i] || PM.def);
+const pdfVw = () => wrapEl.clientWidth, pdfVh = () => wrapEl.clientHeight;
+/* una página (con caché corta: no se guardan cientos de páginas en memoria) */
+async function pdfPage(i) {
+  const m = PM; if (!m) throw new Error('closed');
+  let p = m.pages.get(i);
+  if (!p) {
+    p = await m.doc.getPage(i + 1);
+    if (PM !== m) throw new Error('closed');
+    m.pages.set(i, p);
+    const v = p.getViewport({ scale: 1 }); m.sz[i] = [v.width, v.height];
+    if (m.pages.size > 14) { const k = m.pages.keys().next().value; if (k !== i) { try { m.pages.get(k).cleanup(); } catch (e) {} m.pages.delete(k); } }
+  }
+  return p;
+}
+const pdfFit = i => { const s = pdfSz(i), W = pdfVw(), H = pdfVh(); return P.pfit === 'width' || P.mode === 'scroll' ? W / s[0] : Math.min(W / s[0], H / s[1]); };
+
+/* ---- dibujo de una página en un lienzo (+ capa de texto para seleccionar) ---- */
+async function pdfDraw(host, i, css) {
+  /* host: contenedor .lxp-in; css: ancho en px con el que se muestra */
+  const m = PM, my = host._tk = (host._tk || 0) + 1;
+  host.dataset.i = i;
+  const page = await pdfPage(i); if (PM !== m || host._tk !== my) return;
+  const s = pdfSz(i), sc = css / s[0];
+  const k0 = Math.min(window.devicePixelRatio || 1, 2.5), mx = 4096 / Math.max(s[0] * sc, s[1] * sc), k = Math.min(k0, mx);
+  const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(s[0] * sc * k)); cv.height = Math.max(1, Math.round(s[1] * sc * k));
+  cv.style.width = '100%'; cv.style.height = '100%';
+  try { if (host._rt) host._rt.cancel(); } catch (e) {}
+  const rt = host._rt = page.render({ canvasContext: cv.getContext('2d'), viewport: page.getViewport({ scale: sc * k }), background: 'rgb(255,255,255)' });
+  try { await rt.promise; } catch (e) { return; }
+  if (PM !== m || host._tk !== my) return;
+  const old = host.querySelector('canvas'); if (old) host.replaceChild(cv, old); else host.insertBefore(cv, host.firstChild);
+  host._css = css;
+  try { rtMark(); } catch (e) {}
+  pdfText(host, page, sc, my);
+}
+async function pdfText(host, page, sc, my) {
+  const m = PM; let tl = host.querySelector('.textLayer');
+  if (!tl) { tl = document.createElement('div'); tl.className = 'textLayer'; host.appendChild(tl); }
+  tl.innerHTML = '';
+  tl.style.setProperty('--scale-factor', sc); tl.style.setProperty('--total-scale-factor', sc);
+  try {
+    const t = new m.L.TextLayer({ textContentSource: page.streamTextContent(), container: tl, viewport: page.getViewport({ scale: sc }) });
+    await t.render();
+    if (PM !== m || host._tk !== my) return;
+    if (m.hlq && String(m.hlPg) === host.dataset.i) pdfHits(tl);
+  } catch (e) {}
+}
+function pdfHits(tl) {
+  if (!PM || !PM.hlq) return;
+  tl.querySelectorAll('span').forEach(s => { if (norm(s.textContent || '').includes(PM.hlq)) s.classList.add('lxp-hit'); });
+}
+
+/* ---- modo páginas: tres huecos (anterior, actual, siguiente) en una pista que se desliza ---- */
+function pdfMkSlot(k) {
+  const s = document.createElement('div'); s.className = 'lxp-sl'; s.dataset.s = k; s.style.transform = `translate3d(${k * 100}%,0,0)`;
+  s.innerHTML = '<div class="lxp-in"></div>'; return s;
+}
+function pdfBuildPage() {
+  const r = PM.root; r.innerHTML = '';
+  const tk = document.createElement('div'); tk.className = 'lxp-trk';
+  PM.slots = [pdfMkSlot(-1), pdfMkSlot(0), pdfMkSlot(1)]; PM.slots.forEach(s => tk.appendChild(s));
+  r.appendChild(tk); PM.trk = tk;
+}
+/* tamaño y sitio de la página dentro de su hueco. z solo vale para la actual */
+function pdfPlace(slot, i, z) {
+  const inn = slot.firstChild, sc = pdfFit(i) * z, s = pdfSz(i), cw = s[0] * sc, ch = s[1] * sc, W = pdfVw(), H = pdfVh();
+  inn.style.width = cw + 'px'; inn.style.height = ch + 'px';
+  let x, y;
+  if (slot === PM.slots[1]) {
+    x = cw <= W ? (W - cw) / 2 : pdfCl(PM.tx, W - cw, 0);
+    y = ch <= H ? (H - ch) / 2 : pdfCl(PM.ty, H - ch, 0);
+    PM.tx = x; PM.ty = y;
+  } else { x = cw <= W ? (W - cw) / 2 : 0; y = ch <= H ? (H - ch) / 2 : 0; }
+  inn.style.left = x + 'px'; inn.style.top = y + 'px';
+  const tl = inn.querySelector('.textLayer'); if (tl) { tl.style.setProperty('--scale-factor', sc); tl.style.setProperty('--total-scale-factor', sc); }
+  return cw;
+}
+function pdfFill(redraw) {
+  if (!PM || P.mode === 'scroll') return;
+  const m = PM, tk = m.fillTk = (m.fillTk || 0) + 1, idx = [m.pg - 1, m.pg, m.pg + 1];
+  /* se dibuja primero la actual y luego las vecinas */
+  [1, 0, 2].forEach(async k => {
+    const slot = m.slots[k], i = idx[k], inn = slot.firstChild;
+    if (i < 0 || i >= m.n) { inn._tk = (inn._tk || 0) + 1; inn.innerHTML = ''; inn.dataset.i = ''; inn._css = 0; inn.style.width = '0'; return; }
+    try { await pdfPage(i); } catch (e) { return; }
+    if (PM !== m || m.fillTk !== tk) return;
+    const z = k === 1 ? m.z : 1, cw = pdfPlace(slot, i, z);
+    if (redraw || inn.dataset.i !== String(i) || !inn._css || Math.abs(inn._css - cw) > 1) {
+      if (inn.dataset.i !== String(i)) { inn._tk = (inn._tk || 0) + 1; inn.innerHTML = ''; inn._css = 0; }
+      pdfDraw(inn, i, cw);
+    }
+  });
+}
+function pdfSettle(n) {
+  /* la pista termina en la página n (n = pg ± 1): se recolocan los huecos y se limpia lo que sobra */
+  const d = n - PM.pg;
+  if (d === 1) PM.slots.push(PM.slots.shift()); else if (d === -1) PM.slots.unshift(PM.slots.pop());
+  PM.slots.forEach((s, k) => { s.dataset.s = k - 1; s.style.transform = `translate3d(${(k - 1) * 100}%,0,0)`; });
+  PM.trk.style.transition = 'none'; PM.trk.style.transform = 'translate3d(0,0,0)';
+  PM.pg = n; PM.z = 1; PM.tx = 0; PM.ty = 0;
+  pdfFill();
+  pdfAfter();
+}
+function pdfGo(d, anim) {
+  if (!PM || PM.busy) return;
+  if (P.mode === 'scroll') { const w = wrapEl; w.scrollBy({ top: d * w.clientHeight * 0.9, behavior: 'smooth' }); return; }
+  const n = PM.pg + d;
+  if (n < 0) return;
+  if (n >= PM.n) { askFinish(); return; }
+  hideDock(); ttsStopSafe();
+  if (P.anim === 'none' || anim === false || (PM.z > 1 && false)) { pdfSettleTo(n, 0); return; }
+  PM.busy = true;
+  PM.trk.style.transition = 'transform .22s cubic-bezier(.4,0,.2,1)';
+  PM.trk.style.transform = `translate3d(${-d * 100}%,0,0)`;
+  let done = false;
+  const fin = () => { if (done) return; done = true; PM.trk.removeEventListener('transitionend', fin); PM.busy = false; if (PM) pdfSettleTo(n, d); };
+  PM.trk.addEventListener('transitionend', fin); setTimeout(fin, 320);
+}
+const ttsStopSafe = () => { try { if (tts) ttsStop(); } catch (e) {} };
+function pdfSettleTo(n, d) {
+  if (Math.abs(d) === 1) pdfSettle(n);
+  else {                       /* salto de varias páginas: se rehace todo */
+    PM.pg = pdfCl(n, 0, PM.n - 1); PM.z = 1; PM.tx = 0; PM.ty = 0;
+    PM.trk.style.transition = 'none'; PM.trk.style.transform = 'translate3d(0,0,0)';
+    PM.slots.forEach(s => { s.firstChild.dataset.i = ''; });
+    pdfFill(true); pdfAfter();
+  }
+}
+/* ---- modo desplazar ---- */
+function pdfBuildScroll() {
+  const r = PM.root; r.innerHTML = '';
+  const col = document.createElement('div'); col.className = 'lxp-col'; r.appendChild(col); PM.col = col; PM.ph = [];
+  for (let i = 0; i < PM.n; i++) { const d = document.createElement('div'); d.className = 'lxp-ph'; d.dataset.i = i; d.innerHTML = '<div class="lxp-in"></div>'; col.appendChild(d); PM.ph.push(d); }
+  pdfScLayout();
+}
+const PDF_GAP = 8;
+function pdfScLayout() {
+  const W = pdfVw() * PM.zc;
+  PM.col.style.width = W + 'px';
+  let y = 0; PM.tops = [];
+  for (let i = 0; i < PM.n; i++) {
+    const s = pdfSz(i), h = Math.round(W * s[1] / s[0]);
+    const ph = PM.ph[i]; ph.style.height = h + 'px'; ph._h = h; PM.tops.push(y); y += h + PDF_GAP;
+    const inn = ph.firstChild; inn.style.width = W + 'px'; inn.style.height = h + 'px';
+    const tl = inn.querySelector('.textLayer'); if (tl) { const sc = W / s[0]; tl.style.setProperty('--scale-factor', sc); tl.style.setProperty('--total-scale-factor', sc); }
+  }
+  PM.totH = y;
+}
+function pdfScVisible() {
+  const w = wrapEl, t = w.scrollTop, b = t + w.clientHeight;
+  let lo = 0, hi = PM.n - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (PM.tops[mid] <= t) lo = mid; else hi = mid - 1; }
+  let a = lo, z = lo; while (z + 1 < PM.n && PM.tops[z + 1] < b) z++;
+  return [a, z];
+}
+function pdfScPaint() {
+  if (!PM || P.mode !== 'scroll' || !PM.tops) return;
+  const [a, z] = pdfScVisible(), W = pdfVw() * PM.zc;
+  for (let i = Math.max(0, a - 1); i <= Math.min(PM.n - 1, z + 1); i++) {
+    const inn = PM.ph[i].firstChild;
+    if (inn._want !== W || inn.dataset.i !== String(i)) { inn._want = W; pdfDraw(inn, i, W).then(() => { if (PM) pdfScFix(i); }).catch(() => {}); }
+  }
+  /* lo lejano se suelta (el lienzo ocupa memoria) */
+  PM.ph.forEach((ph, i) => { if ((i < a - 5 || i > z + 5) && ph.firstChild.firstChild) { const inn = ph.firstChild; inn._tk = (inn._tk || 0) + 1; inn.innerHTML = ''; inn._want = 0; inn._css = 0; } });
+}
+/* una página de otro tamaño que la primera: se corrige su alto y se compensa el desplazamiento */
+function pdfScFix(i) {
+  if (!PM || !PM.tops) return;
+  const W = pdfVw() * PM.zc, s = pdfSz(i), h = Math.round(W * s[1] / s[0]), ph = PM.ph[i];
+  if (h === ph._h) return;
+  const dh = h - ph._h, above = PM.tops[i] + ph._h <= wrapEl.scrollTop + 1;
+  const keep = wrapEl.scrollTop;
+  pdfScLayout();
+  if (above) wrapEl.scrollTop = keep + dh;
+}
+function pdfScPos() {
+  const w = wrapEl, t = w.scrollTop + Math.min(40, w.clientHeight * 0.1);
+  let lo = 0, hi = PM.n - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (PM.tops[mid] <= t) lo = mid; else hi = mid - 1; }
+  return { i: lo, p: pdfCl((t - PM.tops[lo]) / Math.max(1, PM.ph[lo]._h), 0, 0.9999) };
+}
+function pdfScTo(i, p) {
+  PM.pg = pdfCl(i, 0, PM.n - 1);
+  wrapEl.scrollTop = PM.tops[PM.pg] + (p || 0) * PM.ph[PM.pg]._h;
+  pdfScPaint(); pdfAfter();
+}
+function pdfScScroll() {
+  if (!PM || P.mode !== 'scroll') return;
+  if (PM.raf) return;
+  hideUi();
+  PM.raf = requestAnimationFrame(() => {
+    PM.raf = 0; if (!PM) return;
+    const pos = pdfScPos(); PM.pg = pos.i; PM.fr = pos.p;
+    pdfScPaint(); pdfAfter(true);
+    if (wrapEl.scrollTop + wrapEl.clientHeight >= PM.totH - 4) askFinish();
+  });
+}
+
+/* ---- progreso, posición y marcadores ---- */
+const pdfPos = () => PM.pg + (P.mode === 'scroll' ? (PM.fr || 0) : 0);
+const pdfF = () => (PM.n > 1 ? pdfCl(pdfPos() / (PM.n - 1), 0, 1) : 1);
+function pdfProgress(f) {
+  if (!PM) return;
+  const n = PM.n, ff = f == null ? pdfF() : f, pos = ff * Math.max(1, n - 1), cur = pdfCl(Math.round(pos) + 1, 1, n);
+  pgEl.textContent = T('pageOf', f == null ? PM.pg + 1 : cur, n);
+  pctEl.textContent = Math.round(ff * 100) + '%';
+  if (!trkW) trkW = trkEl.clientWidth;
+  dotEl.style.transform = `translate3d(${(ff * (trkW || 0)).toFixed(1)}px,0,0)`;
+  pdfSegPaint(ff);
+}
+/* tramos de la barra: un tramo por cada entrada de primer nivel del índice (si el PDF no trae índice, uno solo) */
+function pdfSegPaint(f) {
+  const st = PM.segStart || [0], n = PM.n;
+  if (PM.segDone !== st) {
+    PM.segDone = st;
+    segsEl.style.setProperty('--lx-sgap', (st.length > 40 ? 1 : 2) + 'px');
+    segsEl.innerHTML = st.map((a, i) => {
+      const z = i + 1 < st.length ? st[i + 1] : n;
+      return `<i style="left:${(a / n * 100).toFixed(3)}%;width:calc(${((z - a) / n * 100).toFixed(3)}% - var(--lx-sgap))"></i>`;
+    }).join('');
+    PM.segNodes = [...segsEl.children];
+  }
+  const pos = pdfPos();
+  PM.segNodes.forEach((nd, i) => {
+    const a = st[i], z = i + 1 < st.length ? st[i + 1] : n;
+    if (pos + 1 > z) { if (nd.className !== 'done') { nd.className = 'done'; nd.style.removeProperty('--p'); } }
+    else if (pos >= a) { nd.className = 'part'; nd.style.setProperty('--p', ((pos + 1 - a) / Math.max(1, z - a) * 100).toFixed(1) + '%'); }
+    else if (nd.className) { nd.className = ''; nd.style.removeProperty('--p'); }
+  });
+}
+function pdfWritePos() {
+  const b = curBook(); if (!b || !PM) return;
+  b.pos = { i: PM.pg, p: +(P.mode === 'scroll' ? (PM.fr || 0) : 0).toFixed(4), sp: 1 };
+  try { save(); } catch (e) {}
+}
+const pdfMarksHere = () => { const b = curBook(); return b && b.marks ? b.marks.filter(m => m.pdf && m.i === PM.pg) : []; };
+function pdfBmPaint() {
+  if (!PM) return;
+  const on = pdfMarksHere().length > 0;
+  if (on === lastBm) return;
+  lastBm = on; bmEl.classList.toggle('on', on); ribEl.hidden = !on;
+}
+function pdfToggleBm() {
+  const b = curBook(); if (!b || !PM) return;
+  const here = pdfMarksHere();
+  if (here.length) { b.marks = b.marks.filter(m => !here.includes(m)); if (!b.marks.length) delete b.marks; toast(T('bmDel')); }
+  else { (b.marks = b.marks || []).push({ id: 'm' + Date.now().toString(36), i: PM.pg, sp: 1, p: 0, tx: T('pdfPage', PM.pg + 1), ts: Date.now(), pdf: 1 }); toast(T('bmAdd')); }
+  try { save(); } catch (e) {}
+  lastBm = null; pdfBmPaint();
+}
+/* se llama tras cualquier cambio de página: contador, marcador, tiempo de lectura y guardado */
+function pdfAfter(scrolling) {
+  if (!PM) return;
+  si = PM.pg;
+  try { rtMark(); } catch (e) {}
+  pdfProgress(); pdfBmPaint();
+  clearTimeout(posT); posT = setTimeout(pdfWritePos, 1200);
+  if (!scrolling) { const s = getSelection(); if (s && !s.isCollapsed) s.removeAllRanges(); }
+}
+function pdfGoPage(i, p) {
+  if (!PM) return;
+  i = pdfCl(Math.round(i), 0, PM.n - 1);
+  hideDock(); ttsStopSafe();
+  if (P.mode === 'scroll') { pdfScTo(i, p || 0); return; }
+  if (i === PM.pg) return;
+  pdfSettleTo(i, i - PM.pg);
+}
+/* ---- ajustes que dependen del modo (se llama al cambiar tema, modo, ajuste…) ---- */
+function pdfApply() {
+  if (!PM) return;
+  const r = PM.root;
+  r.dataset.t = P.theme; r.dataset.inv = P.pinv === 'off' ? '0' : '1';
+}
+function pdfRelayout(keep) {
+  if (!PM) return;
+  const w = wrapEl, scroll = P.mode === 'scroll';
+  const pos = keep ? (PM.pg + (PM.fr || 0)) : PM.pg;
+  PM.fillTk = (PM.fillTk || 0) + 1;
+  w.classList.toggle('lx-scrollmode', scroll);
+  w.style.overflowX = scroll && PM.zc > 1.01 ? 'auto' : '';
+  w.style.touchAction = scroll ? 'pan-x pan-y' : '';
+  w.scrollTop = 0; w.scrollLeft = 0;
+  PM.z = 1; PM.tx = 0; PM.ty = 0; PM.hlq = PM.hlq || '';
+  if (scroll) { pdfBuildScroll(); const i = Math.floor(pos); pdfScTo(i, pos - i); }
+  else { pdfBuildPage(); pdfFill(true); pdfAfter(); }
+  pdfApply();
+}
+function pdfResize() {
+  if (!PM) return;
+  if (P.mode === 'scroll') { const f = pdfScPos(); pdfScLayout(); PM.ph.forEach(ph => { ph.firstChild._want = 0; }); pdfScTo(f.i, f.p); }
+  else pdfFill(true);
+}
+/* ---- gestos: pasar página, desplazar, zoom con dos dedos, doble toque, brillo por el borde izquierdo ---- */
+function pdfWire() {
+  const w = wrapEl; let g = null, tapT = 0, lastTap = 0, lastTapXY = null, tapDone = -1e9;
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  const mid = t => { const r = w.getBoundingClientRect(); return [(t[0].clientX + t[1].clientX) / 2 - r.left, (t[0].clientY + t[1].clientY) / 2 - r.top]; };
+  const curIn = () => PM.slots[1].firstChild;
+  const sizeNow = () => { const s = pdfSz(PM.pg), sc = pdfFit(PM.pg) * PM.z; return [s[0] * sc, s[1] * sc]; };
+  const applyPan = () => { const inn = curIn(), [cw, ch] = sizeNow(), W = pdfVw(), H = pdfVh();
+    PM.tx = cw <= W ? (W - cw) / 2 : pdfCl(PM.tx, W - cw, 0); PM.ty = ch <= H ? (H - ch) / 2 : pdfCl(PM.ty, H - ch, 0);
+    inn.style.left = PM.tx + 'px'; inn.style.top = PM.ty + 'px'; };
+  const zoomTo = (z, cx, cy) => {
+    z = pdfCl(z, 1, 5);
+    const [cw0] = sizeNow(), s0 = PM.z, x0 = (cx - PM.tx) / (cw0 || 1), y0 = (cy - PM.ty) / (sizeNow()[1] || 1);
+    PM.z = z; const [cw, ch] = sizeNow(), inn = curIn();
+    inn.style.width = cw + 'px'; inn.style.height = ch + 'px';
+    PM.tx = cx - x0 * cw; PM.ty = cy - y0 * ch; applyPan();
+    const tl = inn.querySelector('.textLayer'); if (tl) { const sc = pdfFit(PM.pg) * z; tl.style.setProperty('--scale-factor', sc); tl.style.setProperty('--total-scale-factor', sc); }
+    return s0;
+  };
+  const zoomCommit = () => {
+    if (!PM || P.mode === 'scroll') return;
+    clearTimeout(PM.zT);
+    PM.zT = setTimeout(() => { if (!PM) return; if (PM.z < 1.03) { PM.z = 1; PM.tx = 0; PM.ty = 0; } const inn = curIn(); const cw = pdfPlace(PM.slots[1], PM.pg, PM.z); pdfDraw(inn, PM.pg, cw); }, 180);
+  };
+  const turn = (d, dx) => {   /* completa (o cancela) un arrastre: d = +1 siguiente, -1 anterior, 0 vuelve */
+    const n = PM.pg + d;
+    if (!d || n < 0 || n >= PM.n) { PM.trk.style.transition = 'transform .18s ease'; PM.trk.style.transform = 'translate3d(0,0,0)'; if (d > 0 && n >= PM.n) askFinish(); return; }
+    PM.busy = true; hideDock(); ttsStopSafe();
+    PM.trk.style.transition = 'transform .2s cubic-bezier(.4,0,.2,1)'; PM.trk.style.transform = `translate3d(${-d * 100}%,0,0)`;
+    let done = false; const fin = () => { if (done) return; done = true; PM.trk.removeEventListener('transitionend', fin); PM.busy = false; if (PM) pdfSettle(n); };
+    PM.trk.addEventListener('transitionend', fin); setTimeout(fin, 300);
+  };
+  const tapAt = (cx, cy, tg) => {
+    if (hasSel()) return;
+    if (performance.now() - openedAt < 500) return;
+    if (menuEl.classList.contains('on')) { hideMenu(); return; }
+    hideDock();
+    const r = w.getBoundingClientRect(), x = (cx - r.left) / r.width, y = cy - r.top;
+    if (P.mode === 'scroll') { toggleUi(); return; }
+    if (x < 0.3) { pdfGo(-1); return; }
+    if (x > 0.7) { pdfGo(1); return; }
+    /* centro: un toque saca las barras; dos toques seguidos hacen zoom (el primero espera un instante) */
+    const now = performance.now();
+    if (lastTap && now - lastTap < 300 && lastTapXY && Math.hypot(cx - lastTapXY[0], cy - lastTapXY[1]) < 40) {
+      clearTimeout(tapT); lastTap = 0; hideUi();
+      if (PM.z > 1.05) { zoomTo(1, cx - r.left, y); PM.z = 1; PM.tx = 0; PM.ty = 0; pdfPlace(PM.slots[1], PM.pg, 1); }
+      else zoomTo(2.5, cx - r.left, y);
+      zoomCommit(); return;
+    }
+    lastTap = now; lastTapXY = [cx, cy];
+    clearTimeout(tapT); tapT = setTimeout(() => { lastTap = 0; if (PM) toggleUi(); }, 260);
+  };
+  w.addEventListener('touchstart', e => {
+    if (!PM) return;
+    if (e.touches.length === 2) {
+      const [cx, cy] = mid(e.touches);
+      g = { pinch: true, d0: dist(e.touches), z0: P.mode === 'scroll' ? PM.zc : PM.z, cx, cy, r: 1 };
+      if (P.mode === 'scroll') { PM.col.style.transformOrigin = `${cx + w.scrollLeft}px ${cy + w.scrollTop}px`; PM.pinchOrg = [w.scrollLeft + cx, w.scrollTop + cy]; }
+      hideUi(); return;
+    }
+    if (e.touches.length !== 1) { g = null; return; }
+    const t = e.touches[0], r = w.getBoundingClientRect();
+    g = { x0: t.clientX, y0: t.clientY, t0: performance.now(), lx: t.clientX, lt: performance.now(), vx: 0, mode: null, sel: hasSel(), left: t.clientX - r.left < r.width * 0.22, tx0: PM.tx, ty0: PM.ty, bz: null, menu: menuEl.classList.contains('on') };
+  }, { passive: true });
+  w.addEventListener('touchmove', e => {
+    if (!PM || !g) return;
+    if (g.pinch) {
+      if (e.touches.length !== 2) return;
+      const r = dist(e.touches) / Math.max(1, g.d0), [cx, cy] = mid(e.touches);
+      if (P.mode === 'scroll') { const nz = pdfCl(g.z0 * r, 1, 3); g.r = nz / g.z0; PM.col.style.transform = `scale(${g.r})`; }
+      else { zoomTo(g.z0 * r, cx, cy); g.last = performance.now(); }
+      return;
+    }
+    if (g.menu || e.touches.length !== 1) return;
+    const t = e.touches[0], dx = t.clientX - g.x0, dy = t.clientY - g.y0, now = performance.now();
+    g.vx = (t.clientX - g.lx) / Math.max(1, now - g.lt) * 0.6 + g.vx * 0.4; g.lx = t.clientX; g.lt = now;
+    if (g.sel || hasSel()) { g.sel = true; return; }
+    /* brillo: deslizar arriba/abajo por el borde izquierdo */
+    if (P.mode !== 'scroll' && !g.mode && g.left && Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx) * 1.5) { g.bz = { v0: brightNow(), y0: t.clientY }; hideUi(); g.mode = 'bright'; }
+    if (g.mode === 'bright') { setBright(Math.max(0.02, Math.min(1, g.bz.v0 - (t.clientY - g.bz.y0) / (w.clientHeight * 0.8))), true); return; }
+    if (P.mode === 'scroll') { if (!g.mode && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) g.mode = 'move'; return; }
+    if (PM.busy) return;
+    if (!g.mode) {
+      if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+      const [cw, ch] = sizeNow(), canX = cw > pdfVw() + 1, canY = ch > pdfVh() + 1;
+      if (canX) g.mode = 'pan'; else if (Math.abs(dx) > Math.abs(dy) * 1.2) g.mode = 'turn'; else if (canY) g.mode = 'pan'; else g.mode = 'none';
+      if (g.mode === 'turn') { hideUi(); hideDock(); }
+    }
+    if (g.mode === 'pan') { const [cw] = sizeNow(); PM.tx = g.tx0 + (cw > pdfVw() + 1 ? dx : 0); PM.ty = g.ty0 + dy; applyPan(); hideUi(); }
+    else if (g.mode === 'turn' && P.anim !== 'none') {
+      const d = dx < 0 ? 1 : -1, n = PM.pg + d, edge = n < 0 || n >= PM.n;
+      PM.trk.style.transition = 'none'; PM.trk.style.transform = `translate3d(${(edge ? dx * 0.3 : dx).toFixed(1)}px,0,0)`;
+    }
+  }, { passive: true });
+  const finish = (e, cancel) => {
+    if (!PM) return;
+    const gg = g; 
+    if (gg && gg.pinch) {
+      if (e.touches && e.touches.length === 1) { g = { x0: e.touches[0].clientX, y0: e.touches[0].clientY, t0: performance.now(), lx: e.touches[0].clientX, lt: performance.now(), vx: 0, mode: 'move', sel: true, tx0: PM.tx, ty0: PM.ty, menu: false }; }
+      else g = null;
+      if (P.mode === 'scroll') {
+        const r = gg.r || 1, nz = pdfCl(gg.z0 * r, 1, 3), [fx, fy] = PM.pinchOrg || [0, 0];
+        const cxv = gg.cx, cyv = gg.cy;
+        PM.col.style.transform = ''; PM.col.style.transformOrigin = '';
+        if (Math.abs(nz - PM.zc) > 0.02) {
+          const k = nz / PM.zc; PM.zc = nz < 1.04 ? 1 : nz;
+          w.style.overflowX = PM.zc > 1.01 ? 'auto' : '';
+          pdfScLayout(); PM.ph.forEach(ph => { ph.firstChild._want = 0; });
+          w.scrollLeft = PM.zc > 1.01 ? fx * k - cxv : 0; w.scrollTop = fy * k - cyv;
+          pdfScPaint(); pdfAfter(true);
+        }
+      } else zoomCommit();
+      return;
+    }
+    if (!gg) return;
+    g = null;
+    if (gg.menu) { hideMenu(); tapDone = performance.now(); return; }
+    if (gg.mode === 'bright') { savePrefs(); return; }
+    const t = e.changedTouches && e.changedTouches[0]; if (!t) return;
+    const dx = t.clientX - gg.x0, dy = t.clientY - gg.y0;
+    if (gg.mode === 'turn' && !cancel) {
+      const d = dx < 0 ? 1 : -1;
+      if (P.anim === 'none') { if (Math.abs(dx) > 40) pdfGo(d); return; }
+      const fast = Math.abs(gg.vx) > 0.22 && Math.abs(dx) > 8 && (gg.vx < 0) === (d > 0);
+      turn(Math.abs(dx) > Math.min(pdfVw() * 0.1, 56) || fast ? d : 0, dx); return;
+    }
+    if (gg.mode === 'turn' && cancel) { turn(0, 0); return; }
+    if (gg.mode) return;
+    if (gg.sel) { tapDone = performance.now(); return; }
+    if (!cancel && Math.abs(dx) < 12 && Math.abs(dy) < 12 && performance.now() - gg.t0 < 450) {
+      if (e.target.closest && e.target.closest('[data-x]')) return;
+      tapDone = performance.now(); tapAt(t.clientX, t.clientY, e.target);
+    }
+  };
+  w.addEventListener('touchend', e => finish(e, false), { passive: true });
+  w.addEventListener('touchcancel', e => finish(e, true), { passive: true });
+  /* con ratón (pruebas en el ordenador): clic en los lados pasa página */
+  w.addEventListener('click', e => {
+    if (!PM || performance.now() - tapDone < 700 || e.pointerType === 'touch') return;
+    if (e.target.closest && e.target.closest('[data-x]')) return;
+    tapAt(e.clientX, e.clientY, e.target);
+  });
+  w.addEventListener('scroll', () => { if (PM) pdfScScroll(); }, { passive: true });
+  /* barra de abajo: arrastrar el punto para saltar de página */
+  let tp = null, dr = null;
+  const at = e => { const r = trkEl.getBoundingClientRect(); return pdfCl((e.clientX - r.left) / Math.max(1, r.width), 0, 1); };
+  const mv = f => { dr.f = f; pdfProgress(f); };
+  const grab = e => { if (!tp) return; clearTimeout(tp.tm); tp = null; dr = { f: 0 }; mv(at(e)); };
+  trkEl.addEventListener('pointerdown', e => {
+    if (!PM || !el.classList.contains('ui')) return;
+    trkW = trkEl.clientWidth || trkW;
+    try { trkEl.setPointerCapture(e.pointerId); } catch (x) {}
+    tp = { x: e.clientX, e, tm: setTimeout(() => { if (tp) grab(tp.e); }, 230) }; e.preventDefault();
+  });
+  trkEl.addEventListener('pointermove', e => { if (!PM) return; if (tp) { tp.e = e; if (Math.abs(e.clientX - tp.x) > 8) grab(e); return; } if (dr) mv(at(e)); });
+  const end = e => {
+    if (!PM) return;
+    if (tp) { clearTimeout(tp.tm); tp = null; return; }
+    if (!dr) return;
+    const f = dr.f; dr = null;
+    if (e.type === 'pointercancel') { pdfProgress(); return; }
+    pdfGoPage(f * Math.max(1, PM.n - 1), 0); pdfProgress();
+  };
+  trkEl.addEventListener('pointerup', end); trkEl.addEventListener('pointercancel', end);
+}
+/* texto seleccionado en la página: barra con diccionario, traducir y copiar */
+function pdfSelection() {
+  if (!PM) return;
+  const s = getSelection(), txt = s && !s.isCollapsed ? s.toString().replace(/\s+/g, ' ').trim() : '';
+  const inside = !!(s && s.anchorNode && s.anchorNode.parentElement && s.anchorNode.parentElement.closest('.textLayer'));
+  if (txt && inside) {
+    selInfo = { q: txt, raw: txt, k: -1, s: 0, e: 0 };
+    const one = !/\s/.test(txt);
+    dock(`${one ? `<button type="button" class="lx-dbtn" data-x="dict">${esc(T('dict'))}</button>` : ''}
+      <button type="button" class="lx-dbtn" data-x="tr">${esc(T('tr'))}</button>
+      <button type="button" class="lx-dbtn" data-x="copy">${esc(T('copy'))}</button>`);
+  } else if (selInfo && !txt) { selInfo = null; if (dockEl.classList.contains('on') && !tts) dockEl.classList.remove('on'); }
+}
+
+/* ---- ajustes del PDF: solo salen los que valen para un PDF ---- */
+function pdfSetPanel() {
+  const seg = (name, opts, val) => `<div class="lx-seg">${opts.map(([v, lb]) =>
+    `<button type="button" data-set="${name}" data-v="${v}" aria-pressed="${String(val) === String(v)}">${esc(lb)}</button>`).join('')}</div>`;
+  const pg = P.mode !== 'scroll';
+  panel(`<div class="lx-phead"><button type="button" class="lx-ico" data-x="pclose">${I.back}</button><b>${esc(t('lxAa'))}</b></div>
+    <div class="lx-set">
+      <div class="lx-row"><span>${esc(T('schT'))}</span>${seg('sch',[['off',T('schOff')],['sys',T('schSys')],['time',T('schTime')]],P.sch)}</div>
+      <div id="lxSchBox"${P.sch === 'off' ? ' hidden' : ''}>
+        <div class="lx-row" id="lxSchTm"${P.sch === 'time' ? '' : ' hidden'}><span>${esc(T('schFrom'))}</span><div class="lx-tm"><input type="time" id="lxSchA" value="${esc(P.schA)}"><i>→</i><input type="time" id="lxSchB" value="${esc(P.schB)}"></div></div>
+        <div class="lx-row"><span>${esc(T('schDayT'))}</span><div class="lx-th">
+          ${[['light','#fdfcfa','#22202b'],['sepia','#f3e9d6','#3b3222']].map(([v,bg,fg])=>`<button type="button" data-set="schDay" data-v="${v}" aria-pressed="${(P.schDay||'light')===v}" style="background:${bg};color:${fg}">Aa</button>`).join('')}
+        </div></div>
+        <div class="lx-row"><span>${esc(T('schNight'))}</span><div class="lx-th">
+          ${[['dark','#20202a','#ddd9e4'],['amoled','#000','#cfcbd6'],['sepia','#f3e9d6','#3b3222']].map(([v,bg,fg])=>`<button type="button" data-set="schTh" data-v="${v}" aria-pressed="${P.schTh===v}" style="background:${bg};color:${fg}">Aa</button>`).join('')}
+        </div></div>
+        <div class="lx-row"><span>${esc(T('schBr'))}</span>${rng('lxSchBr','lxSchBrV',0,100,5,`${P.schBr}`,`${P.schBr > 0 ? P.schBr + '%' : esc(T('schNoBr'))}`)}</div>
+        <p class="lx-note" style="margin:2px 0 6px">${esc(T('schHint'))}</p>
+      </div>
+      <div class="lx-row"><span>${esc(t('lxTheme'))}</span><div class="lx-th">
+        ${[['light','#fdfcfa','#22202b'],['sepia','#f3e9d6','#3b3222'],['dark','#20202a','#ddd9e4'],['amoled','#000','#cfcbd6']].map(([v,bg,fg])=>`<button type="button" data-set="theme" data-v="${v}" aria-pressed="${P.theme===v}" style="background:${bg};color:${fg}">Aa</button>`).join('')}
+      </div></div>
+      <div class="lx-row"><span>${esc(T('pdfInv'))}</span>${seg('pinv',[['on',T('pdfOn')],['off',T('pdfOff')]],P.pinv === 'off' ? 'off' : 'on')}</div>
+      <p class="lx-note" style="margin:-2px 0 6px">${esc(T('pdfInvHint'))}</p>
+      <div class="lx-row"><span>${esc(T('bright'))}</span>${rng('lxBrR','lxBrV',2,100,1,`${Math.round((P.bright != null ? P.bright : (curBright != null ? curBright : 0.5)) * 100)}`,`${P.bright == null ? esc(T('brAuto')) : Math.round(P.bright * 100) + '%'}`)}</div>
+      <div class="lx-row"><span>${esc(T('lxSbar'))}</span>${seg('sbar',[['hide',T('sbHide')],['show',T('sbShow')]],P.sbar)}</div>
+      <div class="lx-row"><span>${esc(T('lxMode'))}</span>${seg('mode',[['page',T('lxModePage')],['scroll',T('lxModeScroll')]],P.mode)}</div>
+      <div class="lx-row" id="lxFitRow"${pg ? '' : ' hidden'}><span>${esc(T('pdfFit'))}</span>${seg('pfit',[['page',T('pdfFitPage')],['width',T('pdfFitWidth')]],P.pfit === 'width' ? 'width' : 'page')}</div>
+      <div class="lx-row" id="lxAnimRow"${pg ? '' : ' hidden'}><span>${esc(t('lxAnim'))}</span>${seg('anim',[['slide',t('lxAnimSlide')],['none',t('lxAnimNone')]],P.anim === 'none' ? 'none' : 'slide')}</div>
+      <p class="lx-note" style="margin:2px 0 6px">${esc(T('pdfZoomHint'))}</p>
+    </div>`);
+  const sa = $('#lxSchA', el), sb = $('#lxSchB', el), sbr = $('#lxSchBr', el);
+  [[sa, 'schA'], [sb, 'schB']].forEach(([inp, k]) => inp && inp.addEventListener('change', () => { if (/^\d{1,2}:\d{2}$/.test(inp.value)) { P[k] = inp.value; savePrefs(); schTick(true); } }));
+  if (sbr) {
+    sbr.addEventListener('input', () => { P.schBr = +sbr.value; $('#lxSchBrV', el).textContent = P.schBr > 0 ? P.schBr + '%' : T('schNoBr'); });
+    sbr.addEventListener('change', () => { savePrefs(); if (P.schS === 'night') schTick(true); });
+  }
+  const br = $('#lxBrR', el);
+  if (br) { br.addEventListener('input', () => { setBright(br.value / 100); $('#lxBrV', el).textContent = br.value + '%'; }); br.addEventListener('change', savePrefs); }
+}
+function pdfSetClick(s) {
+  const k = s.dataset.set, v = s.dataset.v, chg = P[k] !== v;
+  P[k] = v; savePrefs();
+  s.parentElement.querySelectorAll('[data-set]').forEach(b2 => b2.setAttribute('aria-pressed', String(b2.dataset.v === v)));
+  if (k === 'mode') {
+    const f = PM.pg + (PM.fr || 0); PM.fr = 0; PM.pg = pdfCl(Math.round(f), 0, PM.n - 1);   /* redondeo: es el mismo que usa el contador ("34 de 40"), así no cae en la página anterior */
+    const ar = $('#lxAnimRow', el), fr = $('#lxFitRow', el); if (ar) ar.hidden = P.mode !== 'page'; if (fr) fr.hidden = P.mode !== 'page';
+    applyPrefs(); pdfRelayout(false); return;
+  }
+  if (k === 'pfit' && chg) { PM.z = 1; PM.tx = 0; PM.ty = 0; pdfFill(true); return; }
+  if (k === 'theme' && chg && P.fg) P.fg = '';
+  applyPrefs();
+  if (k === 'sbar') { sbHide = null; sbSync(); }
+  if (k === 'sch') { const bx = $('#lxSchBox', el); if (bx) bx.hidden = P.sch === 'off'; const tm = $('#lxSchTm', el); if (tm) tm.hidden = P.sch !== 'time'; schTick(true); }
+  if (k === 'schTh' || k === 'schDay') schTick(true);
+}
+/* ---- índice, marcadores e "ir a la página" ---- */
+async function pdfLoadToc() {
+  const m = PM;
+  try {
+    const out = await m.doc.getOutline();
+    if (PM !== m) return;
+    const flat = [];
+    (function walk(list, d) { (list || []).forEach(it => { if (flat.length > 1500) return; flat.push({ title: String(it.title || '').replace(/\s+/g, ' ').trim() || '…', d: Math.min(d, 3), dest: it.dest, pg: null }); walk(it.items, d + 1); }); })(out, 0);
+    m.toc = flat;
+    /* se averigua la página de cada entrada poco a poco (sin bloquear la lectura) */
+    for (let k = 0; k < flat.length; k++) {
+      if (PM !== m) return;
+      if (flat[k].pg == null) { try { flat[k].pg = await pdfDestPage(flat[k].dest); } catch (e) { flat[k].pg = -1; } }
+      if (k % 25 === 24) await new Promise(r => setTimeout(r, 0));
+      if (k === 60 || k === flat.length - 1) pdfTocSegs();
+    }
+    pdfTocSegs();
+  } catch (e) { if (PM === m) m.toc = []; }
+}
+function pdfTocSegs() {
+  const m = PM; if (!m || !m.toc) return;
+  const d0 = Math.min(...m.toc.map(x => x.d)), top = m.toc.filter(x => x.d === d0 && x.pg >= 0).map(x => x.pg);
+  let st = [...new Set(top)].sort((a, z) => a - z);
+  if (!st.length || st[0] > 0) st.unshift(0);
+  if (st.length > 60) { const k = Math.ceil(st.length / 60); st = st.filter((_, i) => i % k === 0); }
+  m.segStart = st; pdfProgress();
+}
+async function pdfDestPage(dest) {
+  const doc = PM.doc;
+  let d = dest; if (typeof d === 'string') d = await doc.getDestination(d);
+  if (!Array.isArray(d) || !d.length) return -1;
+  const r = d[0];
+  if (r && typeof r === 'object') return await doc.getPageIndex(r);
+  return Number.isInteger(r) ? r : -1;
+}
+let pdfTab = 'ch';
+function pdfTocPanel(tab) {
+  pdfTab = tab || pdfTab;
+  const b = curBook(), marks = ((b && b.marks) || []).filter(m => m.pdf).sort((a, z) => a.i - z.i);
+  let body;
+  if (pdfTab === 'ch') {
+    const tc = PM.toc;
+    const cur = tc ? tc.reduce((c, x, k) => (x.pg >= 0 && x.pg <= PM.pg ? k : c), -1) : -1;
+    body = `<div class="lx-sbox"><input id="lxPgIn" type="number" inputmode="numeric" min="1" max="${PM.n}" placeholder="${esc(T('pdfGoPh', PM.n))}"></div>`
+      + (tc == null ? `<p class="lx-note">${esc(t('lxSearching'))}</p>`
+        : tc.length ? tc.map((x, k) => `<div class="lx-irow lx-lv${x.d}"><button type="button" class="lx-item lx-tl ${k === cur ? 'cur' : ''}" data-pgk="${k}"><span class="lx-tlt">${esc(x.title)}</span>${x.pg >= 0 ? `<span class="lx-tpg">${x.pg + 1}</span>` : ''}</button></div>`).join('')
+        : `<p class="lx-note">${esc(T('pdfNoToc'))}</p>`);
+  } else {
+    body = marks.length ? marks.map(m => `<div class="lx-irow"><button type="button" class="lx-item" data-pgi="${m.i}">${esc(T('pdfPage', m.i + 1))}<small>${esc(when(m.ts))}</small></button><button type="button" class="lx-ico" data-pdel="${m.id}" aria-label="${esc(T('del'))}">${I.x}</button></div>`).join('')
+      : `<p class="lx-note">${esc(T('noMarks'))}</p>`;
+  }
+  const tab2 = (k, lb, n) => `<button type="button" data-ptab="${k}" aria-pressed="${pdfTab === k}">${esc(lb)}${n ? ` <small>${n}</small>` : ''}</button>`;
+  panel(`<div class="lx-phead"><button type="button" class="lx-ico" data-x="pclose">${I.back}</button><b>${esc(t('lxToc'))}</b></div>
+    <div class="lx-tabs">${tab2('ch', T('pdfTabToc'))}${tab2('bm', T('tabMarks'), marks.length)}</div>
+    <div class="lx-plist">${body}</div>`);
+  if (pdfTab === 'ch') {
+    const c = panelEl.querySelector('.lx-item.cur'), l = panelEl.querySelector('.lx-plist');
+    if (c && l) { const cr = c.getBoundingClientRect(), lr = l.getBoundingClientRect(); l.scrollTop += cr.top - lr.top - (l.clientHeight - cr.height) / 2; }
+    const inp = $('#lxPgIn', el);
+    if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const n = parseInt(inp.value, 10); if (n >= 1) { uiWas = false; closePanel(); pdfGoPage(Math.min(n, PM.n) - 1, 0); } }   /* pasado de rango: va a la última */ });
+  }
+}
+/* ---- buscar en el texto del PDF (no sirve en PDFs escaneados: no traen texto) ---- */
+async function pdfPageText(i) {
+  const m = PM;
+  if (m.text.has(i)) return m.text.get(i);
+  const p = await pdfPage(i), c = await p.getTextContent();
+  let s = ''; c.items.forEach(it => { s += (it.str || '') + (it.hasEOL ? ' ' : ' '); });
+  s = s.replace(/\s+/g, ' ').trim();
+  if (PM === m) { m.text.set(i, s); if (m.text.size > 400) m.text.delete(m.text.keys().next().value); }
+  return s;
+}
+function pdfFindPanel() {
+  panel(`<div class="lx-phead"><button type="button" class="lx-ico" data-x="pclose">${I.back}</button><b>${esc(t('lxFind'))}</b></div>
+    <div class="lx-sbox"><input id="lxQ" type="search" autocomplete="off" placeholder="${esc(t('lxFindPh'))}"></div>
+    <div class="lx-plist" id="lxR"><p class="lx-note">${esc(t('lxFindHint'))}</p></div>`);
+  panelKind = 'find';
+  const q = $('#lxQ', el);
+  if (PM.lastQ) q.value = PM.lastQ;
+  q.focus();
+  let tm = null;
+  q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => pdfSearch(q.value.trim()), 350); });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(tm); pdfSearch(q.value.trim()); } });
+}
+async function pdfSearch(q) {
+  const box = $('#lxR', el), m = PM; if (!box || !m) return;
+  const tok = m.sTok = (m.sTok || 0) + 1;
+  m.lastQ = q;
+  if (q.length < 2) { box.innerHTML = `<p class="lx-note">${esc(t('lxFindHint'))}</p>`; return; }
+  box.innerHTML = `<p class="lx-note">${esc(t('lxSearching'))}</p>`;
+  const nq = norm(q); let html = '', found = 0, any = false;
+  for (let i = 0; i < m.n; i++) {
+    if (PM !== m || m.sTok !== tok || !el.classList.contains('on')) return;
+    let tx = ''; try { tx = await pdfPageText(i); } catch (e) { continue; }
+    const nt = norm(tx); let at = nt.indexOf(nq), hits = 0;
+    /* norm() puede cambiar el largo del texto: el trozo mostrado se toma por posición aproximada */
+    while (at >= 0 && hits < 3 && found < 300) {
+      const ratio = tx.length / Math.max(1, nt.length), a = Math.max(0, Math.round(at * ratio) - 28), z = Math.min(tx.length, Math.round((at + nq.length) * ratio) + 48);
+      const sn = (a > 0 ? '…' : '') + tx.slice(a, z) + (z < tx.length ? '…' : '');
+      html += `<button type="button" class="lx-item" data-pgi="${i}" data-hq="${esc(q)}">${esc(sn)}<small>${esc(T('pdfPage', i + 1))}</small></button>`;
+      found++; hits++; any = true; at = nt.indexOf(nq, at + nq.length);
+    }
+    if (found >= 300) break;
+    if (i % 5 === 4 || i === m.n - 1) { const bx = $('#lxR', el); if (bx && m.sTok === tok) bx.innerHTML = html || `<p class="lx-note">${esc(t('lxSearching'))}</p>`; await new Promise(r => setTimeout(r, 0)); }
+  }
+  const bx = $('#lxR', el);
+  if (bx && m.sTok === tok) bx.innerHTML = any ? html : `<p class="lx-note">${esc(T('pdfNoText'))}</p>`;
+}
+/* ---- menú de los tres puntos y "acerca de" ---- */
+function pdfMenu() {
+  const m = menuEl;
+  if (m.classList.contains('on')) return hideMenu();
+  m.innerHTML = [['widget', T('addWidget')], ['mark', 0], ['share', T('share')], ['about', T('about')]]
+    .map(([a, lb]) => a === 'mark' ? `<button type="button" class="lx-mk" data-x="m-mark"><span>${esc(T('markAs'))}</span>${I.chev}</button>` : `<button type="button" data-x="m-${a}">${esc(lb)}</button>`).join('');
+  m.classList.add('on');
+}
+async function pdfAbout() {
+  const b = curBook(), ref = b && b.file;
+  let info = {}; try { info = ((await PM.doc.getMetadata()).info) || {}; } catch (e) {}
+  const fd = s => { const m = /D:(\d{4})(\d{2})?(\d{2})?/.exec(s || ''); return m ? [m[1], m[2], m[3]].filter(Boolean).join('-') : ''; };
+  const rows = [['aTitle', info.Title], ['aAuthor', info.Author], ['aPub', info.Producer || info.Creator], ['aDate', fd(info.CreationDate)], ['aSubj', /unspecified/i.test(info.Subject || '') ? '' : info.Subject], ['aCh', String(PM.n)], ['aFile', ref && ref.name], ['aSize', PM.size ? fsize(PM.size) : '']].filter(r => r[1]);
+  panel(`<div class="lx-phead"><button type="button" class="lx-ico" data-x="pclose">${I.back}</button><b>${esc(T('about'))}</b></div>
+    <div class="lx-plist lx-about">${rows.map(([k, v]) => `<div class="lx-kv"><small>${esc(k === 'aCh' ? T('pdfPages') : T(k))}</small><div>${esc(v)}</div></div>`).join('')}</div>`);
+}
+/* ---- clics: primero lo propio del PDF; lo que no aplica a un PDF se ignora ---- */
+function pdfTapHook(e) {
+  const rb = e.target.closest('[data-rs]'); if (rb) return false;         /* botones de los deslizadores: los resuelve el lector */
+  const s = e.target.closest('[data-set]'); if (s) { pdfSetClick(s); return true; }
+  const tb = e.target.closest('[data-ptab]'); if (tb) { pdfTocPanel(tb.dataset.ptab); return true; }
+  const tk = e.target.closest('[data-pgk]');
+  if (tk) { const it = PM.toc && PM.toc[+tk.dataset.pgk]; if (!it) return true; (async () => { let p = it.pg; if (p == null || p < 0) { try { p = await pdfDestPage(it.dest); } catch (x) { p = -1; } } if (p >= 0) { uiWas = false; closePanel(); pdfGoPage(p, 0); } })(); return true; }
+  const gi = e.target.closest('[data-pgi]');
+  if (gi) { uiWas = false; closePanel(); const i = +gi.dataset.pgi; if (gi.dataset.hq) { PM.hlq = norm(gi.dataset.hq); PM.hlPg = i; } pdfGoPage(i, 0); if (gi.dataset.hq) setTimeout(() => { PM && PM.root.querySelectorAll('.textLayer').forEach(pdfHits); }, 700); return true; }
+  const pd = e.target.closest('[data-pdel]');
+  if (pd) { const b = curBook(); b.marks = (b.marks || []).filter(m => m.id !== pd.dataset.pdel); if (!b.marks.length) delete b.marks; try { save(); } catch (x) {} lastBm = null; pdfBmPaint(); pdfTocPanel('bm'); return true; }
+  const x = e.target.closest('[data-x]'); if (!x) return false;
+  const a = x.dataset.x;
+  if (a !== 'more') hideMenu();
+  if (a.slice(0, 3) === 'mk-') return false;      /* marcar como leído/leyendo: igual que en un epub */
+  switch (a) {
+    case 'toc': pdfTocPanel('ch'); return true;
+    case 'find': pdfFindPanel(); return true;
+    case 'set': pdfSetPanel(); return true;
+    case 'bm': pdfToggleBm(); return true;
+    case 'more': pdfMenu(); return true;
+    case 'prev': pdfGo(-1); return true;
+    case 'next': pdfGo(1); return true;
+    case 'm-about': hideMenu(); pdfAbout(); return true;
+    case 'close': case 'pclose': case 'm-mark': case 'm-widget': case 'm-share': case 'orient': case 'dict': case 'tr': case 'copy': case 'relink':
+    case 'dockx': case 'rdyes': case 'rdno': case 'finyes': case 'finx': case 'wayok': case 'waynext': case 'tpause': return false;
+  }
+  return true;
+}
+/* ---- abrir y cerrar ---- */
+async function pdfOpen(b, p0) {
+  let R;
+  try { R = await pdfOpenDoc(b); } catch (e) { loadErr(e); return; }
+  if (cur !== b.id || !el.classList.contains('on')) { try { R.doc.destroy(); } catch (e) {} return; }
+  PM = { L: R.L, doc: R.doc, n: R.doc.numPages, size: R.size, pg: 0, fr: 0, z: 1, zc: 1, tx: 0, ty: 0, pages: new Map(), sz: [], text: new Map(), toc: null, segStart: [0], def: [595, 842], hlq: '' };
+  bk = null; lastBm = null;
+  try { const p = await pdfPage(0); const v = p.getViewport({ scale: 1 }); PM.def = [v.width, v.height]; } catch (e) { if (!PM) return; }
+  if (!PM) return;
+  moveEl.hidden = true; el.classList.add('lxp-on');
+  const r = document.createElement('div'); r.className = 'lxp'; wrapEl.appendChild(r); PM.root = r;
+  if (!wrapEl._pdfWired) { wrapEl._pdfWired = true; pdfWire(); }
+  applyPrefs();
+  P.pfit = P.pfit === 'width' ? 'width' : 'page';
+  loadEl.hidden = true;
+  const i0 = pdfCl(p0 && typeof p0.i === 'number' ? p0.i : 0, 0, PM.n - 1);
+  PM.pg = i0; PM.fr = p0 && p0.p > 0 && p0.p < 1 ? p0.p : 0;
+  pdfRelayout(true);
+  if (P.mode === 'scroll') pdfScTo(i0, PM.fr);
+  chapEl.textContent = '';
+  openedAt = performance.now(); rtLast = Date.now();
+  startBright();
+  setTimeout(() => askReading(b.id), 1800);
+  pdfLoadToc();
+}
+function pdfDrop() {
+  const m = PM; if (!m) return;
+  PM = null;
+  try { clearTimeout(m.zT); } catch (e) {}
+  try { if (m.root) m.root.remove(); } catch (e) {}
+  try { m.pages.forEach(p => { try { p.cleanup(); } catch (x) {} }); m.doc.destroy(); } catch (e) {}
+  if (moveEl) moveEl.hidden = false;
+  if (el) el.classList.remove('lxp-on');
+  if (wrapEl) { wrapEl.style.overflowX = ''; wrapEl.style.touchAction = ''; }
+  lastBm = null;
+}
+
 /* ---------- entrada pública ---------- */
 async function open(b) {
   if (!el) build();
+  if (PM) pdfDrop();
   cur = b.id; openedAt = performance.now();
   const p0 = b.pos && typeof b.pos.i === 'number' ? b.pos : { i: 0, p: 0 };
   ver = p0.v === 1 && b.file2 ? 1 : 0;
@@ -4515,6 +5359,7 @@ async function open(b) {
   sbHide = null; sbWatch(); sbSync();
   lockPage(true);
   document.addEventListener('keydown', onKey);
+  if (isPdfBook(b)) { ver = 0; return pdfOpen(b, p0); }
   try { bks[ver] = await openEpub(await bookSrc(ver ? b.file2 : b.file)); bk = bks[ver]; }
   catch (e) {
     if (ver === 1) { ver = 0; try { bks[0] = await openEpub(await bookSrc(b.file)); bk = bks[0]; } catch (e2) { loadErr(e2); return; } }
@@ -4542,7 +5387,7 @@ async function open(b) {
 }
 
 /* guardar ya (la app se va a segundo plano o la quitan de recientes) */
-function saveNow() { if (el && el.classList.contains('on') && bk) { clearTimeout(posT); rtMark(true); writePos(); } }
+function saveNow() { if (el && el.classList.contains('on') && (bk || PM)) { clearTimeout(posT); rtMark(true); if (PM) pdfWritePos(); else writePos(); } }
 window.__LECTOR__ = { open, close, back, save: saveNow, isOpen: () => !!(el && el.classList.contains('on')) };
 if (window.__LXTEST__) window.__LXTEST__.lx = { rtT: { mark: rtMark, set: v => { rtLast = v; }, get: () => rtLast }, where: () => alWhere, getAlign, alPos, herePos, paraMap, refineSel, isoOf, webTr, twinsDbg: () => { const ims = imgsOf(colEl); const o = []; for (let i = 0; i + 1 < ims.length; i++) { const a = ims[i], b = ims[i + 1]; const sa = aSig(a), sb = aSig(b); o.push({ aw: a.naturalWidth, bw: b.naturalWidth, txt: textBetween(a, b), ra: +(a.naturalWidth / a.naturalHeight).toFixed(2), rb: +(b.naturalWidth / b.naturalHeight).toFixed(2), sa: !!sa, sb: !!sb, c: sa && sb ? +aCorr(sa, sb).toFixed(3) : -9 }); } return o; }, pcDbg: () => { const c = pageCol(page); if (!c) return 'null'; const box = moveEl.cloneNode(false); box.removeAttribute('id'); box.style.cssText = 'position:absolute;inset:0;overflow:hidden;contain:paint;visibility:hidden'; box.appendChild(c); moveEl.after(box); c.style.transform = slX(-page * wrapEl.clientWidth); const W = wrapEl.clientWidth; const texts = root => { const out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.nodeValue.trim()) out.push(n); return out; }; const A = []; for (let i = c._lx.a; i <= c._lx.z; i++) A.push(...texts(colEl.children[i])); const B = []; [...c.children].slice(1).forEach(k => B.push(...texts(k))); const ca = colEl.getBoundingClientRect(), cb = c.getBoundingClientRect(); const bx = (n, cc) => { const rg = document.createRange(); rg.selectNodeContents(n); return [...rg.getClientRects()].filter(r => r.width).map(r => [Math.round(r.left - cc.left), Math.round(r.top - cc.top), pageOfRect(r, cc, W)]); }; const out = { lx: c._lx, page, A: A.length, B: B.length, sp: c.firstChild.style.height, first: [bx(A[0], ca), bx(B[0], cb)], mid: [bx(A[A.length >> 1], ca), bx(B[B.length >> 1], cb)], ok: pageColOk(c, page) }; box.remove(); return out; }, askReading, anc: f => { const a = anchorEl(f); const sel = '[data-lxid="' + CSS.escape(f) + '"]'; return { found: !!a, sel, q: !!colEl.querySelector(sel), pg: anchorPage(a), page, pages }; }, dbg: () => ({ o: anchorOff(), p: pageOfOff(anchorOff()), page, cur: curOff }), state: () => ({ ver, si, page, pages, busy, curling }) };
 })();

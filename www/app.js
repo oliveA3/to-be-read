@@ -20,7 +20,7 @@ async function nativeSaveDownload(name,text,mime){
 const initial=t=>esc((String(t||'').trim()[0]||'·').toUpperCase());
 
 /* ---------- ajustes ---------- */
-const DEF={lang:(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en',sortPend:'alpha',sortReading:'alpha',sortDone:'dateDesc',readLast:true,innerDate:false,groupSort:'alpha',autoOpen:false,expandReading:false,strike:true,magic:true,innerGen:false,updNotify:true,autoSaga:true,theme:'system'};
+const DEF={thA:'20:00',thB:'07:00',lang:(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en',sortPend:'alpha',sortReading:'alpha',sortDone:'dateDesc',readLast:true,innerDate:false,groupSort:'alpha',autoOpen:false,expandReading:false,strike:true,magic:true,innerGen:false,updNotify:true,autoSaga:true,theme:'system'};
 const LOWEND=(()=>{try{return (navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)}catch(e){return false}})();
 /* valores que ya no existen (copias antiguas) vuelven al de fábrica, para que los selectores no queden en blanco */
 function cfgFix(c){const okv=(k,l)=>{if(!l.includes(c[k]))c[k]=DEF[k]};
@@ -48,7 +48,7 @@ const I18N={
   noMatch:'Ningún libro coincide con estos filtros.',emptyList:'Tu lista está vacía. Pulsa + para añadir tu primer libro.',
   newBook:'Nuevo libro',addCover:'Añadir portada',removeCover:'Quitar portada',detected:'Datos detectados en el archivo. Revísalos antes de guardar.',
   title:'Título',author:'Autor',status:'Estado',toRead:'Por leer',isRead:'Leído',rating:'Valoración',halfHint:'Toca la mitad izquierda de una estrella para media.',
-  noSaga:'Sin serie',newSagaOpt:'Nueva serie…',sagaNo:'Orden',none:'Ninguno',uniOrder:'Orden',newSagaName:'Nombre de la nueva serie',readAtL:'Fecha de lectura',themeT:'Tema',thSys:'Sistema',thLight:'Claro',thDark:'Oscuro',wrapBtn:'Resumen del año',wrapNone:'Sin lecturas',wrapT:y=>`Resumen ${y}`,wrapSub:'Tu año de lectura',wrapShare:'Compartir',wrapSave:'Guardar',wrapImgT:'Imagen del resumen',wrapImgAsk:'Crea una imagen vertical con tu año de lectura para compartirla o guardarla.',wrapMaking:'Creando la imagen…',wrapSaved:'Imagen guardada en Descargas',wrapErr:'No se pudo crear la imagen',wrapMore:n=>`+${n} más`,wrapEmpty:y=>`No hay libros leídos con fecha en ${y}.`,wrapTop:'Mes con más libros',wrapTime:'Tiempo',wrapBk:n=>`${n} ${n===1?'libro':'libros'}`,noDateL:'Sin fecha',stUndated:n=>`${n} ${n===1?'libro leído sin fecha':'libros leídos sin fecha'}`,pgMissT:'Sin páginas',pgMissLead:n=>`No encontré las páginas de ${n===1?'este libro':'estos '+n+' libros'}. Si las sabes, escríbelas aquí.`,pgMissSave:'Guardar',pgMissSaved:n=>`Se guardaron ${n} ${n===1?'libro':'libros'}`,yearPrev:'Año anterior',yearNext:'Año siguiente',
+  noSaga:'Sin serie',newSagaOpt:'Nueva serie…',sagaNo:'Orden',none:'Ninguno',uniOrder:'Orden',newSagaName:'Nombre de la nueva serie',readAtL:'Fecha de lectura',themeT:'Tema',thSys:'Sistema',thLight:'Claro',thDark:'Oscuro',thTime:'Horario',thFrom:'De noche, desde / hasta',wrapBtn:'Resumen del año',wrapNone:'Sin lecturas',wrapT:y=>`Resumen ${y}`,wrapSub:'Tu año de lectura',wrapShare:'Compartir',wrapSave:'Guardar',wrapImgT:'Compartir el resumen',wrapImgAsk:'Crea una imagen vertical con tu año de lectura para compartirla o guardarla.',wrapMaking:'Creando la imagen…',wrapSaved:'Imagen guardada en Descargas',wrapErr:'No se pudo crear la imagen',wrapImgL:'Imagen',wrapImgS:'Imagen',wrapVidS:'Video',wrapImgD:'Una imagen vertical con el resumen del año.',wrapVidD:'Un video corto que recorre todos los meses con libros.',wrapVidL:'Video desplazándose por el resumen',wrapVidT:'Video del resumen',wrapVidPrep:'Preparando…',wrapVidRec:n=>`Grabando el video… ${n}%`,wrapVidSaved:'Video guardado en Descargas',wrapVidErr:'No se pudo crear el video',wrapVidBg:'Video cancelado: no salgas de la app mientras se graba',wrapVidNo:'Este teléfono no puede crear videos desde la app',wrapImgAsk2:'Una imagen vertical con el resumen, o un video que recorre todos los meses con libros.',wrapMore:n=>`+${n} más`,wrapEmpty:y=>`No hay libros leídos con fecha en ${y}.`,wrapTop:'Mes con más libros',wrapTime:'Tiempo',wrapBk:n=>`${n} ${n===1?'libro':'libros'}`,noDateL:'Sin fecha',stUndated:n=>`${n} ${n===1?'libro leído sin fecha':'libros leídos sin fecha'}`,pgMissT:'Sin páginas',pgMissLead:n=>`No encontré las páginas de ${n===1?'este libro':'estos '+n+' libros'}. Si las sabes, escríbelas aquí.`,pgMissSave:'Guardar',pgMissSaved:n=>`Se guardaron ${n} ${n===1?'libro':'libros'}`,yearPrev:'Año anterior',yearNext:'Año siguiente',
   del:'Eliminar',sure:'¿Seguro?',cancel:'Cancelar',save:'Guardar',create:'Crear',
   bookDeleted:'Libro eliminado',missTitle:'Falta el título',missName:'Falta el nombre',unknown:'Autor desconocido',saved:'Cambios guardados',bookAdded:'Libro añadido',
   yourRating:'Tu valoración',ratingSaved:'Valoración guardada',
@@ -81,7 +81,7 @@ const I18N={
   scDone:(li,nu,bi)=>`${li} enlazados, ${nu} creados, ${bi} bilingües`,
   pickFile:'Elige un archivo .epub o .pdf',reading:'Leyendo el archivo…',detectedT:'Datos detectados',noMeta:'No pude leer los metadatos; rellénalos a mano',noImg:'No pude leer la imagen',
   stars:n=>`${n} estrellas`,remove:'Quitar',
-  setSub:'Personaliza tu biblioteca',done:'Listo',language:'Idioma',list:'Lista',sortT:'Ordenar',sortPendL:'Ordenar por leer',sortReadingL:'Ordenar leyendo',sortDoneL:'Ordenar leídos y abandonados',sAlpha:'Nombre (A–Z)',sRating:'Mejor valorados',sDateDesc:'Más recientes primero',sDateAsc:'Más antiguos primero',innerDate:'Fecha en libros agrupados',innerDateD:'Los libros dentro de una serie o universo también muestran su fecha de lectura',
+  setSub:'Personaliza tu biblioteca',done:'Listo',language:'Idioma',list:'Lista',sortT:'Ordenar',sortPendL:'Ordenar por leer',sortReadingL:'Ordenar leyendo',sortDoneL:'Ordenar leídos y abandonados',sAlpha:'Nombre (A–Z)',sRating:'Mejor valorados',sDateDesc:'Recientes primero',sDateAsc:'Más antiguos primero',innerDate:'Fecha en libros agrupados',innerDateD:'Los libros dentro de una serie o universo también muestran su fecha de lectura',
   readLast:'Leídos al final',readLastD:'Lo ya terminado baja al fondo de la lista',
   autoOpen:'Abrir series y universos',autoOpenD:'Mostrarlos desplegados al abrir la app',
   expandReading:'Expandir series con libros leyendo',expandReadingD:'Si una serie tiene un libro marcado como «leyendo», se muestra desplegada',
@@ -89,7 +89,7 @@ const I18N={
   data:'Tus datos',export:'Exportar copia de seguridad',exportD:'Descarga un archivo .json con toda tu lista',importB:'Importar copia de seguridad',importD:'Reemplaza la lista actual por la del archivo',
   addJson:'Añadir libros desde un .json',addJsonD:'Suma universos, series y libros de un archivo a tu lista actual, sin borrar ni reemplazar nada',addedJson:n=>`Se ${n===1?'añadió 1 libro':'añadieron '+n+' libros'}`,
   addedJsonSkip:(n,s)=>`${n===0?'No se añadió ninguno':n===1?'Se añadió 1 libro':'Se añadieron '+n+' libros'}; ${s===1?'1 repetido omitido':s+' repetidos omitidos'}`,
-  pagesMinL:'Páginas desde',pagesMaxL:'hasta',
+  pagesMinL:'Desde',pagesMaxL:'Hasta',
   stLength:'Longitud',stLongest:'El más largo',stShortest:'El más corto',stAvgPages:'Media de páginas',stAvgOf:'páginas de media',pagesU:'págs.',
   back:'Volver',
   lxT:'Lector integrado',lxD:'Lee sin salir de la app',fileFiltL:'Archivo enlazado',fileWith:'Con archivo',fileWithout:'Sin archivo',fileBroken:'Enlace perdido',fileRelink:'No encuentro el archivo. Elígelo otra vez para volver a enlazarlo',fileRelinked:'Archivo enlazado de nuevo',lxUpdated:'Lector integrado actualizado',updWithLx:'Incluye la actualización del lector integrado',
@@ -100,7 +100,7 @@ const I18N={
   lxDling:'Descargando…',lxInstalled:'Lector instalado',lxRemoved:'Lector eliminado',
   lxErrNet:'No pude descargar el lector',lxErrMissing:'El lector aún no está publicado: falta lector.zip en la última release de GitHub',lxErrOff:'Necesitas conexión a internet',
   lxErrNative:'Esto solo funciona en el teléfono, no en la vista previa',lxErrOld:'Actualiza la app a la última versión para poder descargar el lector',
-  lxFail:'No pude abrir el lector integrado',lxBad:'No pude leer este epub',
+  lxFail:'No pude abrir el lector integrado',lxBad:'No pude leer este libro',
   lxLoading:'Abriendo el libro…',lxEmptyCh:'(capítulo vacío)',
   lxToc:'Capítulos',lxFind:'Buscar en el libro',lxFindPh:'Palabra o frase',
   lxFindHint:'Escribe al menos dos letras',lxSearching:'Buscando…',lxNoHits:'Sin resultados',
@@ -122,7 +122,7 @@ const I18N={
   exported:'Copia descargada',noExport:'No se pudo descargar la copia aquí',imported:'Copia importada',badBackup:'Ese archivo no es una copia válida',
   about:'Acerca de',version:'Versión',stats:(b,s,u)=>`${pl(b,'libro','libros')} · ${pl(s,'serie','series')} · ${pl(u,'universo','universos')}`,
   storage:'Los datos se guardan solo en este dispositivo.',
-  genres:'Géneros',genreOther:'Otro género',genreAdd:'Añadir',genreNone:'Sin género',genrePh:'Escribe un género +',covSave:'Guardar portada',covFile:'Portada del archivo',covOther:'Buscar otra portada',covSaved:'Portada guardada en Descargas',covBad:'No se pudo guardar la portada',covNone:'No hay otra portada disponible',discardQ:'¿Descartar los cambios sin guardar?',discardOk:'Descartar',keepEditing:'Seguir editando',wipeOk:'Borrar todo',wipeQ:(b,s)=>`¿Borrar todos los datos? Se eliminarán ${b} ${b===1?'libro':'libros'}${s?` y ${s} ${s===1?'saga':'sagas'}`:''} y sus archivos vinculados. No se puede deshacer.`,genDel:'Eliminar género',genDelOk:'Eliminar',genDelQ:(g,n)=>`¿Eliminar el género «${g}»?`+(n?` Se quitará de ${n} ${n===1?'libro':'libros'}.`:''),suggAuthor:'¿Es de…?',magic:'Fondo mágico',magicD:'Degradado diagonal morado con brillos y tarjetas semitransparentes (en teléfonos muy lentos viene apagado)',fileBig:'Archivo grande: se enlazó sin leer portada ni datos',updT:'Actualizaciones',updCheck:'Buscar actualización',updInst:v=>`Versión instalada: ${v}`,updChecking:'Buscando…',updNone:'Ya tienes la última versión',updNew:(v,b)=>`Nueva versión ${v} (build ${b})`,updGet:'Toca para descargar e instalar',updWeb:'Toca para abrir la página de descargas',updGetBtn:'Instalar',updOpenBtn:'Abrir',updDl:'Descargando…',updNeedPerm:'Activa «Permitir de esta fuente» y toca de nuevo',updFail:'No pude buscar actualizaciones',updDlFail:'No pude descargar la actualización',updOffline:'Sin conexión a internet',updNotify:'Avisar de nuevas versiones',updNotifyD:'Una vez al día revisa en segundo plano y te avisa con una notificación, aunque no abras la app (necesita internet)',updNotifTitle:'Nueva versión disponible',updNotifText:v=>`To be read ${v} está lista para instalar`,updNotifDenied:'Sin permiso de notificaciones: actívalo en los ajustes de Android',updAvail:v=>`Hay una nueva versión (${v}). Ajustes → Actualizaciones`,suggGenres:'Géneros sugeridos:',strike:'Tachar libros leídos',strikeD:'Quita la línea sobre título y autor; se mantiene el tono apagado',groupSortL:'Ordenar libros sin orden',groupSortD:'Si un libro o serie agrupado no tiene un número de Orden puesto, se ordena por esto',innerGen:'Géneros en libros agrupados',innerGenD:'Los libros dentro de una serie o universo también muestran su género',autoSaga:'Crear series autodetectadas',autoSagaD:'Activado: si la serie no existe, la crea. Apagado: solo la usa si ya la tienes.',sType:'Por tipo',scanIsbn:'Escanear ISBN',scanT:'Apunta al código de barras del libro',scanManual:'O escribe el ISBN',needNet:'Necesitas conexión a internet para escanear un ISBN',isbnLook:'Buscando libro…',isbnNone:'No encontré ese ISBN',isbnBad:'ISBN no válido',camDenied:'No pude usar la cámara. Escribe el ISBN.',ok:'OK',
+  genres:'Géneros',genreOther:'Otro género',genreAdd:'Añadir',genreNone:'Sin género',genrePh:'Escribe un género +',covSave:'Guardar portada',covFile:'Portada del archivo',covOther:'Buscar otra portada',covSaved:'Portada guardada en Descargas',covBad:'No se pudo guardar la portada',covNone:'No hay otra portada disponible',discardQ:'¿Descartar los cambios sin guardar?',discardOk:'Descartar',keepEditing:'Seguir editando',wipeOk:'Borrar todo',wipeQ:(b,s)=>`¿Borrar todos los datos? Se eliminarán ${b} ${b===1?'libro':'libros'}${s?` y ${s} ${s===1?'saga':'sagas'}`:''} y sus archivos vinculados. No se puede deshacer.`,genDel:'Eliminar género',genDelOk:'Eliminar',genDelQ:(g,n)=>`¿Eliminar el género «${g}»?`+(n?` Se quitará de ${n} ${n===1?'libro':'libros'}.`:''),suggAuthor:'¿Es de…?',magic:'Fondo mágico',magicD:'Degradado diagonal morado con brillos y tarjetas semitransparentes (en teléfonos muy lentos viene apagado)',fileBig:'Archivo grande: se enlazó sin leer portada ni datos',updT:'Actualizaciones',updCheck:'Buscar actualización',updInst:v=>`Versión instalada: ${v}`,updChecking:'Buscando…',updNone:'Ya tienes la última versión',updNew:(v,b)=>`Nueva versión ${v} (build ${b})`,updGet:'Toca para descargar e instalar',updWeb:'Toca para abrir la página de descargas',updGetBtn:'Instalar',updOpenBtn:'Abrir',updDl:'Descargando…',updNeedPerm:'Activa «Permitir de esta fuente» y toca de nuevo',updOpened:'Se abrió el instalador. Si no lo ves, toca Instalar otra vez: ya no se vuelve a descargar',updFail:'No pude buscar actualizaciones',updDlFail:'No pude descargar la actualización',updOffline:'Sin conexión a internet',updNotify:'Avisar de nuevas versiones',updNotifyD:'Una vez al día revisa en segundo plano y te avisa con una notificación, aunque no abras la app (necesita internet)',updNotifTitle:'Nueva versión disponible',updNotifText:v=>`To be read ${v} está lista para instalar`,updNotifDenied:'Sin permiso de notificaciones: actívalo en los ajustes de Android',updAvail:v=>`Hay una nueva versión (${v}). Ajustes → Actualizaciones`,suggGenres:'Géneros sugeridos:',strike:'Tachar libros leídos',strikeD:'Quita la línea sobre título y autor; se mantiene el tono apagado',groupSortL:'Ordenar libros sin orden',groupSortD:'Si un libro o serie agrupado no tiene un número de Orden puesto, se ordena por esto',innerGen:'Géneros en libros agrupados',innerGenD:'Los libros dentro de una serie o universo también muestran su género',autoSaga:'Crear series autodetectadas',autoSagaD:'Activado: si la serie no existe, la crea. Apagado: solo la usa si ya la tienes.',sType:'Por tipo',scanIsbn:'Escanear ISBN',scanT:'Apunta al código de barras del libro',scanManual:'O escribe el ISBN',needNet:'Necesitas conexión a internet para escanear un ISBN',isbnLook:'Buscando libro…',isbnNone:'No encontré ese ISBN',isbnBad:'ISBN no válido',camDenied:'No pude usar la cámara. Escribe el ISBN.',ok:'OK',
   g_fantasy:'Fantasía',g_scifi:'Ciencia ficción',g_romance:'Romance',g_mystery:'Policiaco',g_thriller:'Suspenso',g_horror:'Terror',g_historical:'Histórica',g_ya:'Juvenil',g_classic:'Clásico',g_dystopia:'Distopía',g_action:'Acción',g_drama:'Drama',g_nonfic:'No ficción',g_bio:'Biografía',g_selfhelp:'Desarrollo personal',g_comic:'Cómic y manga',g_poetry:'Poesía',g_adventure:'Aventura',
   statsT:'Estadísticas',rtT:'Tiempo de lectura',rtToday:'Hoy',rtWeek:'7 días',rtTotal:'Total',rtDays:'Últimos 7 días',rtBooks:'Libros a los que más tiempo has dedicado',rtNone:'Aún no hay tiempo registrado. Se cuenta mientras lees dentro del lector.',rtLess:'<1 min',rtLast:'Últimos libros abiertos',rtDayHint:'Tiempo leído por día (h:mm)',rtBook:'Tiempo de lectura',statsSub:'Tu lectura de un vistazo',stRead:'Leídos',stPending:'Pendientes',stAvg:'Nota media',stYear:'Este año',stRatings:'Tus notas',stGenres:'Géneros más leídos',stAuthors:'Autores con más libros',stMonths:'Leídos por año',stNoGenres:'Añade géneros a tus libros para ver aquí cuáles lees más.',stNoDates:'Desde ahora se guarda la fecha en que marcas un libro como leído; aquí verás tu ritmo por mes.',stEmpty:'Aún no hay libros. Añade alguno y aquí verás tus estadísticas.',stLegend:'Oscuro = leídos · claro = pendientes',stUnrated:'Sin nota',stClose:'Cerrar',
   st_unread:'Por leer',st_reading:'Leyendo',st_read:'Leído',st_dropped:'Abandonado',
@@ -146,7 +146,7 @@ const I18N={
   noMatch:'No books match these filters.',emptyList:'Your list is empty. Tap + to add your first book.',
   newBook:'New book',addCover:'Add cover',removeCover:'Remove cover',detected:'Details found in the file. Check them before saving.',
   title:'Title',author:'Author',status:'Status',toRead:'To read',isRead:'Read',rating:'Rating',halfHint:'Tap the left half of a star for a half.',
-  noSaga:'No series',newSagaOpt:'New series…',sagaNo:'Order',none:'None',uniOrder:'Order',newSagaName:'New series name',readAtL:'Date read',themeT:'Theme',thSys:'System',thLight:'Light',thDark:'Dark',wrapBtn:'Year wrap',wrapNone:'Nothing read',wrapT:y=>`Wrap ${y}`,wrapSub:'Your reading year',wrapShare:'Share',wrapSave:'Save',wrapImgT:'Wrap image',wrapImgAsk:'Creates a vertical image of your reading year to share or save.',wrapMaking:'Creating the image…',wrapSaved:'Image saved to Downloads',wrapErr:'Couldn’t create the image',wrapMore:n=>`+${n} more`,wrapEmpty:y=>`No read books with a date in ${y}.`,wrapTop:'Top month',wrapTime:'Time',wrapBk:n=>`${n} ${n===1?'book':'books'}`,noDateL:'No date',stUndated:n=>`${n} ${n===1?'read book with no date':'read books with no date'}`,pgMissT:'No page count',pgMissLead:n=>`I couldn’t find the pages for ${n===1?'this book':'these '+n+' books'}. If you know them, type them here.`,pgMissSave:'Save',pgMissSaved:n=>`Saved ${n} ${n===1?'book':'books'}`,yearPrev:'Previous year',yearNext:'Next year',
+  noSaga:'No series',newSagaOpt:'New series…',sagaNo:'Order',none:'None',uniOrder:'Order',newSagaName:'New series name',readAtL:'Date read',themeT:'Theme',thSys:'System',thLight:'Light',thDark:'Dark',thTime:'Schedule',thFrom:'Night, from / to',wrapBtn:'Year wrap',wrapNone:'Nothing read',wrapT:y=>`Wrap ${y}`,wrapSub:'Your reading year',wrapShare:'Share',wrapSave:'Save',wrapImgT:'Share the wrap',wrapImgAsk:'Creates a vertical image of your reading year to share or save.',wrapMaking:'Creating the image…',wrapSaved:'Image saved to Downloads',wrapErr:'Couldn’t create the image',wrapImgL:'Image',wrapImgS:'Image',wrapVidS:'Video',wrapImgD:'A vertical image with your year summary.',wrapVidD:'A short video scrolling through every month with books.',wrapVidL:'Video scrolling through the wrap',wrapVidT:'Wrap video',wrapVidPrep:'Preparing…',wrapVidRec:n=>`Recording the video… ${n}%`,wrapVidSaved:'Video saved to Downloads',wrapVidErr:'Couldn’t create the video',wrapVidBg:'Video cancelled: stay in the app while it records',wrapVidNo:'This phone can’t create videos from the app',wrapImgAsk2:'A vertical image with the summary, or a video scrolling through every month with books.',wrapMore:n=>`+${n} more`,wrapEmpty:y=>`No read books with a date in ${y}.`,wrapTop:'Top month',wrapTime:'Time',wrapBk:n=>`${n} ${n===1?'book':'books'}`,noDateL:'No date',stUndated:n=>`${n} ${n===1?'read book with no date':'read books with no date'}`,pgMissT:'No page count',pgMissLead:n=>`I couldn’t find the pages for ${n===1?'this book':'these '+n+' books'}. If you know them, type them here.`,pgMissSave:'Save',pgMissSaved:n=>`Saved ${n} ${n===1?'book':'books'}`,yearPrev:'Previous year',yearNext:'Next year',
   del:'Delete',sure:'Sure?',cancel:'Cancel',save:'Save',create:'Create',
   bookDeleted:'Book deleted',missTitle:'Title is missing',missName:'Name is missing',unknown:'Unknown author',saved:'Changes saved',bookAdded:'Book added',
   yourRating:'Your rating',ratingSaved:'Rating saved',
@@ -187,7 +187,7 @@ const I18N={
   data:'Your data',export:'Export backup',exportD:'Download a .json file with your whole list',importB:'Import backup',importD:'Replaces the current list with the file’s',
   addJson:'Add books from a .json',addJsonD:'Adds universes, series and books from a file to your current list, without deleting or replacing anything',addedJson:n=>`Added ${n} ${n===1?'book':'books'}`,
   addedJsonSkip:(n,s)=>`${n===0?'Nothing added':'Added '+n+' '+(n===1?'book':'books')}; ${s} duplicate${s===1?'':'s'} skipped`,
-  pagesMinL:'Pages from',pagesMaxL:'to',
+  pagesMinL:'From',pagesMaxL:'To',
   stLength:'Length',stLongest:'Longest',stShortest:'Shortest',stAvgPages:'Average pages',stAvgOf:'pages on average',pagesU:'pages',
   back:'Back',
   lxT:'Built-in reader',lxD:'Read without leaving the app',fileFiltL:'Linked file',fileWith:'With file',fileWithout:'No file',fileBroken:'Broken link',fileRelink:'I can\u2019t find the file. Pick it again to re-link it',fileRelinked:'File linked again',lxUpdated:'Built-in reader updated',updWithLx:'Includes the built-in reader update',
@@ -198,7 +198,7 @@ const I18N={
   lxDling:'Downloading…',lxInstalled:'Reader installed',lxRemoved:'Reader removed',
   lxErrNet:'Couldn\u2019t download the reader',lxErrMissing:'The reader isn\u2019t published yet: lector.zip is missing from the latest GitHub release',lxErrOff:'You need an internet connection',
   lxErrNative:'This only works on the phone, not in the preview',lxErrOld:'Update the app to the latest version to download the reader',
-  lxFail:'Couldn\u2019t open the built-in reader',lxBad:'Couldn\u2019t read this epub',
+  lxFail:'Couldn\u2019t open the built-in reader',lxBad:'Couldn\u2019t read this book',
   lxLoading:'Opening the book…',lxEmptyCh:'(empty chapter)',
   lxToc:'Chapters',lxFind:'Find in book',lxFindPh:'Word or phrase',
   lxFindHint:'Type at least two letters',lxSearching:'Searching…',lxNoHits:'No matches',
@@ -220,7 +220,7 @@ const I18N={
   exported:'Backup downloaded',noExport:'Couldn’t download the backup here',imported:'Backup imported',badBackup:'That file isn’t a valid backup',
   about:'About',version:'Version',stats:(b,s,u)=>`${pl(b,'book','books')} · ${pl(s,'series','series')} · ${pl(u,'universe','universes')}`,
   storage:'Your data is stored only on this device.',
-  genres:'Genres',genreOther:'Other genre',genreAdd:'Add',genreNone:'No genre',genrePh:'Type a genre +',covSave:'Save cover',covFile:'Cover from file',covOther:'Look for another cover',covSaved:'Cover saved to Downloads',covBad:'Couldn’t save the cover',covNone:'No other cover available',discardQ:'Discard unsaved changes?',discardOk:'Discard',keepEditing:'Keep editing',wipeOk:'Delete all',wipeQ:(b,s)=>`Delete all data? ${b} ${b===1?'book':'books'}${s?` and ${s} ${s===1?'series':'series'}`:''} and their linked files will be removed. This can’t be undone.`,genDel:'Delete genre',genDelOk:'Delete',genDelQ:(g,n)=>`Delete the genre “${g}”?`+(n?` It will be removed from ${n} ${n===1?'book':'books'}.`:''),suggAuthor:'Is it by…?',magic:'Magic background',magicD:'Diagonal purple gradient with sparkles and translucent cards',fileBig:'Large file: linked without reading cover or details',updT:'Updates',updCheck:'Check for updates',updInst:v=>`Installed version: ${v}`,updChecking:'Checking…',updNone:'You have the latest version',updNew:(v,b)=>`New version ${v} (build ${b})`,updGet:'Tap to download and install',updWeb:'Tap to open the downloads page',updGetBtn:'Install',updOpenBtn:'Open',updDl:'Downloading…',updNeedPerm:'Turn on “Allow from this source” and tap again',updFail:'Couldn’t check for updates',updDlFail:'Couldn’t download the update',updOffline:'No internet connection',updNotify:'Notify about new versions',updNotifyD:'Checks once a day in the background and notifies you, even if you don’t open the app (needs internet)',updNotifTitle:'New version available',updNotifText:v=>`To be read ${v} is ready to install`,updNotifDenied:'Notification permission is off: enable it in Android settings',updAvail:v=>`A new version is available (${v}). Settings → Updates`,suggGenres:'Suggested genres:',strike:'Strike through read books',strikeD:'Removes the line over title and author; keeps the faded look',groupSortL:'Sort books without order',groupSortD:'If a grouped book or series has no manual Order number set, this decides how it sorts',innerGen:'Genres on grouped books',innerGenD:'Books inside a series or universe also show their genres',autoSaga:'Create auto-detected series',autoSagaD:'On: creates the detected series if it doesn’t exist. Off: only uses it if you already have it.',sType:'By type',scanIsbn:'Scan ISBN',scanT:'Point at the book’s barcode',scanManual:'Or type the ISBN',needNet:'You need an internet connection to scan an ISBN',isbnLook:'Looking up the book…',isbnNone:'I couldn’t find that ISBN',isbnBad:'Invalid ISBN',camDenied:'Couldn’t use the camera. Type the ISBN.',ok:'OK',
+  genres:'Genres',genreOther:'Other genre',genreAdd:'Add',genreNone:'No genre',genrePh:'Type a genre +',covSave:'Save cover',covFile:'Cover from file',covOther:'Look for another cover',covSaved:'Cover saved to Downloads',covBad:'Couldn’t save the cover',covNone:'No other cover available',discardQ:'Discard unsaved changes?',discardOk:'Discard',keepEditing:'Keep editing',wipeOk:'Delete all',wipeQ:(b,s)=>`Delete all data? ${b} ${b===1?'book':'books'}${s?` and ${s} ${s===1?'series':'series'}`:''} and their linked files will be removed. This can’t be undone.`,genDel:'Delete genre',genDelOk:'Delete',genDelQ:(g,n)=>`Delete the genre “${g}”?`+(n?` It will be removed from ${n} ${n===1?'book':'books'}.`:''),suggAuthor:'Is it by…?',magic:'Magic background',magicD:'Diagonal purple gradient with sparkles and translucent cards',fileBig:'Large file: linked without reading cover or details',updT:'Updates',updCheck:'Check for updates',updInst:v=>`Installed version: ${v}`,updChecking:'Checking…',updNone:'You have the latest version',updNew:(v,b)=>`New version ${v} (build ${b})`,updGet:'Tap to download and install',updWeb:'Tap to open the downloads page',updGetBtn:'Install',updOpenBtn:'Open',updDl:'Downloading…',updNeedPerm:'Turn on “Allow from this source” and tap again',updOpened:'The installer opened. If you don’t see it, tap Install again: it won’t download again',updFail:'Couldn’t check for updates',updDlFail:'Couldn’t download the update',updOffline:'No internet connection',updNotify:'Notify about new versions',updNotifyD:'Checks once a day in the background and notifies you, even if you don’t open the app (needs internet)',updNotifTitle:'New version available',updNotifText:v=>`To be read ${v} is ready to install`,updNotifDenied:'Notification permission is off: enable it in Android settings',updAvail:v=>`A new version is available (${v}). Settings → Updates`,suggGenres:'Suggested genres:',strike:'Strike through read books',strikeD:'Removes the line over title and author; keeps the faded look',groupSortL:'Sort books without order',groupSortD:'If a grouped book or series has no manual Order number set, this decides how it sorts',innerGen:'Genres on grouped books',innerGenD:'Books inside a series or universe also show their genres',autoSaga:'Create auto-detected series',autoSagaD:'On: creates the detected series if it doesn’t exist. Off: only uses it if you already have it.',sType:'By type',scanIsbn:'Scan ISBN',scanT:'Point at the book’s barcode',scanManual:'Or type the ISBN',needNet:'You need an internet connection to scan an ISBN',isbnLook:'Looking up the book…',isbnNone:'I couldn’t find that ISBN',isbnBad:'Invalid ISBN',camDenied:'Couldn’t use the camera. Type the ISBN.',ok:'OK',
   g_fantasy:'Fantasy',g_scifi:'Sci-fi',g_romance:'Romance',g_mystery:'Crime',g_thriller:'Thriller',g_horror:'Horror',g_historical:'Historical',g_ya:'Juvenile',g_classic:'Classic',g_dystopia:'Dystopia',g_action:'Action',g_drama:'Drama',g_nonfic:'Non-fiction',g_bio:'Biography',g_selfhelp:'Self-help',g_comic:'Comics & manga',g_poetry:'Poetry',g_adventure:'Adventure',
   statsT:'Statistics',rtT:'Reading time',rtToday:'Today',rtWeek:'7 days',rtTotal:'Total',rtDays:'Last 7 days',rtBooks:'Books you spent the most time on',rtNone:'No time recorded yet. It is counted while you read inside the reader.',rtLess:'<1 min',rtLast:'Recently opened books',rtDayHint:'Time read per day (h:mm)',rtBook:'Reading time',statsSub:'Your reading at a glance',stRead:'Read',stPending:'To read',stAvg:'Avg rating',stYear:'This year',stRatings:'Your ratings',stGenres:'Most-read genres',stAuthors:'Most-read authors',stMonths:'Read per year',stNoGenres:'Add genres to your books to see which ones you read most.',stNoDates:'From now on the date you mark a book as read is saved; you’ll see your monthly pace here.',stEmpty:'No books yet. Add some and your statistics will show up here.',stLegend:'Dark = read · light = to read',stUnrated:'Unrated',stClose:'Close',
   st_unread:'To read',st_reading:'Reading',st_read:'Read',st_dropped:'Dropped',
@@ -270,7 +270,7 @@ const mixc=(a,b,k)=>{const x=hex2(a),y=hex2(b);return '#'+x.map((v,i)=>Math.roun
 const lumi=h=>{const [r,g,b]=hex2(h);return (0.299*r+0.587*g+0.114*b)/255};
 /* colores de género de noche: mismo tono, fondo oscuro, texto claro; los muy oscuros (negro, azul marino) se aclaran para verse */
 function gdark(c){let sol=c.solid;const l=lumi(sol);if(l<.3)sol=mixc(sol,'#ffffff',l<.15?.38:.24);
-  return {bg:mixc(sol,'#261a30',.8),fg:mixc(sol,'#ffffff',.7),bd:mixc(sol,'#261a30',.55),solid:sol,solidfg:lumi(sol)>.6?'#1a1220':'#fff'}}
+  return {bg:mixc(sol,'#271a31',.8),fg:mixc(sol,'#ffffff',.7),bd:mixc(sol,'#271a31',.55),solid:sol,solidfg:lumi(sol)>.6?'#1a1220':'#fff'}}
 const gvars=g=>{const c0=GCOLOR[g],c=c0&&effTheme()==='dark'?gdark(c0):c0;if(!c)return `--gh:${ghue(g)}`;
   return `--gh:${ghue(g)};--tbg:${c.bg};--tfg:${c.fg};--tbd:${c.bd};--tsolid:${c.solid};--tsolidfg:${c.solidfg||'#fff'}`};
 const tag=g=>`<span class="tag" style="${gvars(g)}" data-a="genre-tag" data-g="${esc(g)}">${esc(gname(g))}</span>`;
@@ -1012,7 +1012,7 @@ async function verBadges(b,el){
 /* ---------- un único punto de entrada para abrir un libro ---------- */
 async function openBookFile(b){
   if(!b||!b.file)return;
-  const esEpub=/\.epub$/i.test(b.file.name||'')||/epub/i.test(b.file.type||'');
+  const esEpub=/\.epub$/i.test(b.file.name||'')||/epub/i.test(b.file.type||'')||/\.pdf$/i.test(b.file.name||'')||/pdf/i.test(b.file.type||'');   /* el lector abre epub y pdf */
   if(esEpub&&rdrActive()){
     /* ventana aparte (pantalla propia de Android). Si el APK es viejo o falla, se abre dentro de la app */
     if(NATIVE&&CFG.rdrWin!==false){
@@ -1292,6 +1292,9 @@ const OLQ={m:null,tm:0,
   save(){const m=this.load(),ks=Object.keys(m);
     if(ks.length>700)ks.sort((a,b)=>m[a].t-m[b].t).slice(0,ks.length-600).forEach(k=>delete m[k]);
     try{localStorage.setItem('tbr-olc',JSON.stringify(m))}catch(e){}}};
+/* si Android cierra la app de golpe, lo consultado no se pierde */
+addEventListener('pagehide',()=>{try{if(OLQ.m)OLQ.save()}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)try{if(OLQ.m)OLQ.save()}catch(e){}});
 async function olGet(url){
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);
   try{const r=await fetch(url,{signal:ac.signal});
@@ -1885,7 +1888,10 @@ function bookForm(b,pre){
     $('.statrow').classList.toggle('solo',d.status!=='read')};
   /* 'Sin fecha': el libro cuenta como leído pero no se sabe cuándo (readAt vacío) */
   let noDate=!!(b&&stOf(b)==='read'&&!b.readAt);
-  const ndPaint=()=>{$('#bnodate').setAttribute('aria-pressed',String(noDate));$('#breadat').disabled=noDate;$('#breadat').style.opacity=noDate?'.4':''};
+  let ndPrev=$('#breadat').value;   /* la fecha que había, para devolverla si se vuelve a quitar "sin fecha" */
+  const ndPaint=()=>{const di=$('#breadat');$('#bnodate').setAttribute('aria-pressed',String(noDate));
+    if(noDate){if(di.value)ndPrev=di.value;di.value=''}else if(!di.value&&ndPrev)di.value=ndPrev;
+    di.disabled=noDate;di.style.opacity=noDate?'.4':''};
   $('#bnodate').onclick=()=>{noDate=!noDate;ndPaint()};ndPaint();
   $('#bseg').onclick=e=>{const x=e.target.closest('[data-s]');if(!x)return;d.status=x.dataset.s;segPaint()};segPaint();
   rateWidget('brate',d.rating||0,v=>d.rating=v);
@@ -2102,8 +2108,8 @@ function filterForm(){
   const states=[['all',t('all')],['unread',t('unread')],['reading',t('readingF')],['read',t('read')],['dropped',t('droppedF')]];
   const stPressed=k=>k==='all'?stt.size===0:stt.has(k);
   openSheet(`${hero(medal(I_FILT),t('filters'),t('filtSub'))}
-    <div class="f"><span class="lbl">${t('stateL')}</span><div class="chk" id="fst">${states.map(([k,x])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${stPressed(k)}">${x}</button>`).join('')}</div><div class="hint">${t('stateHint')}</div></div>
-    <div class="f"><span class="lbl">${t('fileFiltL')}</span><div class="chk" id="ffile">${[['',t('all')],['with',t('fileWith')],['without',t('fileWithout')],['broken',t('fileBroken')]].map(([k,x])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${fl===k}">${x}</button>`).join('')}</div></div>
+    <div class="f"><span class="lbl">${t('stateL')}</span><div class="chk fil n5" id="fst">${states.map(([k,x])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${stPressed(k)}">${x}</button>`).join('')}</div><div class="hint">${t('stateHint')}</div></div>
+    <div class="f"><span class="lbl">${t('fileFiltL')}</span><div class="chk fil n4" id="ffile">${[['',t('all')],['with',t('fileWith')],['without',t('fileWithout')],['broken',t('fileBroken')]].map(([k,x])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${fl===k}">${x}</button>`).join('')}</div></div>
     <div class="f"><span class="lbl">${t('genres')}</span><div class="gchips" id="fgen"></div></div>
     <div class="f"><span class="lbl">${t('minRating')}</span><div class="box"><div class="rate" id="frate"></div></div></div>
     <div class="f"><label for="fa">${t('author')}</label><select id="fa"><option value="">${t('all')}</option>${authors.map(a=>`<option ${ui.author===a?'selected':''} value="${esc(a)}">${esc(a)}</option>`).join('')}</select></div>
@@ -2128,17 +2134,24 @@ function filterForm(){
 }
 /* ---- Sugerencia de autor (Open Library). Sin internet: no hace nada ---- */
 const OLC={};
+/* lo que devuelve Open Library se guarda recortado: así la misma búsqueda no se repite
+   nunca (ni tras cerrar la app) y sigue funcionando sin conexión */
+const olSlim=d=>({title:d.title,author_name:(d.author_name||[]).slice(0,3),subject:(d.subject||[]).slice(0,14),cover_i:d.cover_i});
 function olSearch(title){
   const q=String(title||'').trim(),nq=norm(q);
-  if(nq.length<3||navigator.onLine===false)return Promise.resolve([]);
+  if(nq.length<3)return Promise.resolve([]);
   if(OLC[nq])return OLC[nq];
+  const ck='s:'+nq,cv=OLQ.get(ck);
+  if(cv!==undefined)return (OLC[nq]=Promise.resolve(cv));
+  if(navigator.onLine===false)return Promise.resolve([]);
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),6000);
   const pr=(async()=>{
     try{
       const r=await fetch('https://openlibrary.org/search.json?limit=8&fields=title,author_name,subject,cover_i&title='+encodeURIComponent(q),{signal:ctl.signal});
       if(!r.ok)throw 0;
-      const j=await r.json(),docs=(j.docs||[]).filter(d=>d.author_name&&d.author_name.length);
+      const j=await r.json(),docs=(j.docs||[]).filter(d=>d.author_name&&d.author_name.length).map(olSlim);
       docs.sort((a,b)=>(norm(b.title).includes(nq)?1:0)-(norm(a.title).includes(nq)?1:0));
+      OLQ.set(ck,docs);
       return docs;
     }catch(e){delete OLC[nq];return []}finally{clearTimeout(to)}
   })();
@@ -2273,7 +2286,10 @@ const parseSeries=raw=>{ /* "Harry Potter #1" -> {name:'Harry Potter', order:1} 
 /* Muchos .epub/.pdf no traen la serie en sus metadatos (solo la traen si se etiquetó con Calibre).
    Si el título y el autor sí se leyeron bien del archivo, buscamos la serie en Open Library por título. */
 async function lookupSeriesByTitle(title,author){
-  if(navigator.onLine===false||!title)return null;
+  if(!title)return null;
+  const ck='se:'+norm(title)+'|'+norm(author||''),cv=OLQ.get(ck);
+  if(cv!==undefined)return cv;
+  if(navigator.onLine===false)return null;
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),6000);
   try{
     const r=await fetch('https://openlibrary.org/search.json?limit=5&fields=title,author_name,series&title='+encodeURIComponent(title),{signal:ctl.signal});
@@ -2281,7 +2297,9 @@ async function lookupSeriesByTitle(title,author){
     const j=await r.json(),docs=j.docs||[],nt=norm(title),na=norm(author||'');
     let d=docs.find(x=>norm(x.title)===nt&&(!na||(x.author_name||[]).some(a=>norm(a)===na)));
     if(!d&&!na)d=docs.find(x=>norm(x.title)===nt);
-    return d?parseSeries(d.series):null;
+    const out=d?parseSeries(d.series):null;
+    OLQ.set(ck,out);
+    return out;
   }catch(e){return null}finally{clearTimeout(to)}
 }
 /* ---------- páginas ---------- */
@@ -2398,6 +2416,7 @@ function pagesForm(manual){
   const miss=pagesMissing(!!manual);
   if(!miss.length){if(manual)toast(t('pgNone'));return}
   if(navigator.onLine===false){if(manual)toast(t('pgOffline'));return}
+  if(!manual&&slowNet())return;   /* con la red muy lenta no se ofrece sola: se busca cuando tú quieras */
   openSheet(`${hero(medal(I_PG),t('pgT'),'')}
     <p class="lead" id="pgtx">${t('pgAsk',miss.length)}</p>
     <div class="btns"><button type="button" class="btn" id="pgno">${t('pgLater')}</button><button type="button" class="btn main" id="pgyes">${t('pgGo')}</button></div>`);
@@ -2469,8 +2488,44 @@ async function lookupCover(b){
     const ok=docs.filter(d=>d.cover_i&&(norm(d.title)===nq||norm(d.title).includes(nq)||nq.includes(norm(d.title)))&&(!na||d.author_name.some(a=>norm(a).includes(na)||na.includes(norm(a)))));
     for(const d of ok.slice(0,3)){try{return await olCoverImg(d.cover_i)}catch(e){fail=true}}
   }catch(e){fail=true}
+  /* otras webs de libros (solo en la app instalada, que puede descargar sus imágenes): Google Books y, con ISBN, Amazon */
+  if(CAP){
+    const g=await googleCover(b,isbn);
+    if(g)return g;
+    if(g===undefined)fail=true;
+    const i10=isbn10(isbn);
+    if(i10){const am=await nativeImg('https://images-na.ssl-images-amazon.com/images/P/'+i10+'.01.LZZZZZZZ.jpg');if(am)return am}
+  }
   if(fail)return undefined;
   return (await netOk())?null:undefined;
+}
+/* descarga una portada con el plugin nativo (sin CORS) y la reduce; null si no hay o es un marcador vacío */
+async function nativeImg(url){
+  const fo=CAP?updPlugin():null;if(!fo||!fo.fetchImage)return null;
+  try{
+    const r=await fo.fetchImage({url});
+    if(!r||!r.data||r.data.length<2000)return null;      /* menos de ~1,5 KB: es el "sin imagen" de la tienda */
+    return await shrink('data:'+(r.mime||'image/jpeg')+';base64,'+r.data);
+  }catch(e){return null}
+}
+const isbn10=i=>{i=String(i||'').replace(/[^0-9Xx]/g,'');if(i.length===10)return i.toUpperCase();
+  if(i.length===13&&i.startsWith('978')){const b=i.slice(3,12);let s=0;for(let k=0;k<9;k++)s+=(10-k)*(+b[k]);const c=(11-s%11)%11;return b+(c===10?'X':String(c))}return ''};
+/* Google Books: portada por ISBN o, sin él, por título y autor (se exige que coincidan) */
+async function googleCover(b,isbn){
+  const a1=String(b.author||'').split(/;|&|\/|,(?=\s*\S+\s+\S)| y | and /)[0].trim();
+  const q=isbn&&isbn.length>=10?'isbn:'+isbn:'intitle:'+queryTitle(b.title)+(a1?' inauthor:'+a1:'');
+  const j=await getJson('https://www.googleapis.com/books/v1/volumes?printType=books&maxResults=10&fields=items(volumeInfo(title,authors,imageLinks))&q='+encodeURIComponent(q),8000,2);
+  if(!j)return undefined;
+  for(const it of (j.items||[])){
+    const v=it.volumeInfo||{},l=v.imageLinks&&(v.imageLinks.thumbnail||v.imageLinks.smallThumbnail);if(!l)continue;
+    if(!(isbn&&isbn.length>=10)){
+      if(!titleOk(v.title,b.title))continue;
+      if(a1&&!(v.authors||[]).some(x=>aSim(x,b.author)))continue;
+    }
+    const u=l.replace(/^http:/,'https:').replace(/&edge=curl/,'').replace(/zoom=\d/,'zoom=1');
+    const img=await nativeImg(u);if(img)return img;
+  }
+  return null;
 }
 const I_CV='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="M20 16l-4.5-4.5L7 20"/></svg>';
 function coversForm(){
@@ -2688,6 +2743,127 @@ async function wrapImage(o,mode){
     else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
   }catch(e){toast(t('wrapErr'))}
 }
+/* Video del resumen: el resumen completo dibujado como una imagen larga (solo los meses con libros) y un video
+   vertical que la recorre de arriba abajo, con una pausa corta en cada mes. Se graba del lienzo con MediaRecorder. */
+async function wrapLong(o){
+  const W=1080,P=80,SER="Fraunces, Georgia, serif",SANS="'DM Sans', system-ui, sans-serif";
+  try{await Promise.race([Promise.all([document.fonts.load('600 90px Fraunces'),document.fonts.load('600 40px "DM Sans"')]),new Promise(r=>setTimeout(r,1200))])}catch(e){}
+  const load=u=>new Promise(res=>{if(!u)return res(null);const im=new Image();if(!/^data:|^blob:/.test(u))im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=u});
+  const months=o.months.filter(m=>m.books.length);
+  const all=[].concat(...months.map(m=>m.books)),imgs=new Map();
+  await Promise.all(all.map(async b=>{imgs.set(b,await load(b.cover))}));
+  const cols=4,gap=24,cw=Math.floor((W-2*P-(cols-1)*gap)/cols),ch=Math.round(cw*1.5),cellH=ch+16+40,rowGap=26;
+  const HEAD=930,MON_T=150,MON_GAP=70;
+  let h=HEAD;const stops=[];
+  months.forEach(m=>{stops.push(h);const rows=Math.ceil(m.books.length/cols);h+=MON_T+rows*cellH+(rows-1)*rowGap+MON_GAP});
+  h+=140;
+  const H=Math.min(30000,Math.max(1920,h));
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const rr=(px,py,w,hh,r)=>{x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+hh,r);x.arcTo(px+w,py+hh,px,py+hh,r);x.arcTo(px,py+hh,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()};
+  const fit=(txt,font,max,px)=>{let n=px;do{x.font=font.replace('#',n);if(x.measureText(txt).width<=max)break;n-=2}while(n>20);return n};
+  const ell=(txt,max)=>{txt=String(txt||'');if(x.measureText(txt).width<=max)return txt;while(txt.length>1&&x.measureText(txt+'…').width>max)txt=txt.slice(0,-1);return txt.trimEnd()+'…'};
+  /* fondo: el mismo degradado de la imagen, repetido por tramos para que no se aplane en lo largo */
+  const g=x.createLinearGradient(0,0,W*.4,Math.min(H,4000));g.addColorStop(0,'#5d2680');g.addColorStop(.45,'#3b1552');g.addColorStop(1,'#1d0a2b');x.fillStyle=g;x.fillRect(0,0,W,H);
+  if(H>4000){x.fillStyle='#1d0a2b';x.fillRect(0,4000,W,H-4000)}
+  for(let y=0;y<H;y+=1900){const rg=x.createRadialGradient(y/1900%2?-80:W+80,y+500,0,y/1900%2?-80:W+80,y+500,900);rg.addColorStop(0,'rgba(200,140,240,.16)');rg.addColorStop(1,'rgba(200,140,240,0)');x.fillStyle=rg;x.fillRect(0,Math.max(0,y-450),W,1950)}
+  const rg=x.createRadialGradient(W*.92,-60,0,W*.92,-60,980);rg.addColorStop(0,'rgba(255,255,255,.24)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,1200);
+  x.textBaseline='alphabetic';x.textAlign='left';
+  x.fillStyle='rgba(255,255,255,.78)';x.font=`600 38px ${SANS}`;x.fillText('To be read',P,130);
+  x.fillStyle='#fff';fit(o.title,`600 #px ${SER}`,W-2*P,170);x.fillText(o.title,P,300);
+  x.fillStyle='rgba(255,255,255,.72)';x.font=`500 40px ${SANS}`;x.fillText(o.sub,P,372);
+  const T=o.tiles.slice(0,4),tw=440,th=190,gx=40,gy=34;
+  T.forEach((it,i)=>{const px=P+(i%2)*(tw+gx),py=450+Math.floor(i/2)*(th+gy);
+    x.fillStyle='rgba(255,255,255,.12)';rr(px,py,tw,th,34);x.fill();x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=2;rr(px,py,tw,th,34);x.stroke();
+    x.fillStyle='rgba(255,255,255,.75)';x.font=`600 30px ${SANS}`;x.fillText(String(it[0]).toUpperCase(),px+32,py+58);
+    x.fillStyle='#fff';const f=fit(String(it[1]),`600 #px ${SER}`,tw-64,82);x.font=`600 ${f}px ${SER}`;x.fillText(String(it[1]),px+32,py+152)});
+  months.forEach((m,mi)=>{let y=stops[mi];
+    x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();
+    x.fillStyle='#fff';x.font=`600 66px ${SER}`;x.fillText(m.name,P,y+86);
+    x.fillStyle='rgba(255,255,255,.72)';x.font=`500 32px ${SANS}`;x.fillText(m.sum,P,y+132);
+    y+=MON_T;
+    m.books.forEach((b,i)=>{const px=P+(i%cols)*(cw+gap),py=y+Math.floor(i/cols)*(cellH+rowGap);
+      x.save();x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=22;x.shadowOffsetY=10;x.fillStyle='#2a0f3b';rr(px,py,cw,ch,14);x.fill();x.restore();
+      x.save();rr(px,py,cw,ch,14);x.clip();const im=imgs.get(b);
+      if(im)x.drawImage(im,px,py,cw,ch);
+      else{let hh=0;for(const c2 of String(b.title||''))hh=(hh*31+c2.charCodeAt(0))%360;const gg=x.createLinearGradient(px,py,px+cw,py+ch);gg.addColorStop(0,`hsl(${hh} 45% 42%)`);gg.addColorStop(1,`hsl(${(hh+40)%360} 50% 26%)`);x.fillStyle=gg;x.fillRect(px,py,cw,ch);
+        x.fillStyle='rgba(255,255,255,.9)';x.textAlign='center';x.font=`600 ${Math.round(cw*.42)}px ${SER}`;x.fillText((String(b.title||'·').trim()[0]||'·').toUpperCase(),px+cw/2,py+ch/2+cw*.15);x.textAlign='left'}
+      x.restore();x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;rr(px,py,cw,ch,14);x.stroke();
+      x.fillStyle='rgba(255,255,255,.88)';x.font=`500 26px ${SANS}`;x.fillText(ell(b.title,cw),px,py+ch+42)})});
+  x.fillStyle='rgba(255,255,255,.55)';x.font=`500 30px ${SANS}`;x.textAlign='center';x.fillText(o.foot,W/2,H-70);x.textAlign='left';
+  return {c,stops,H};
+}
+function vidMime(){
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return null;
+  for(const m of ['video/mp4;codecs=avc1.42E01E','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm']){try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}}
+  return null;
+}
+/* línea de tiempo del recorrido: pausa al principio, paradas en cada mes (con su título arriba), pausa al final */
+function wrapPlan(stops,H,VH){
+  const max=Math.max(0,H-VH),pts=[0];
+  stops.forEach(s=>{const y=Math.min(max,Math.max(0,s-60));if(y-pts[pts.length-1]>120)pts.push(y)});
+  if(max-pts[pts.length-1]>40)pts.push(max);
+  let speed=520;const hold=.9,first=1.6,last=2;
+  const dist=pts.slice(1).reduce((a,y,i)=>a+(y-pts[i]),0);
+  const moveT=d=>Math.max(.7,d/speed);
+  let total=first+last+(pts.length-2>0?(pts.length-2)*hold:0)+pts.slice(1).reduce((a,y,i)=>a+moveT(y-pts[i]),0);
+  if(total>45){speed*=total/45;total=45}
+  const seg=[];let t=0;
+  seg.push({t0:0,t1:first,a:0,b:0});t=first;
+  for(let i=1;i<pts.length;i++){const d=moveT(pts[i]-pts[i-1]);seg.push({t0:t,t1:t+d,a:pts[i-1],b:pts[i]});t+=d;
+    const hd=i===pts.length-1?last:hold;seg.push({t0:t,t1:t+hd,a:pts[i],b:pts[i]});t+=hd}
+  if(pts.length===1){seg.push({t0:t,t1:t+last,a:0,b:0});t+=last}
+  return {seg,dur:t};
+}
+async function wrapVideo(o,mode){
+  const mime=vidMime();if(!mime){toast(t('wrapVidNo'));return}
+  let cancel=false;
+  openSheet(`${hero(medal('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>'),t('wrapVidT'),'')}
+    <p class="lead" id="wvp">${t('wrapVidPrep')}</p><div class="wvbar"><i id="wvb"></i></div>
+    <div class="btns"><button type="button" class="btn" id="wvx">${t('cancel')}</button></div>`);
+  onDismiss=()=>{cancel=true};
+  $('#wvx').onclick=()=>{cancel=true;closeSheet()};
+  /* si la app pasa a segundo plano el lienzo deja de dibujarse y el video saldría a saltos: se cancela */
+  const onHide=()=>{if(document.hidden&&!cancel){cancel=true;try{closeSheet()}catch(e){}toast(t('wrapVidBg'))}};document.addEventListener('visibilitychange',onHide);
+  try{
+    const L=await wrapLong(o);if(cancel)return;
+    const VW=720,VH=1280,k=VW/1080,srcH=Math.round(VH/k);
+    const v=document.createElement('canvas');v.width=VW;v.height=VH;const x=v.getContext('2d');
+    const plan=wrapPlan(L.stops,L.H,srcH);
+    const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    const yAt=s=>{for(const g of plan.seg)if(s<=g.t1){const p=g.t1>g.t0?(s-g.t0)/(g.t1-g.t0):1;return g.a+(g.b-g.a)*ease(Math.min(1,Math.max(0,p)))}return plan.seg[plan.seg.length-1].b};
+    const draw=s=>{const y=Math.round(yAt(s));x.drawImage(L.c,0,y,1080,srcH,0,0,VW,VH);
+      const f=s<.4?1-s/.4:s>plan.dur-.5?(s-(plan.dur-.5))/.5:0;if(f>0){x.fillStyle=`rgba(20,8,30,${Math.min(1,f)})`;x.fillRect(0,0,VW,VH)}};
+    draw(0);
+    const st=v.captureStream(30),rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:6000000}),parts=[];
+    rec.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+    const done=new Promise(r=>rec.onstop=r);
+    rec.start(500);
+    const t0=performance.now();
+    await new Promise(res=>{const step=()=>{if(cancel){res();return}const s=(performance.now()-t0)/1000;draw(Math.min(s,plan.dur));
+      const pc=Math.min(100,Math.round(s/plan.dur*100)),pe=$('#wvp'),pb=$('#wvb');if(pe)pe.textContent=t('wrapVidRec',pc);if(pb)pb.style.width=pc+'%';
+      if(s>=plan.dur+.15){res();return}requestAnimationFrame(step)};requestAnimationFrame(step)});
+    document.removeEventListener('visibilitychange',onHide);
+    rec.stop();await done;try{st.getTracks().forEach(tr=>tr.stop())}catch(e){}
+    if(cancel)return;
+    const type=mime.split(';')[0],ext=type==='video/mp4'?'mp4':'webm',blob=new Blob(parts,{type}),name=`wrap-${o.year}.${ext}`;
+    closeSheet();
+    if(mode==='save'){
+      const FO=CAP&&CAP.FileOpener;
+      if(FO&&FO.saveDownload){await FO.saveDownload({name,data:await blobB64(blob),mime:type});toast(t('wrapVidSaved'))}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+      return;
+    }
+    if(CAP&&CAP.Filesystem&&CAP.Share){
+      await CAP.Filesystem.writeFile({path:name,data:await blobB64(blob),directory:'CACHE'});
+      const {uri}=await CAP.Filesystem.getUri({path:name,directory:'CACHE'});
+      try{await CAP.Share.share({title:name,files:[uri]})}catch(e){if(/cancel/i.test(String(e&&(e.message||e))))return;throw e}
+      return;
+    }
+    const f=new File([blob],name,{type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name})}catch(e){if(e&&e.name==='AbortError')return;throw e}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  }catch(e){try{closeSheet()}catch(x){}toast(t('wrapVidErr'))}
+}
 /* Wrap del año: los libros leídos ese año (por su fecha de lectura) agrupados por mes, con sus páginas y,
    si lo tienen registrado, el tiempo de lectura. Los leídos "sin fecha" no entran (no se sabe de qué año son). */
 function wrapForm(year){
@@ -2726,17 +2902,18 @@ function wrapForm(year){
   if(bs.length){
     /* para la imagen: lo mejor valorado primero (a igual valoración, por fecha) */
     const ranked=bs.slice().sort((a,z)=>((z.rating||0)-(a.rating||0))||(a.readAt-z.readAt));
-    const info={year,title:t('wrapT',year),sub:t('wrapSub'),tiles:tiles.map(([ic,l,v])=>[cap(String(l)),String(v)]),books:ranked,more:Math.max(0,ranked.length-15),moreT:t('wrapMore',Math.max(0,ranked.length-15)),foot:'To be read'};
+    const months=byM.map((l,i)=>{const mp=l.reduce((a,b)=>a+pg(b),0),mt=l.reduce((a,b)=>a+tm(b),0),sm=[t('wrapBk',l.length)];if(mp)sm.push(mp.toLocaleString(CFG.lang)+' '+t('pagesU'));if(mt)sm.push(ft(mt));return {name:cap(mname.format(new Date(year,i,1))),sum:sm.join(' · '),books:l}});
+    const info={months,year,title:t('wrapT',year),sub:t('wrapSub'),tiles:tiles.map(([ic,l,v])=>[cap(String(l)),String(v)]),books:ranked,more:Math.max(0,ranked.length-15),moreT:t('wrapMore',Math.max(0,ranked.length-15)),foot:'To be read'};
     /* botón de compartir en la cabecera; abre una hoja con las dos opciones */
     const hr=document.querySelector('#view .vhrow');
     if(hr){
       hr.insertAdjacentHTML('beforeend',`<button type="button" class="vback vact" id="wimg" aria-label="${esc(t('wrapShare'))}">${WI('<path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/>').replace('width="18" height="18"','width="20" height="20"')}</button>`);
       $('#wimg').onclick=()=>{
-        openSheet(`${hero(medal(WI('<path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/>').replace('width="18" height="18"','width="26" height="26"')),t('wrapImgT'),'')}
-          <p class="lead">${t('wrapImgAsk')}</p>
-          <div class="btns"><button type="button" class="btn" id="wsv">${t('wrapSave')}</button><button type="button" class="btn main" id="wsh">${t('wrapShare')}</button></div>`);
-        $('#wsv').onclick=()=>{closeSheet();wrapImage(info,'save')};
-        $('#wsh').onclick=()=>{closeSheet();wrapImage(info,'share')};
+        const IS=WI('<path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/>').replace('width="18" height="18"','width="20" height="20"'),ID=WI('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>').replace('width="18" height="18"','width="20" height="20"');
+        const card=(k,lab,play)=>`<div class="wcard"><div class="wth${play?' v':''}"><i></i><i></i><i></i><i></i><i></i><i></i>${play?'<b></b>':''}</div><div class="wcl">${lab}</div>
+          <div class="wci"><button type="button" class="wb main" data-a="share" data-k="${k}" aria-label="${esc(t('wrapShare'))}">${IS}</button><button type="button" class="wb" data-a="save" data-k="${k}" aria-label="${esc(t('wrapSave'))}">${ID}</button></div></div>`;
+        openSheet(`<div class="wcards">${card('img',t('wrapImgS'),0)}${card('vid',t('wrapVidS'),1)}</div>`);
+        document.querySelectorAll('.wcards .wb').forEach(x=>x.onclick=()=>{const k=x.dataset.k,m=x.dataset.a;closeSheet();if(k==='img')wrapImage(info,m);else setTimeout(()=>wrapVideo(info,m),320)});
       };
     }
   }
@@ -2895,28 +3072,31 @@ function rdrWire(){
 let cfgSnap=null;
 /* ---------- Tema: claro / oscuro / sistema ---------- */
 const MQ_DARK=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
-const effTheme=()=>(CFG.theme==='dark'||(CFG.theme!=='light'&&MQ_DARK&&MQ_DARK.matches))?'dark':'light';
+const thMin=v=>{const m=/^(\d{1,2}):(\d{2})$/.exec(v||'');return m?(+m[1])*60+(+m[2]):null};
+function thNight(){const a=thMin(CFG.thA),b=thMin(CFG.thB);if(a==null||b==null||a===b)return null;const d=new Date(),n=d.getHours()*60+d.getMinutes();return a<b?(n>=a&&n<b):(n>=a||n<b)}
+const effTheme=()=>{
+  if(CFG.theme==='dark')return 'dark';if(CFG.theme==='light')return 'light';
+  if(CFG.theme==='time'){const n=thNight();if(n!=null)return n?'dark':'light'}
+  return (MQ_DARK&&MQ_DARK.matches)?'dark':'light'};
 let themeLast=null;
-/* el lector sigue al tema de la app (al revés no): cuando el tema de la app cambia, el del lector se pone igual */
-function syncReaderTheme(e){
-  try{
-    const last=localStorage.getItem('por-leer-theme-eff');
-    localStorage.setItem('por-leer-theme-eff',e);
-    if(last===null||last===e)return;      /* la primera vez no se toca el tema que ya tenías en el lector */
-    let rd={};try{rd=JSON.parse(localStorage.getItem('por-leer-lector')||'{}')||{}}catch(x){rd={}}
-    if(Array.isArray(rd)||typeof rd!=='object')rd={};
-    rd.theme=e;delete rd.fg;localStorage.setItem('por-leer-lector',JSON.stringify(rd));   /* al cambiar de tema el color de letra vuelve a automático */
-  }catch(x){}
-}
+/* avisa a la parte nativa (fondo de ventana y pantalla de inicio): modo y horas */
+function nativeNight(){try{const fo=CAP&&CAP.FileOpener;if(fo&&fo.setNight)fo.setNight({mode:CFG.theme||'system',a:CFG.thA||'20:00',b:CFG.thB||'07:00'}).catch(()=>{})}catch(x){}}
 function applyTheme(rerender){
   const e=effTheme();
   const root=document.documentElement,chg=themeLast!==null&&root.getAttribute('data-theme')!==e;
   if(chg){root.classList.add('tswitch');clearTimeout(applyTheme.t);applyTheme.t=setTimeout(()=>root.classList.remove('tswitch'),380)}
   root.setAttribute('data-theme',e);
-  try{const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',e==='dark'?'#1a1220':'#ece3ef')}catch(x){}
-  if(e!==themeLast){const first=themeLast===null;themeLast=e;syncReaderTheme(e);if(!first&&rerender){try{render(false)}catch(x){}}}
+  try{const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',e==='dark'?'#1b1222':'#ece3ef')}catch(x){}
+  /* el color del tema entra al instante (son variables CSS); la lista, que recalcula los
+     colores de los géneros, se repinta en el fotograma siguiente: en teléfonos lentos
+     el cambio se ve inmediato en vez de quedarse trabado */
+  if(e!==themeLast){const first=themeLast===null;themeLast=e;
+    if(!first&&rerender){clearTimeout(applyTheme.r);applyTheme.r=setTimeout(()=>{try{render(false)}catch(x){}},0)}}
+  nativeNight()
 }
 try{MQ_DARK&&MQ_DARK.addEventListener('change',()=>{if(CFG.theme==='system')applyTheme(true)})}catch(e){}
+setInterval(()=>{if(CFG.theme==='time'&&!document.hidden)applyTheme(true)},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CFG.theme==='time')applyTheme(true)});
 function applyCfg(){applyTheme(false);saveCfg();coll=new Intl.Collator(CFG.lang,{sensitivity:'base',numeric:true});applyStatic();render(false)}
 /* iconos de los ajustes: todos del mismo tamaño (18 px) y trazo */
 const SICS=(d,n)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px">${d}</svg>`;
@@ -2934,7 +3114,8 @@ function settingsForm(){
     <div class="sec">${t('language')}</div>
     <div class="seg" id="slang"><button type="button" data-l="es" aria-pressed="${CFG.lang==='es'}">Español</button><button type="button" data-l="en" aria-pressed="${CFG.lang==='en'}">English</button></div>
     <div class="sec">${t('themeT')}</div>
-    <div class="seg three" id="stheme">${[['light',t('thLight'),'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'],['dark',t('thDark'),'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'],['system',t('thSys'),'<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/>']].map(([k,l,d])=>`<button type="button" data-th="${k}" aria-pressed="${CFG.theme===k}">${SICS(d,16)}<span>${l}</span></button>`).join('')}</div>
+    <div class="seg four" id="stheme">${[['light',t('thLight'),'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'],['dark',t('thDark'),'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'],['system',t('thSys'),'<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/>'],['time',t('thTime'),'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>']].map(([k,l,d])=>`<button type="button" data-th="${k}" aria-pressed="${CFG.theme===k}">${SICS(d,16)}<span>${l}</span></button>`).join('')}</div>
+    <div class="ndrow" id="sthtm"${CFG.theme==='time'?'':' hidden'} style="display:flex;align-items:center;gap:8px;margin:8px 2px 0"><span style="flex:1;color:var(--ink2);font-size:14px">${t('thFrom')}</span><input type="time" id="sthA" value="${CFG.thA||'20:00'}"><i>→</i><input type="time" id="sthB" value="${CFG.thB||'07:00'}"></div>
     <div class="sec">${t('sortT')}</div>
     <div class="group">
       <div class="srow"><div class="stx"><div>${t('sortDoneL')}</div></div>
@@ -2990,7 +3171,9 @@ function settingsForm(){
     if(k==='updNotify'){const ok=await updWatch(v,true);if(!ok){sw.setAttribute('aria-checked','false');toast(t('updNotifDenied'));return}}
     if(k==='autoOpen'||k==='expandReading')ui.open={};set(k,v)}});
   $('#stheme').onclick=e=>{const x=e.target.closest('[data-th]');if(!x)return;CFG.theme=x.dataset.th;saveCfg();
-    $('#stheme').querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===CFG.theme)));applyTheme(true)};
+    $('#stheme').querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===CFG.theme)));
+    const tm=$('#sthtm');if(tm)tm.hidden=CFG.theme!=='time';applyTheme(true)};
+  [['#sthA','thA'],['#sthB','thB']].forEach(([q,k])=>{const i=$(q);if(i)i.onchange=()=>{if(/^\d{1,2}:\d{2}$/.test(i.value)){CFG[k]=i.value;saveCfg();applyTheme(true);nativeNight()}}});
   updPaint();$('#supd').onclick=updClick;
   $('#sexp').onclick=exportBackup;
   armDelete($('#simp'),()=>{const fi=$('#jsonfile');fi.onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -3093,7 +3276,7 @@ async function updClick(){
     if(UPD&&UPD.url){
       updPct=0;updPaint();
       const r=await installUpdate(p=>{updPct=p;updPaint()});updPct=-1;
-      if(r==='perm')toast(t('updNeedPerm'));else if(r==='fail')toast(t('updDlFail'));
+      if(r==='perm')toast(t('updNeedPerm'));else if(r==='fail')toast(t('updDlFail'));else if(r==='ok')toast(t('updOpened'));
       updPaint();return;
     }
     updPaint(t('updChecking'));
@@ -3138,8 +3321,11 @@ function wireNotifOpen(){
   try{fo.addListener('openAction',async e=>{try{await fo.launchAction()}catch(x){}if(e&&e.action==='update')openUpdateRow()})}catch(e){}
   fo.launchAction().then(r=>{if(r&&r.action==='update')setTimeout(openUpdateRow,700)}).catch(()=>{});
 }
+/* red muy lenta o "ahorro de datos": lo de fondo se deja para otro momento
+   (lo que pidas a mano sigue funcionando igual) */
+function slowNet(){try{const c=navigator.connection;return !!(c&&(c.saveData||/^(slow-)?2g$/.test(c.effectiveType||'')))}catch(e){return false}}
 function autoUpdateCheck(){
-  if(!CAP||!CFG.updNotify||navigator.onLine===false)return;
+  if(!CAP||!CFG.updNotify||navigator.onLine===false||slowNet())return;
   let last=0;try{last=+localStorage.getItem('por-leer-upd')||0}catch(e){}
   if(Date.now()-last<12*3600*1000)return;
   const autoUpd=async()=>{if(bgHold(autoUpd))return;if(await checkUpdate()==='ok'&&UPD&&UPD.url)toast(t('updAvail',UPD.ver))};
@@ -3538,8 +3724,11 @@ setTimeout(()=>{try{updWatchBoot()}catch(e){}try{wireNotifOpen()}catch(e){}},120
    se baja el lector nuevo en segundo plano. Si el lector no está instalado no se hace nada. */
 function rdrAutoUpdate(){
   if(!CAP||!CFG.rdrVer||CFG.rdrVer===VERSION||navigator.onLine===false)return;
+  /* con la red muy lenta o en ahorro de datos no se descarga sola: se deja para la próxima
+     vez que abras la app con buena conexión (en Ajustes puedes actualizarlo a mano cuando quieras) */
+  if(slowNet())return;
   setTimeout(async()=>{
-    if(rdrBusy)return;
+    if(rdrBusy||document.hidden||slowNet())return;
     /* mientras se actualiza, la sección del lector en Ajustes lo dice */
     rdrBusy=true;rdrUpd=true;rdrPct=-1;rdrPaint();
     try{await rdrInstall(p=>{rdrPct=p;const e=$('#srdr .stx small');if(e)e.textContent=p>=0?p+'%':'…'});toast(t('lxUpdated'))}catch(e){}

@@ -11,6 +11,7 @@ GitHub Actions compila el APK automáticamente en cada cambio.
 | `www/styles.css` | Todos los estilos de la app. |
 | `www/app.js` | Toda la lógica de la app. |
 | `www/lib/` | Librerías para leer .epub (JSZip) y .pdf (pdf.js). |
+| `reader/lector.js`, `reader/lector.css` | Lector integrado (módulo aparte, va en `lector.zip`). Abre .epub y .pdf; el PDF se dibuja con pdf.js dentro del mismo lector. |
 | `assets/` | Icono y pantalla de inicio (se generan los tamaños de Android solos). |
 | `scripts/configure-android.js` | Pone versión, icono y firma en el proyecto Android. La clave de firma va dentro de este archivo: **siempre la misma**, por eso el APK se actualiza sin desinstalar. |
 | `.github/workflows/android.yml` | Compila el APK y lo publica en *Releases*. |
