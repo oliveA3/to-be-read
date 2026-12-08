@@ -164,6 +164,11 @@ fs.writeFileSync(gradlePath, g);
   if (!/POST_NOTIFICATIONS/.test(m)) {
     m = m.replace(/<application\b/, '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <application');
   }
+  // Búsquedas largas (páginas, portadas) que siguen aunque la app pase a segundo plano: servicio en primer plano con su notificación
+  if (!/KeepAliveService/.test(m)) {
+    m = m.replace(/<application\b/, '<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <application');
+    m = m.replace('</application>', '        <service android:name=".KeepAliveService" android:exported="false" android:foregroundServiceType="dataSync" />\n    </application>');
+  }
   if (!/\.UpdateReceiver/.test(m)) {
     const rcv2 = '        <receiver android:name=".UpdateReceiver" android:exported="false">\n'
       + '            <intent-filter>\n'
@@ -583,6 +588,44 @@ fs.writeFileSync(gradlePath, g);
     '        act.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(col));',
     '    }',
     '',
+    '    /** Ajustes del lector: copia nativa (SharedPreferences, commit síncrono) para que valgan en todos los libros. */',
+    '    @PluginMethod',
+    '    public void prefsSet(PluginCall call) {',
+    '        JSObject r = new JSObject();',
+    '        try {',
+    '            String v = call.getString("json", "");',
+    '            getContext().getSharedPreferences("tbr_reader", 0).edit().putString("p", v).commit();',
+    '            r.put("ok", true);',
+    '        } catch (Exception e) { r.put("ok", false); }',
+    '        call.resolve(r);',
+    '    }',
+    '',
+    '    @PluginMethod',
+    '    public void prefsGet(PluginCall call) {',
+    '        JSObject r = new JSObject();',
+    '        try { r.put("json", getContext().getSharedPreferences("tbr_reader", 0).getString("p", "")); }',
+    '        catch (Exception e) { r.put("json", ""); }',
+    '        call.resolve(r);',
+    '    }',
+    '',
+    '    /** Mantiene viva la app mientras hace una búsqueda larga y la deja en segundo plano (servicio en primer plano con notificación). */',
+    '    @PluginMethod',
+    '    public void keepAlive(PluginCall call) {',
+    '        JSObject r = new JSObject();',
+    '        try {',
+    '            Context c = getContext();',
+    '            boolean on = Boolean.TRUE.equals(call.getBoolean("on", true));',
+    '            boolean done = Boolean.TRUE.equals(call.getBoolean("done", false));',
+    '            if (!on && !KeepAliveService.active) { r.put("ok", true); call.resolve(r); return; }',
+    '            Intent i = new Intent(c, KeepAliveService.class);',
+    '            i.putExtra("title", call.getString("title", "To be read"));',
+    '            i.putExtra("text", call.getString("text", ""));',
+    '            i.putExtra("done", !on || done);',
+    '            if (on && !KeepAliveService.active && Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i);',
+    '            r.put("ok", true);',
+    '        } catch (Exception e) { r.put("ok", false); }',
+    '        call.resolve(r);',
+    '    }',
     '    /** Permiso para mostrar notificaciones (Android 13 o superior; antes no hace falta). */',
     '    @PluginMethod',
     '    public void notifPerm(PluginCall call) {',
@@ -1921,6 +1964,73 @@ public class UpdateReceiver extends BroadcastReceiver {
 `.replace(/__APPID__/g, appId));
   console.log('Android: aviso diario de versión nueva listo');
 
+  fs.writeFileSync(path.join(javaDir, 'KeepAliveService.java'), String.raw`package __APPID__;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ServiceInfo;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.PowerManager;
+
+/** Servicio en primer plano: mientras la app busca páginas o portadas, Android no la congela al pasar a segundo plano. */
+public class KeepAliveService extends Service {
+    static volatile boolean active = false;
+    private PowerManager.WakeLock lock;
+
+    @Override public IBinder onBind(Intent i) { return null; }
+
+    @Override
+    public int onStartCommand(Intent in, int flags, int startId) {
+        String title = in != null && in.getStringExtra("title") != null ? in.getStringExtra("title") : "To be read";
+        String text = in != null && in.getStringExtra("text") != null ? in.getStringExtra("text") : "";
+        boolean done = in != null && in.getBooleanExtra("done", false);
+        NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        Notification.Builder b;
+        if (Build.VERSION.SDK_INT >= 26) {
+            if (nm != null) nm.createNotificationChannel(new NotificationChannel("keepalive", title, NotificationManager.IMPORTANCE_LOW));
+            b = new Notification.Builder(this, "keepalive");
+        } else {
+            b = new Notification.Builder(this);
+        }
+        Intent open = new Intent(this, MainActivity.class);
+        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent tap = PendingIntent.getActivity(this, 7413, open, PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0));
+        b.setSmallIcon(done ? android.R.drawable.stat_sys_download_done : android.R.drawable.stat_notify_sync)
+         .setContentTitle(title).setContentText(text).setContentIntent(tap).setOnlyAlertOnce(true)
+         .setOngoing(!done).setAutoCancel(done);
+        if (done) {
+            active = false;
+            release();
+            if (Build.VERSION.SDK_INT >= 24) stopForeground(Service.STOP_FOREGROUND_DETACH); else stopForeground(false);
+            if (nm != null) nm.notify(7413, b.build());     // el aviso final se queda, ya sin ser fijo
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        active = true;
+        try {
+            if (lock == null) {
+                PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+                if (pm != null) { lock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "tbr:search"); lock.acquire(30 * 60 * 1000L); }
+            }
+        } catch (Exception e) { }
+        if (Build.VERSION.SDK_INT >= 29) startForeground(7413, b.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+        else startForeground(7413, b.build());
+        return START_NOT_STICKY;
+    }
+
+    private void release() { try { if (lock != null && lock.isHeld()) lock.release(); } catch (Exception e) { } lock = null; }
+
+    @Override public void onDestroy() { active = false; release(); super.onDestroy(); }
+}
+`.replace(/__APPID__/g, appId));
+  console.log('Android: servicio de búsquedas en segundo plano listo');
+
   fs.writeFileSync(path.join(javaDir, 'MainActivity.java'), [
     'package ' + appId + ';',
     '',
@@ -1938,6 +2048,13 @@ public class UpdateReceiver extends BroadcastReceiver {
     '        // sin el efecto de "estirar" al llegar al borde: estiraba toda la vista y movía la barra de abajo',
     '        try { getBridge().getWebView().setOverScrollMode(View.OVER_SCROLL_NEVER); } catch (Exception e) { }',
     '    }',
+    '    // mientras una búsqueda larga sigue en segundo plano, la página no se pausa (si no, sus temporizadores se detienen)',
+    '    private void keepRunning() {',
+    '        if (!KeepAliveService.active) return;',
+    '        try { getBridge().getWebView().onResume(); getBridge().getWebView().resumeTimers(); } catch (Exception e) { }',
+    '    }',
+    '    @Override public void onPause() { super.onPause(); keepRunning(); }',
+    '    @Override public void onStop() { super.onStop(); keepRunning(); }',
     '}',
     ''
   ].join('\n'));

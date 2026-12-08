@@ -95,7 +95,23 @@ const DEF = { theme:'light', fs:18, lh:1.55, pad:22, anim:'slide', dim:0, mode:'
 const CK = 'por-leer-lector';
 let P = (() => { try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem(CK) || '{}')); } catch (e) { return { ...DEF }; } })();
 if (P.anim === 'fade') P.anim = 'slide';   /* el efecto "desvanecer" ya no existe */
-const savePrefs = () => { try { localStorage.setItem(CK, JSON.stringify(P)); } catch (e) {} };
+/* Ajustes globales: se guardan en localStorage y en una copia nativa; al abrir cualquier libro se toma la más reciente */
+const savePrefs = () => {
+  P._t = Date.now();
+  let j = ''; try { j = JSON.stringify(P); localStorage.setItem(CK, j); } catch (e) {}
+  try { const fo = window.TBR && window.TBR.FO && window.TBR.FO(); if (fo && fo.prefsSet) fo.prefsSet({ json: j }).catch(() => {}); } catch (e) {}
+};
+async function prefsSync() {
+  try {
+    const fo = window.TBR && window.TBR.FO && window.TBR.FO(); if (!fo || !fo.prefsGet) return false;
+    const r = await fo.prefsGet(); const n = r && r.json ? JSON.parse(r.json) : null;
+    if (n && typeof n === 'object' && (n._t || 0) > (P._t || 0)) { Object.assign(P, DEF, n); try { localStorage.setItem(CK, JSON.stringify(P)); } catch (e) {} return true; }
+    if (!n || (n._t || 0) < (P._t || 0)) savePrefs();
+  } catch (e) {}
+  return false;
+}
+addEventListener('pagehide', () => { try { savePrefs(); } catch (e) {} });
+document.addEventListener('visibilitychange', () => { if (document.hidden) try { savePrefs(); } catch (e) {} });
 
 /* ---------- lectura del epub ---------- */
 const XML = new DOMParser();
@@ -5350,6 +5366,9 @@ function pdfDrop() {
 
 /* ---------- entrada pública ---------- */
 async function open(b) {
+  /* ajustes globales: tomar la copia más reciente (local o nativa) para que valgan en todos los libros */
+  try { const L = JSON.parse(localStorage.getItem(CK) || 'null'); if (L && (L._t || 0) > (P._t || 0)) Object.assign(P, DEF, L); } catch (e) {}
+  try { await Promise.race([prefsSync(), new Promise(r => setTimeout(r, 800))]); } catch (e) {}
   if (!el) build();
   if (PM) pdfDrop();
   cur = b.id; openedAt = performance.now();

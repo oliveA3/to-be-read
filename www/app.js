@@ -49,7 +49,7 @@ const I18N={
   noMatch:'Ningún libro coincide con estos filtros.',emptyList:'Tu lista está vacía. Pulsa + para añadir tu primer libro.',
   newBook:'Nuevo libro',addCover:'Añadir portada',removeCover:'Quitar portada',detected:'Datos detectados en el archivo. Revísalos antes de guardar.',
   title:'Título',author:'Autor',status:'Estado',toRead:'Por leer',isRead:'Leído',rating:'Valoración',halfHint:'Toca la mitad izquierda de una estrella para media.',
-  noSaga:'Sin serie',newSagaOpt:'Nueva serie…',sagaNo:'Orden',none:'Ninguno',uniOrder:'Orden',newSagaName:'Nombre de la nueva serie',readAtL:'Fecha de lectura',themeT:'Tema',thSys:'Sistema',thLight:'Claro',thDark:'Oscuro',thTime:'Horario',thFrom:'De noche, desde / hasta',wrapBtn:'Resumen del año',wrapNone:'Sin lecturas',wrapT:y=>`Resumen ${y}`,wrapSub:'Tu año de lectura',wrapShare:'Compartir',wrapSave:'Guardar',wrapImgT:'Compartir el resumen',wrapImgAsk:'Crea una imagen vertical con tu año de lectura para compartirla o guardarla.',wrapMaking:'Creando la imagen…',wrapSaved:'Imagen guardada en Descargas',wrapErr:'No se pudo crear la imagen',wrapImgL:'Imagen',wrapImgS:'Imagen',wrapVidS:'Video',wrapImgD:'Una imagen vertical con el resumen del año.',wrapVidD:'Un video corto que recorre todos los meses con libros.',wrapVidL:'Video desplazándose por el resumen',wrapVidT:'Video del resumen',wrapVidPrep:'Preparando…',wrapVidRec:n=>`Grabando el video… ${n}%`,wrapVidSaved:'Video guardado en Descargas',wrapVidErr:'No se pudo crear el video',wrapVidBg:'Video cancelado: no salgas de la app mientras se graba',wrapVidNo:'Este teléfono no puede crear videos desde la app',wrapImgAsk2:'Una imagen vertical con el resumen, o un video que recorre todos los meses con libros.',wrapMore:n=>`+${n} más`,wrapMoreW:'libros más',wrapFile:'resumen',wrapEmpty:y=>`No hay libros leídos con fecha en ${y}.`,wrapTop:'Mes con más libros',wrapTime:'Tiempo',wrapBk:n=>`${n} ${n===1?'libro':'libros'}`,noDateL:'Sin fecha',stUndated:n=>`${n} ${n===1?'libro leído sin fecha':'libros leídos sin fecha'}`,pgMissT:'Sin páginas',pgMissLead:n=>`No encontré las páginas de ${n===1?'este libro':'estos '+n+' libros'}. Si las sabes, escríbelas aquí.`,pgMissSave:'Guardar',pgMissSaved:n=>`Se guardaron ${n} ${n===1?'libro':'libros'}`,yearPrev:'Año anterior',yearNext:'Año siguiente',
+  noSaga:'Sin serie',newSagaOpt:'Nueva serie…',sagaNo:'Orden',none:'Ninguno',uniOrder:'Orden',newSagaName:'Nombre de la nueva serie',readAtL:'Fecha de lectura',themeT:'Tema',thSys:'Sistema',thLight:'Claro',thDark:'Oscuro',thTime:'Horario',thFrom:'De noche, desde / hasta',wrapBtn:'Resumen del año',wrapNone:'Sin lecturas',wrapT:y=>`Resumen ${y}`,wrapSub:'Tu año de lectura',wrapShare:'Compartir',wrapSave:'Guardar',wrapImgT:'Compartir el resumen',wrapImgAsk:'Crea una imagen vertical con tu año de lectura para compartirla o guardarla.',wrapMaking:'Creando la imagen…',wrapSaved:'Imagen guardada en Descargas',wrapErr:'No se pudo crear la imagen',wrapImgL:'Imagen',wrapImgS:'Imagen',wrapVidS:'Video',wrapImgD:'Una imagen vertical con el resumen del año.',wrapVidD:'Un video corto que recorre todos los meses con libros.',wrapVidL:'Video desplazándose por el resumen',wrapVidT:'Video del resumen',wrapVidPrep:'Preparando…',wrapVidRec:n=>`Grabando el video… ${n}%`,wrapVidSaved:'Video guardado en Descargas',wrapVidErr:'No se pudo crear el video',wrapVidBg:'Video cancelado: no salgas de la app mientras se graba',wrapVidNo:'Este teléfono no puede crear videos desde la app',wrapImgAsk2:'Una imagen vertical con el resumen, o un video que recorre todos los meses con libros.',wrapMore:n=>`+${n} más`,keepT:'To be read · búsqueda en curso',wrapMoreW:'libros más',wrapFile:'resumen',wrapEmpty:y=>`No hay libros leídos con fecha en ${y}.`,wrapTop:'Mes con más libros',wrapTime:'Tiempo',wrapBk:n=>`${n} ${n===1?'libro':'libros'}`,noDateL:'Sin fecha',stUndated:n=>`${n} ${n===1?'libro leído sin fecha':'libros leídos sin fecha'}`,pgMissT:'Sin páginas',pgMissLead:n=>`No encontré las páginas de ${n===1?'este libro':'estos '+n+' libros'}. Si las sabes, escríbelas aquí.`,pgMissSave:'Guardar',pgMissSaved:n=>`Se guardaron ${n} ${n===1?'libro':'libros'}`,yearPrev:'Año anterior',yearNext:'Año siguiente',
   del:'Eliminar',sure:'¿Seguro?',cancel:'Cancelar',save:'Guardar',create:'Crear',
   bookDeleted:'Libro eliminado',missTitle:'Falta el título',missName:'Falta el nombre',unknown:'Autor desconocido',saved:'Cambios guardados',bookAdded:'Libro añadido',
   yourRating:'Tu valoración',ratingSaved:'Valoración guardada',
@@ -147,7 +147,7 @@ const I18N={
   noMatch:'No books match these filters.',emptyList:'Your list is empty. Tap + to add your first book.',
   newBook:'New book',addCover:'Add cover',removeCover:'Remove cover',detected:'Details found in the file. Check them before saving.',
   title:'Title',author:'Author',status:'Status',toRead:'To read',isRead:'Read',rating:'Rating',halfHint:'Tap the left half of a star for a half.',
-  noSaga:'No series',newSagaOpt:'New series…',sagaNo:'Order',none:'None',uniOrder:'Order',newSagaName:'New series name',readAtL:'Date read',themeT:'Theme',thSys:'System',thLight:'Light',thDark:'Dark',thTime:'Schedule',thFrom:'Night, from / to',wrapBtn:'Year wrap',wrapNone:'Nothing read',wrapT:y=>`Wrap ${y}`,wrapSub:'Your reading year',wrapShare:'Share',wrapSave:'Save',wrapImgT:'Share the wrap',wrapImgAsk:'Creates a vertical image of your reading year to share or save.',wrapMaking:'Creating the image…',wrapSaved:'Image saved to Downloads',wrapErr:'Couldn’t create the image',wrapImgL:'Image',wrapImgS:'Image',wrapVidS:'Video',wrapImgD:'A vertical image with your year summary.',wrapVidD:'A short video scrolling through every month with books.',wrapVidL:'Video scrolling through the wrap',wrapVidT:'Wrap video',wrapVidPrep:'Preparing…',wrapVidRec:n=>`Recording the video… ${n}%`,wrapVidSaved:'Video saved to Downloads',wrapVidErr:'Couldn’t create the video',wrapVidBg:'Video cancelled: stay in the app while it records',wrapVidNo:'This phone can’t create videos from the app',wrapImgAsk2:'A vertical image with the summary, or a video scrolling through every month with books.',wrapMore:n=>`+${n} more`,wrapMoreW:'more books',wrapFile:'wrap',wrapEmpty:y=>`No read books with a date in ${y}.`,wrapTop:'Top month',wrapTime:'Time',wrapBk:n=>`${n} ${n===1?'book':'books'}`,noDateL:'No date',stUndated:n=>`${n} ${n===1?'read book with no date':'read books with no date'}`,pgMissT:'No page count',pgMissLead:n=>`I couldn’t find the pages for ${n===1?'this book':'these '+n+' books'}. If you know them, type them here.`,pgMissSave:'Save',pgMissSaved:n=>`Saved ${n} ${n===1?'book':'books'}`,yearPrev:'Previous year',yearNext:'Next year',
+  noSaga:'No series',newSagaOpt:'New series…',sagaNo:'Order',none:'None',uniOrder:'Order',newSagaName:'New series name',readAtL:'Date read',themeT:'Theme',thSys:'System',thLight:'Light',thDark:'Dark',thTime:'Schedule',thFrom:'Night, from / to',wrapBtn:'Year wrap',wrapNone:'Nothing read',wrapT:y=>`Wrap ${y}`,wrapSub:'Your reading year',wrapShare:'Share',wrapSave:'Save',wrapImgT:'Share the wrap',wrapImgAsk:'Creates a vertical image of your reading year to share or save.',wrapMaking:'Creating the image…',wrapSaved:'Image saved to Downloads',wrapErr:'Couldn’t create the image',wrapImgL:'Image',wrapImgS:'Image',wrapVidS:'Video',wrapImgD:'A vertical image with your year summary.',wrapVidD:'A short video scrolling through every month with books.',wrapVidL:'Video scrolling through the wrap',wrapVidT:'Wrap video',wrapVidPrep:'Preparing…',wrapVidRec:n=>`Recording the video… ${n}%`,wrapVidSaved:'Video saved to Downloads',wrapVidErr:'Couldn’t create the video',wrapVidBg:'Video cancelled: stay in the app while it records',wrapVidNo:'This phone can’t create videos from the app',wrapImgAsk2:'A vertical image with the summary, or a video scrolling through every month with books.',wrapMore:n=>`+${n} more`,keepT:'To be read · search in progress',wrapMoreW:'more books',wrapFile:'wrap',wrapEmpty:y=>`No read books with a date in ${y}.`,wrapTop:'Top month',wrapTime:'Time',wrapBk:n=>`${n} ${n===1?'book':'books'}`,noDateL:'No date',stUndated:n=>`${n} ${n===1?'read book with no date':'read books with no date'}`,pgMissT:'No page count',pgMissLead:n=>`I couldn’t find the pages for ${n===1?'this book':'these '+n+' books'}. If you know them, type them here.`,pgMissSave:'Save',pgMissSaved:n=>`Saved ${n} ${n===1?'book':'books'}`,yearPrev:'Previous year',yearNext:'Next year',
   del:'Delete',sure:'Sure?',cancel:'Cancel',save:'Save',create:'Create',
   bookDeleted:'Book deleted',missTitle:'Title is missing',missName:'Name is missing',unknown:'Unknown author',saved:'Changes saved',bookAdded:'Book added',
   yourRating:'Your rating',ratingSaved:'Rating saved',
@@ -750,7 +750,18 @@ const medal=svg=>`<span class="medal">${svg}</span>`;
 /* panelito compacto (sin cabecera morada), al estilo de la hoja de compartir del resumen:
    rayita para deslizar y una tarjeta con ícono (o portada), título, texto y lo demás dentro */
 const mini=(icon,title,text,tid,inner,isCov)=>`<div class="sgrip"></div><div class="mcard"><div class="mhead"><span class="mic${isCov?' c':''}">${icon}</span><div class="mtx"><b>${title}</b>${text!=null?`<small${tid?` id="${tid}"`:''}>${text}</small>`:''}</div></div>${inner||''}</div>`;
-const mprog=(el,a,b)=>{el.textContent=t('pgWork',a,b);const i=$('#mbar');if(i)i.style.width=Math.round(a/Math.max(1,b)*100)+'%'};
+/* búsquedas largas: con la app en segundo plano Android las congelaría; un servicio en primer plano (con su notificación)
+   las deja seguir. keepRun lo enciende al empezar y lo apaga al terminar, dejando el resultado en la notificación. */
+let keepMsg='';
+const keepFO=()=>{try{return CAP?updPlugin():null}catch(e){return null}};
+const keepSet=text=>{const fo=keepFO();if(fo&&fo.keepAlive)fo.keepAlive({on:true,title:t('keepT'),text}).catch(()=>{})};
+async function keepRun(text,fn){
+  keepMsg='';const fo=keepFO();
+  if(fo&&fo.keepAlive){try{await fo.keepAlive({on:true,title:t('keepT'),text})}catch(e){}}
+  try{return await fn()}
+  finally{if(fo&&fo.keepAlive){try{await fo.keepAlive({on:false,done:true,title:'To be read',text:keepMsg||text})}catch(e){}}}
+}
+const mprog=(el,a,b)=>{el.textContent=t('pgWork',a,b);if(document.hidden)keepSet(el.textContent);const i=$('#mbar');if(i)i.style.width=Math.round(a/Math.max(1,b)*100)+'%'};
 
 /* estrellas editables: cada estrella tiene dos zonas táctiles (media y entera) */
 function rateWidget(id,val,onChange){
@@ -2321,7 +2332,7 @@ async function lookupSeriesByTitle(title,author){
 /* El título del epub suele traer cosas que no están en las bases de datos: subtítulo, la serie entre paréntesis,
    "(Spanish Edition)"… Se comparan sin eso, y sin artículos iniciales, para que "El nombre del viento" y
    "El nombre del viento: Crónica del asesino de reyes 1" cuenten como el mismo libro. */
-const coreTitle=t=>norm(t).replace(/[\(\[][^\)\]]*[\)\]]/g,' ').split(/\s[:\-–—]\s|:/)[0].replace(/^(the|a|an|el|la|los|las|un|una)\s+/,'').replace(/['’‘`´]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const coreTitle=t=>norm(t).replace(/&/g,' and ').replace(/[\(\[][^\)\]]*[\)\]]/g,' ').split(/\s[:\-–—]\s|:/)[0].replace(/^(the|a|an|el|la|los|las|un|una)\s+/,'').replace(/['’‘`´]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 const titleOk=(a,b)=>{const x=coreTitle(a),y=coreTitle(b);if(!x||!y)return false;return x===y||(Math.min(x.length,y.length)>=8&&(x.startsWith(y)||y.startsWith(x)))};
 const RN={i:1,ii:2,iii:3,iv:4,v:5,vi:6,vii:7,viii:8,ix:9,x:10};
 /* número de tomo de un título ("Volume II", "Vol. 3", "Libro 2", "… III"), o 0 si no trae */
@@ -2330,6 +2341,26 @@ const volOf=t=>{const n=norm(t).replace(/[^a-z0-9]+/g,' ');
   if(!m)return 0;const v=m[1];return /^\d+$/.test(v)?+v:(RN[v]||0)};
 /* si los dos títulos traen tomo, deben ser el mismo */
 const volOk=(a,b)=>{const x=volOf(a),y=volOf(b);return !x||!y||x===y};
+/* Coincidencia flexible de títulos, SOLO para candidatos cuyo autor ya coincide: la misma obra suele tener varios
+   títulos ("The Tuesday Night Club" = "The Tuesday Club Murders" = "The Thirteen Problems"). Se comparan las palabras
+   que importan; si comparten casi todas las del título más corto, es el mismo libro. */
+const STOPW=new Set('the a an of and el la los las un una de del y en le les der die das'.split(' '));
+const wtoks=t=>norm(t).replace(/[\(\[][^\)\]]*[\)\]]/g,' ').replace(/['’‘`´]/g,'').replace(/[^a-z0-9 ]+/g,' ').split(' ').filter(x=>x.length>=3&&!STOPW.has(x));
+/* palabras «iguales» aunque tengan una errata (Nigth/Night), les falte la plural (club/clubs) o una letra */
+const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+const tokEq=(x,y)=>{if(x===y)return true;const m=Math.max(x.length,y.length);if(m<4||Math.abs(x.length-y.length)>2)return false;
+  if(Math.min(x.length,y.length)>=4&&(x.startsWith(y)||y.startsWith(x))&&m-Math.min(x.length,y.length)<=2)return true;
+  if(x.length===y.length){let i=0;while(i<x.length&&x[i]===y[i])i++;if(i<x.length-1&&x[i]===y[i+1]&&x[i+1]===y[i]&&x.slice(i+2)===y.slice(i+2))return true}   /* letras cambiadas de sitio: Nigth/Night */
+  return lev(x,y)<=(m>=9?2:1)};
+const titleLoose=(a,b)=>{
+  if(titleOk(a,b)&&volOk(a,b))return true;
+  if(!volOk(a,b))return false;
+  const A=[...new Set(wtoks(a))],B=[...new Set(wtoks(b))];if(!A.length||!B.length)return false;
+  const sh=A.filter(x=>B.some(y=>tokEq(x,y))).length,m=Math.min(A.length,B.length);
+  return m>=2?(sh>=2&&sh/m>=.66):(sh===1&&A.length===B.length);
+};
+const authorOk=(list,author,hasA)=>!hasA||(list||[]).some(a=>aSim(a,author));
 const medianOf=a=>{const v=a.slice().sort((x,y)=>x-y);return v[v.length>>1]};
 /* devuelve {ok:boolean (¿respondió el servicio?), docs:[...]} */
 async function getJson(url,ms,tries){
@@ -2344,7 +2375,7 @@ async function getJson(url,ms,tries){
   return null;
 }
 /* título para PREGUNTAR a las bases de datos: sin paréntesis ni subtítulo, y con el apóstrofo normal (’ -> ') */
-const queryTitle=t=>String(t||'').replace(/[’‘`´]/g,"'").replace(/[\(\[][^\)\]]*[\)\]]/g,' ').split(/\s[:\-–—]\s|:/)[0].replace(/\s+/g,' ').trim();
+const queryTitle=t=>String(t||'').replace(/[’‘`´]/g,"'").replace(/\s*&\s*/g,' and ').replace(/[¿¡!?;,.…]+(\s|$)/g,'$1').replace(/[\(\[][^\)\]]*[\)\]]/g,' ').split(/\s[:\-–—]\s|:/)[0].replace(/\s+/g,' ').trim();
 /* menos de 40 páginas casi siempre es un dato de muestra o de otro libro con el mismo título: mejor sin dato que uno falso */
 const okPg=x=>{const n=Math.round(Number(x));return n>=40&&isFinite(n)?n:0};
 /* Devuelve páginas (número), null = los servicios respondieron y no hay dato, undefined = fallo de red */
@@ -2375,10 +2406,14 @@ async function lookupPages(title,author){
   /* búsqueda libre (q=): más tolerante cuando el campo título falla */
   if(!n)n=await ol('https://openlibrary.org/search.json?q='+encodeURIComponent(tq+(a1?' '+a1:''))+F);
   if(n)return n;
+  /* 1b) todas las obras del autor (una sola consulta por autor, que se guarda): encuentra el libro aunque en la base de datos
+     tenga otro título o el tuyo tenga alguna errata */
+  if(hasA){const ow=await olAuthorWorks(a1,title,author);if(ow&&ow.pages)return ow.pages;if(ow)answered=true}
   /* 2) Google Books: más cobertura en ediciones en español; pageCount de cada edición, se toma la mediana */
   const G='https://www.googleapis.com/books/v1/volumes?printType=books&maxResults=20&fields=items(volumeInfo(title,authors,pageCount))&q=';
+  let gi=0;
   for(const q of ['intitle:'+tq+(a1?' inauthor:'+a1:''),(title+' '+a1).replace(/[’‘`´]/g,"'"),tq+(a1?' '+a1:'')]){
-    const j=await getJson(G+encodeURIComponent(q),8000,2);
+    const j=await getJson(G+encodeURIComponent(q),8000,gi++?1:2);
     if(!j)continue;answered=true;
     const ns=[];(j.items||[]).forEach(it=>{const v=it.volumeInfo||{},c=okPg(v.pageCount);if(c&&titleOk(v.title,title)&&volOk(v.title,title)&&(!hasA||(v.authors||[]).some(a=>aSim(a,author))))ns.push(c)});
     if(ns.length)return medianOf(ns)}
@@ -2386,7 +2421,71 @@ async function lookupPages(title,author){
   const w=await wikidataPages(tq,a1,title,hasA);
   if(w===undefined&&!answered)return undefined;
   if(w)return w;
+  /* 4) más sitios, con coincidencia flexible de título (pero el autor tiene que coincidir): todas las obras del autor en
+     Open Library, Google Books por autor y la ficha del libro en Wikipedia (donde sale con su otro título) */
+  if(hasA){const gl=await googleLoose(a1,title,author);if(gl&&gl.pages)return gl.pages;if(gl)answered=true}
+  const wk=await wikiBook(title,author,hasA,true);if(wk&&wk.pages)return wk.pages;if(wk)answered=true;
+  if(/[áéíóúñ¿¡]|\b(el|la|los|las|de|del|un|una|y)\b/i.test(title)){const we=await wikiBook(title,author,hasA,true,'es');if(we&&we.pages)return we.pages;if(we)answered=true}
   return answered?null:undefined;
+}
+/* todas las obras del autor en Open Library; se queda con la que se parece al título. Devuelve {pages,cover} o null (sin red) */
+async function olAuthorWorks(a1,title,author){
+  const ck='aw:'+norm(a1);let docs=OLQ.get(ck);
+  if(docs===undefined){
+    const j=await getJson('https://openlibrary.org/search.json?author='+encodeURIComponent(a1)+'&limit=100&fields=key,title,alternative_title,author_name,number_of_pages_median,cover_i',9000,2);
+    if(!j)return null;
+    docs=(j.docs||[]).map(x=>({key:x.key,title:x.title,alternative_title:(x.alternative_title||[]).slice(0,6),author_name:(x.author_name||[]).slice(0,3),number_of_pages_median:x.number_of_pages_median,cover_i:x.cover_i}));
+    OLQ.set(ck,docs);
+  }
+  const out={pages:0,cover:0};
+  for(const x of docs){
+    if(!authorOk(x.author_name,author,true))continue;
+    if(![x.title].concat(x.alternative_title||[]).some(tt=>titleLoose(tt,title)))continue;
+    if(!out.cover&&x.cover_i)out.cover=x.cover_i;
+    let n=okPg(x.number_of_pages_median);
+    if(!n&&x.key){const e=await getJson('https://openlibrary.org'+x.key+'/editions.json?limit=40',7000,1);const v=e&&(e.entries||[]).map(y=>okPg(y.number_of_pages)).filter(Boolean);if(v&&v.length)n=medianOf(v)}
+    if(n&&!out.pages)out.pages=n;
+    if(out.pages&&out.cover)break;
+  }
+  return out;
+}
+/* Google Books por autor y palabras del título (sin exigir el título exacto) */
+async function googleLoose(a1,title,author){
+  const words=wtoks(title).slice(0,4).join(' ');
+  const j=await getJson('https://www.googleapis.com/books/v1/volumes?printType=books&maxResults=20&fields=items(volumeInfo(title,authors,pageCount,imageLinks))&q='+encodeURIComponent(words+' inauthor:'+a1),8000,2);
+  if(!j)return null;
+  const ns=[];let cover='';
+  for(const it of (j.items||[])){const v=it.volumeInfo||{};
+    if(!authorOk(v.authors,author,true)||!titleLoose(v.title,title))continue;
+    const c=okPg(v.pageCount);if(c)ns.push(c);
+    const l=v.imageLinks&&(v.imageLinks.thumbnail||v.imageLinks.smallThumbnail);if(l&&!cover)cover=l.replace(/^http:/,'https:').replace(/&edge=curl/,'').replace(/zoom=\d/,'zoom=1')}
+  return {pages:ns.length?medianOf(ns):0,cover};
+}
+/* Wikipedia: busca la ficha del libro (aunque se llame distinto), comprueba que habla de ese autor y de ese título,
+   y saca de ella el número de páginas de la ficha y la imagen de portada */
+async function wikiBook(title,author,hasA,wantPages,lang){
+  lang=lang||'en';
+  const last=hasA?wtoks(author).pop():'';
+  const q=encodeURIComponent((queryTitle(title)||title)+' '+(hasA?author:'')+' book novel');
+  const j=await getJson('https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=4&gsrsearch='+q+'&prop=extracts|pageimages&exintro=1&explaintext=1&exlimit=4&exchars=900&piprop=thumbnail&pithumbsize=420',8000,1);
+  if(!j)return null;
+  const out={pages:0,cover:'',page:''},T=[...new Set(wtoks(title))];
+  const pgs=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>(a.index||9)-(b.index||9));
+  for(const pg of pgs){
+    const ex=norm(pg.extract||''),tt=pg.title||'';
+    if(last&&!ex.includes(last))continue;
+    const inEx=T.length?T.filter(x=>ex.includes(x)).length/T.length:0;
+    if(!(titleLoose(tt,title)||inEx>=.99))continue;
+    out.page=tt;if(pg.thumbnail&&pg.thumbnail.source)out.cover=pg.thumbnail.source;
+    if(wantPages){
+      const w=await getJson('https://'+lang+'.wikipedia.org/w/api.php?action=parse&format=json&origin=*&prop=wikitext&section=0&redirects=1&page='+encodeURIComponent(tt),8000,1);
+      const wt=w&&w.parse&&w.parse.wikitext&&(w.parse.wikitext['*']||w.parse.wikitext)||'';
+      const m=/\|\s*(?:pages|p[aá]ginas|paginas)\s*=\s*\[?\[?\s*(\d{2,4})/i.exec(String(wt));
+      if(m)out.pages=okPg(m[1]);
+    }
+    break;
+  }
+  return out;
 }
 async function wikidataPages(tq,a1,title,hasA){
   const W='https://www.wikidata.org/w/api.php?format=json&origin=*&';
@@ -2451,7 +2550,7 @@ function pagesForm(manual){
   openSheet(mini(I_PG,t('pgT'),t('pgAsk',miss.length),'pgtx',`<div class="wvbar"><i id="mbar"></i></div>
     <div class="btns mbtns"><button type="button" class="btn" id="pgno">${t('pgLater')}</button><button type="button" class="btn main" id="pgyes">${t('pgGo')}</button></div>`));
   $('#pgno').onclick=()=>{if(!manual){CFG.pgSkip=true;saveCfg()}closeSheet()};
-  $('#pgyes').onclick=async()=>{
+  $('#pgyes').onclick=()=>keepRun(t('pgT'),async()=>{
     let stop=false,found=0;
     const tx=$('#pgtx'),btns=$('#sheet').querySelector('.btns');
     btns.innerHTML=`<button type="button" class="btn" id="pgstop">${t('pgStop')}</button>`;
@@ -2493,9 +2592,10 @@ function pagesForm(manual){
     save();render();
     /* solo si lo pediste tú a mano: lista de los que siguen sin páginas, para escribirlas */
     const left=manual&&!stop?miss.map(x=>book(x.id)).filter(x=>x&&!x.pages):[];
+    keepMsg=t('pgDone',found);
     if(left.length){pagesMissingList(left);toast(t('pgDone',found))}
     else{closeSheet();toast(t('pgDone',found))}
-  };
+  });
 }
 /* ---- rellenar portadas que faltan (a mano, desde Ajustes) ---- */
 const coversMissing=()=>S.books.filter(b=>b.title&&!b.cover);
@@ -2526,6 +2626,24 @@ async function lookupCover(b){
     const i10=isbn10(isbn);
     if(i10){const am=await nativeImg('https://images-na.ssl-images-amazon.com/images/P/'+i10+'.01.LZZZZZZZ.jpg');if(am)return am}
   }
+  /* más sitios, con coincidencia flexible de título (el autor tiene que coincidir): obras del autor en Open Library,
+     Google Books por autor, Apple Books y la ficha del libro en Wikipedia */
+  const hasA=!!b.author&&norm(b.author)!==norm(t('unknown')),a1=hasA?String(b.author).split(/;|&|\/|,(?=\s*\S+\s+\S)| y | and /)[0].trim():'';
+  const fetchImg=async u=>{if(!u)return null;
+    try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),9000);try{const r=await fetch(u,{signal:ctl.signal});if(r.ok){const bl=await r.blob();if(bl.size>=1500){const o=URL.createObjectURL(bl);try{return await shrink(o)}finally{URL.revokeObjectURL(o)}}}}finally{clearTimeout(to)}}catch(e){}
+    return CAP?await nativeImg(u):null};
+  if(hasA){
+    try{const ow=await olAuthorWorks(a1,b.title,b.author);if(ow===null)fail=true;else if(ow.cover){try{return await olCoverImg(ow.cover)}catch(e){fail=true}}}catch(e){fail=true}
+    try{const gl=await googleLoose(a1,b.title,b.author);if(gl===null)fail=true;else if(gl.cover){const im=await fetchImg(gl.cover);if(im)return im}}catch(e){fail=true}
+    try{
+      const it=await getJson('https://itunes.apple.com/search?media=ebook&entity=ebook&limit=10&term='+encodeURIComponent(queryTitle(b.title)+' '+a1),8000,1);
+      if(it)for(const r of (it.results||[])){
+        if(!titleLoose(r.trackName,b.title)||!aSim(r.artistName||'',b.author))continue;
+        const u=String(r.artworkUrl100||r.artworkUrl60||'').replace(/\/\d+x\d+(bb)?\.(jpg|png)$/,'/400x600bb.jpg'),im=await fetchImg(u);if(im)return im}
+    }catch(e){}
+  }
+  try{const wk=await wikiBook(b.title,b.author,hasA,false);if(wk&&wk.cover){const im=await fetchImg(wk.cover);if(im)return im}}catch(e){}
+  if(/[áéíóúñ¿¡]|\b(el|la|los|las|de|del|un|una|y)\b/i.test(b.title||'')){try{const we=await wikiBook(b.title,b.author,hasA,false,'es');if(we&&we.cover){const im=await fetchImg(we.cover);if(im)return im}}catch(e){}}
   if(fail)return undefined;
   return (await netOk())?null:undefined;
 }
@@ -2565,7 +2683,7 @@ function coversForm(){
   openSheet(mini(I_CV,t('cvT'),t('cvAsk',miss.length),'cvtx',`<div class="wvbar"><i id="mbar"></i></div>
     <div class="btns mbtns"><button type="button" class="btn" id="cvno">${t('pgLater')}</button><button type="button" class="btn main" id="cvyes">${t('pgGo')}</button></div>`));
   $('#cvno').onclick=closeSheet;
-  $('#cvyes').onclick=async()=>{
+  $('#cvyes').onclick=()=>keepRun(t('cvT'),async()=>{
     let stop=false,found=0;
     const tx=$('#cvtx'),btns=$('#sheet').querySelector('.btns');
     btns.innerHTML=`<button type="button" class="btn" id="cvstop">${t('pgStop')}</button>`;
@@ -2577,8 +2695,9 @@ function coversForm(){
       if(u&&!b.cover){b.cover=u;found++;if(found%5===0){save();render(false)}}
       if(i<miss.length-1&&!stop)await new Promise(r=>setTimeout(r,300));
     }
+    keepMsg=t('cvDone',found);
     save();render();closeSheet();toast(t('cvDone',found));
-  };
+  });
 }
 function pagesMissingList(list){
   openSheet(`${hero(medal(I_PG),t('pgMissT'),'')}
@@ -2822,12 +2941,14 @@ async function wrapLong(o){
   const months=o.months.filter(m=>m.books.length),best=o.books.slice(0,4),imgs=new Map(),all=new Set(best);
   months.forEach(m=>m.books.slice(0,MAXM).forEach(b=>all.add(b)));
   await Promise.all([...all].map(async b=>{imgs.set(b,await wrapLoad(b.cover))}));
-  /* posiciones: la portada y el cierre ocupan una pantalla cada uno; cada mes, lo que midan sus portadas */
-  const mH=m=>{const rows=Math.ceil(Math.min(m.books.length,MAXM)/cols);return 150+rows*(ch+58)+(rows-1)*gap};
-  const tops=[];let h=VH;
-  months.forEach(m=>{h+=MON_GAP;tops.push(h);h+=mH(m)});
-  h+=MON_GAP;
-  const endTop=h,H=Math.min(30000,h+VH);
+  /* cada mes es una «página» de una pantalla completa: título y portadas centrados, sin huecos. El video salta de una a otra */
+  const dimC=(m,cl)=>{const n=Math.min(m.books.length,MAXM),w=Math.floor((W-2*P-(cl-1)*gap)/cl),h=Math.round(w*1.5),rows=Math.ceil(n/cl);return {cl,w,h,tot:150+rows*(h+58)+(rows-1)*gap}};
+  const dim=m=>{const n=Math.min(m.books.length,MAXM);return dimC(m,n<=2?2:n<=6?3:4)};
+  /* meses seguidos con pocos libros comparten página (hasta 3, si caben con portadas de 4 columnas) */
+  const SEP=70,BUD=VH-340,groups=[];
+  months.forEach(m=>{const g=groups[groups.length-1],t4=dimC(m,4).tot;
+    if(g&&g.ms.length<3&&g.sum+SEP+t4<=BUD){g.ms.push(m);g.sum+=SEP+t4}else groups.push({ms:[m],sum:t4})});
+  const tops=groups.map((g,i)=>VH*(i+1)),H=Math.min(30000,VH*(groups.length+2)),endTop=VH*(groups.length+1);
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),K=wrapKit(x);
   wrapBg(x,W,H);
   /* portada, centrada en la primera pantalla */
@@ -2836,17 +2957,18 @@ async function wrapLong(o){
   y=wrapStats(x,K,o,W,P,y+66);
   if(best.length)wrapGrid(x,K,o,best,imgs,W,y+72,cols,cw,ch,gap,4,false);
   /* meses */
-  months.forEach((m,i)=>{const my=tops[i];
-    x.fillStyle='rgba(214,160,255,.75)';K.rr(P,my+2,8,62,4);x.fill();
-    x.textAlign='left';x.fillStyle='#fff';x.font=`600 60px ${WSER}`;x.fillText(m.name,P+30,my+54);
-    x.fillStyle='rgba(255,255,255,.7)';x.font=`500 30px ${WSANS}`;x.fillText(K.ell(m.sum,W-2*P-30),P+30,my+102);
-    wrapGrid(x,K,o,m.books,imgs,W,my+150,cols,cw,ch,gap,MAXM,true,P)});
+  groups.forEach((g,gi)=>{const one=g.ms.length===1;let my=tops[gi]+Math.max(150,Math.round((VH-(one?dim(g.ms[0]).tot:g.sum))/2)-30);
+    g.ms.forEach(m=>{const d=one?dim(m):dimC(m,4);
+      x.fillStyle='rgba(214,160,255,.75)';K.rr(P,my+2,8,62,4);x.fill();
+      x.textAlign='left';x.fillStyle='#fff';x.font=`600 60px ${WSER}`;x.fillText(m.name,P+30,my+54);
+      x.fillStyle='rgba(255,255,255,.7)';x.font=`500 30px ${WSANS}`;x.fillText(K.ell(m.sum,W-2*P-30),P+30,my+102);
+      wrapGrid(x,K,o,m.books,imgs,W,my+150,d.cl,d.w,d.h,gap,MAXM,true,P);my+=d.tot+SEP})});
   /* cierre */
   if(endTop+VH<=H){const ey=endTop+Math.round(VH/2)-90;
     wrapHead(x,K,o,W,P,ey,true);
     if(o.endT){x.fillStyle='rgba(255,255,255,.74)';x.font=`500 36px ${WSANS}`;x.textAlign='center';x.fillText(K.ell(o.endT,W-2*P),W/2,ey+180);x.textAlign='left'}
     wrapFoot(x,W,H-110)}
-  return {c,stops:tops.map(t=>t-70),H};
+  return {c,stops:tops.concat([endTop]),H};
 }
 function vidMime(){
   if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return null;
@@ -2858,14 +2980,12 @@ function vidMime(){
 function wrapPlan(stops,H,VH){
   const max=Math.max(0,H-VH),pts=[0];
   stops.forEach(s=>{const y=Math.min(max,Math.max(0,s));if(y-pts[pts.length-1]>120)pts.push(y)});
-  if(max-pts[pts.length-1]>40)pts.push(max);
-  const speed=620,hold=.8,first=1.5,last=1.8,moveT=d=>Math.max(.6,d/speed);
-  const seg=[];let t=first;
-  seg.push({t0:0,t1:first,a:0,b:0});
-  for(let i=1;i<pts.length;i++){const d=moveT(pts[i]-pts[i-1]);seg.push({t0:t,t1:t+d,a:pts[i-1],b:pts[i]});t+=d;
+  const hold=1.7,first=1.8,last=2,move=.5;
+  const seg=[{t0:0,t1:first,a:0,b:0}];let t=first;
+  for(let i=1;i<pts.length;i++){seg.push({t0:t,t1:t+move,a:pts[i-1],b:pts[i]});t+=move;
     const hd=i===pts.length-1?last:hold;seg.push({t0:t,t1:t+hd,a:pts[i],b:pts[i]});t+=hd}
   if(pts.length===1){seg.push({t0:t,t1:t+last,a:0,b:0});t+=last}
-  const dur=Math.min(15,Math.max(6,t)),k=dur/t;
+  const dur=Math.min(45,Math.max(6,t)),k=dur/t;
   seg.forEach(g=>{g.t0*=k;g.t1*=k});
   return {seg,dur};
 }
