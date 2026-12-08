@@ -56,7 +56,7 @@ const X = {
     note: 'Nota', notePh: 'Escribe una nota…', save: 'Guardar', del: 'Eliminar', edit: 'Editar',
     dict: 'Diccionario', dictPick: 'Elige tu diccionario', trPick: 'Elige tu traductor', pickHint: 'Se usará siempre esta app. Para cambiarla, mantén pulsado el botón.', pickHow: 'Última forma de abrirla', pickSys: 'Preguntar cada vez (selector de Android)', pickNone: 'No encontré apps instaladas para esto.', copy: 'Copiar', copied: 'Copiado', dictPaste: 'Palabra copiada: pégala en el buscador del diccionario', hlDel: 'Quitar',
     c_y: 'Amarillo', c_g: 'Verde', c_b: 'Azul', c_p: 'Rosa',
-    relink: 'Elegir el archivo otra vez', finished: 'Llegaste al final del libro', rdAsk: '¿Marcar este libro como leyendo?', wayAsk: '¿Salió la palabra buscada?', wayYes: 'Sí', wayNext: 'Probar otra forma', rdYes: 'Sí, leyendo', markRead: 'Marcar como leído', notNow: 'Ahora no', finT: 'Has completado', finSub: 'Terminaste este libro', finTime: 'Tiempo leído', finDaysAll: 'Días en total', finDaysRd: 'Días leyendo', finHl: 'Subrayados', finRate: 'Tu valoración', finNotePh: 'Un comentario sobre el libro (opcional)', finDone: 'Listo', finHr: 'h', finLess: '<1 min', schT: 'Modo según la hora', schOff: 'Apagado', schSys: 'Del sistema', schTime: 'Horario', schFrom: 'De noche, desde / hasta', schNight: 'Tema de noche', schDayT: 'Tema de día', schBr: 'Brillo de noche', schNoBr: 'sin cambios', schHint: 'De día se usa el tema de día y vuelve tu brillo de siempre.', srPrev: 'Resultado anterior', srNext: 'Resultado siguiente', srList: 'Volver a la lista de resultados', srExit: 'Salir de la búsqueda', markedRead: 'Marcado como leído', prevCh: 'Capítulo anterior', nextCh: 'Capítulo siguiente', speed: 'Velocidad', speaking: 'Leyendo en voz alta',
+    relink: 'Elegir el archivo otra vez', finished: 'Llegaste al final del libro', rdAsk: '¿Marcar este libro como leyendo?', wayAsk: '¿Salió la palabra buscada?', wayYes: 'Sí', wayNext: 'Probar otra forma', pickNext: n => `En ${n} no sale la palabra: probar otra forma`, rdYes: 'Sí, leyendo', markRead: 'Marcar como leído', notNow: 'Ahora no', finT: 'Has completado', finSub: 'Terminaste este libro', finTime: 'Tiempo leído', finDaysAll: 'Días en total', finDaysRd: 'Días leyendo', finHl: 'Subrayados', finRate: 'Tu valoración', finNotePh: 'Un comentario sobre el libro (opcional)', finDone: 'Listo', finHr: 'h', finLess: '<1 min', schT: 'Modo según la hora', schOff: 'Apagado', schSys: 'Del sistema', schTime: 'Horario', schFrom: 'De noche, desde / hasta', schNight: 'Tema de noche', schDayT: 'Tema de día', schBr: 'Brillo de noche', schNoBr: 'sin cambios', schHint: 'De día se usa el tema de día y vuelve tu brillo de siempre.', srPrev: 'Resultado anterior', srNext: 'Resultado siguiente', srList: 'Volver a la lista de resultados', srExit: 'Salir de la búsqueda', markedRead: 'Marcado como leído', prevCh: 'Capítulo anterior', nextCh: 'Capítulo siguiente', speed: 'Velocidad', speaking: 'Leyendo en voz alta',
     ver: n => n === 0 ? 'Versión 1' : 'Versión 2',
   },
   en: {
@@ -80,7 +80,7 @@ const X = {
     note: 'Note', notePh: 'Write a note…', save: 'Save', del: 'Delete', edit: 'Edit',
     dict: 'Dictionary', dictPick: 'Choose your dictionary', trPick: 'Choose your translator', pickHint: 'This app will always be used. To change it, press and hold the button.', pickHow: 'Last way it was opened', pickSys: 'Ask every time (Android chooser)', pickNone: 'No installed apps found for this.', copy: 'Copy', copied: 'Copied', dictPaste: 'Word copied: paste it in the dictionary’s search box', hlDel: 'Remove',
     c_y: 'Yellow', c_g: 'Green', c_b: 'Blue', c_p: 'Pink',
-    relink: 'Pick the file again', finished: 'You reached the end of the book', rdAsk: 'Mark this book as reading?', wayAsk: 'Did the word show up?', wayYes: 'Yes', wayNext: 'Try another way', rdYes: 'Yes, reading', markRead: 'Mark as read', notNow: 'Not now', finT: 'You completed', finSub: 'You finished this book', finTime: 'Time read', finDaysAll: 'Days in total', finDaysRd: 'Days reading', finHl: 'Highlights', finRate: 'Your rating', finNotePh: 'A comment about the book (optional)', finDone: 'Done', finHr: 'h', finLess: '<1 min', schT: 'Mode by time of day', schOff: 'Off', schSys: 'System', schTime: 'Schedule', schFrom: 'Night, from / to', schNight: 'Night theme', schDayT: 'Day theme', schBr: 'Night brightness', schNoBr: 'unchanged', schHint: 'By day the day theme is used and your usual brightness comes back.', srPrev: 'Previous result', srNext: 'Next result', srList: 'Back to the results list', srExit: 'Leave search', markedRead: 'Marked as read', prevCh: 'Previous chapter', nextCh: 'Next chapter', speed: 'Speed', speaking: 'Reading aloud',
+    relink: 'Pick the file again', finished: 'You reached the end of the book', rdAsk: 'Mark this book as reading?', wayAsk: 'Did the word show up?', wayYes: 'Yes', wayNext: 'Try another way', pickNext: n => `The word doesn’t show up in ${n}: try another way`, rdYes: 'Yes, reading', markRead: 'Mark as read', notNow: 'Not now', finT: 'You completed', finSub: 'You finished this book', finTime: 'Time read', finDaysAll: 'Days in total', finDaysRd: 'Days reading', finHl: 'Highlights', finRate: 'Your rating', finNotePh: 'A comment about the book (optional)', finDone: 'Done', finHr: 'h', finLess: '<1 min', schT: 'Mode by time of day', schOff: 'Off', schSys: 'System', schTime: 'Schedule', schFrom: 'Night, from / to', schNight: 'Night theme', schDayT: 'Day theme', schBr: 'Night brightness', schNoBr: 'unchanged', schHint: 'By day the day theme is used and your usual brightness comes back.', srPrev: 'Previous result', srNext: 'Next result', srList: 'Back to the results list', srExit: 'Leave search', markedRead: 'Marked as read', prevCh: 'Previous chapter', nextCh: 'Next chapter', speed: 'Speed', speaking: 'Reading aloud',
     ver: n => n === 0 ? 'Version 1' : 'Version 2',
   }
 };
@@ -4444,10 +4444,12 @@ async function appPicker(kind, q, fresh) {
   panel(`<div class="lx-phead"><button type="button" class="lx-ico" data-x="pclose">${I.back}</button><b>${esc(T(kind === 't' ? 'trPick' : 'dictPick'))}</b></div>
     <div class="lx-plist">${apps.length ? apps.map(row).join('') : `<p class="lx-note">${esc(T('pickNone'))}</p>`}
     <button type="button" class="lx-item lx-app${cur === 'sys' ? ' cur' : ''}" data-app="sys"><i></i><span>${esc(T('pickSys'))}</span></button>
+    ${cur && cur.pkg && apps.some(a => a.pkg === cur.pkg) ? `<button type="button" class="lx-item lx-app" data-app="next"><i></i><span>${esc(T('pickNext', cur.label || cur.pkg))}</span></button>` : ''}
     <p class="lx-note">${esc(T('pickHint'))}</p>${P.lookHow ? `<p class="lx-note" style="opacity:.6;font-size:12px">${esc(T('pickHow'))}: ${esc(P.lookHow)}</p>` : ''}</div>`);
   panelEl.querySelectorAll('[data-app]').forEach(b => b.onclick = async () => {
     const v = b.dataset.app; closePanel();
     if (v === 'sys') { P[key] = 'sys'; savePrefs(); return sysLookup(fo, text, kind); }
+    if (v === 'next') { try { await openIn(fo, cur.pkg, text, kind, true); } catch (e) { sysLookup(fo, text, kind); } return; }
     const a = apps[+v]; if (!a) return;
     P[key] = { pkg: a.pkg, label: a.label }; if (P.dictOk && typeof P.dictOk === 'object') delete P.dictOk[a.pkg]; savePrefs();
     try { await openIn(fo, a.pkg, text, kind); }
@@ -4458,6 +4460,8 @@ async function appPicker(kind, q, fresh) {
    al volver al libro se pregunta si salió la palabra buscada y, si no, se prueba la forma siguiente (hasta acertar). */
 let wayAsk = null;
 async function openIn(fo, pkg, text, kind, next) {
+  /* v3: la forma de abrir cambió (como ReadEra: «procesar texto» primero, lanzado como lo hace Android): lo recordado de antes ya no sirve */
+  if (P.dictWayV !== 4) { P.dictWay = {}; P.dictOk = {}; P.dictWayV = 4; }
   const ways = P.dictWay && typeof P.dictWay === 'object' ? P.dictWay : (P.dictWay = {});
   const oks = P.dictOk && typeof P.dictOk === 'object' ? P.dictOk : (P.dictOk = {});
   const w = (ways[pkg] | 0) + (next ? 1 : 0);
@@ -4467,7 +4471,9 @@ async function openIn(fo, pkg, text, kind, next) {
   if (next) delete oks[pkg];
   savePrefs();
   if (r && r.copied) { toast(T('dictPaste')); return; }
-  wayAsk = r && r.n > 1 && !oks[pkg] ? { pkg, text, kind, t: Date.now(), n: r.n, w: r.way } : null;
+  /* ya no se pregunta «¿salió la palabra?» al volver: si alguna vez no sale, la forma se cambia a mano
+     manteniendo pulsado el botón (opción «probar otra forma» de la lista) */
+  wayAsk = null;
 }
 function wayCheck() {
   const a = wayAsk; if (!a) return;

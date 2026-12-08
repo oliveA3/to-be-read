@@ -24,7 +24,8 @@ const DEF={thA:'20:00',thB:'07:00',lang:(navigator.language||'es').toLowerCase()
 const LOWEND=(()=>{try{return (navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)}catch(e){return false}})();
 /* valores que ya no existen (copias antiguas) vuelven al de fábrica, para que los selectores no queden en blanco */
 function cfgFix(c){const okv=(k,l)=>{if(!l.includes(c[k]))c[k]=DEF[k]};
-  okv('sortPend',['alpha','rating','type']);okv('sortReading',['alpha','rating','type']);okv('sortDone',['dateDesc','dateAsc','rating','alpha','type']);okv('groupSort',['alpha','date','rating']);okv('lang',['es','en']);okv('theme',['system','light','dark']);return c}
+  okv('sortPend',['alpha','rating','type']);okv('sortReading',['alpha','rating','type']);okv('sortDone',['dateDesc','dateAsc','rating','alpha','type']);okv('groupSort',['alpha','date','rating']);okv('lang',['es','en']);okv('theme',['system','light','dark','time']);   /* 'time' (Horario) faltaba aquí: al abrir la app se cambiaba solo a 'system' */
+  if(!/^\d{1,2}:\d{2}$/.test(c.thA||''))c.thA=DEF.thA;if(!/^\d{1,2}:\d{2}$/.test(c.thB||''))c.thB=DEF.thB;return c}
 let CFG=(()=>{try{const sv=JSON.parse(localStorage.getItem(SKEY)||'{}');const c=Object.assign({},DEF,sv);c.magic=true;
   /* migración: el viejo ajuste único "sort" se reparte en los dos nuevos si aún no se habían guardado */
   if(sv.sort!==undefined){if(sv.sortPend===undefined)c.sortPend=sv.sort==='recent'?'alpha':sv.sort;if(sv.sortDone===undefined)c.sortDone=sv.sort==='recent'?'dateDesc':sv.sort}
@@ -48,7 +49,7 @@ const I18N={
   noMatch:'Ningún libro coincide con estos filtros.',emptyList:'Tu lista está vacía. Pulsa + para añadir tu primer libro.',
   newBook:'Nuevo libro',addCover:'Añadir portada',removeCover:'Quitar portada',detected:'Datos detectados en el archivo. Revísalos antes de guardar.',
   title:'Título',author:'Autor',status:'Estado',toRead:'Por leer',isRead:'Leído',rating:'Valoración',halfHint:'Toca la mitad izquierda de una estrella para media.',
-  noSaga:'Sin serie',newSagaOpt:'Nueva serie…',sagaNo:'Orden',none:'Ninguno',uniOrder:'Orden',newSagaName:'Nombre de la nueva serie',readAtL:'Fecha de lectura',themeT:'Tema',thSys:'Sistema',thLight:'Claro',thDark:'Oscuro',thTime:'Horario',thFrom:'De noche, desde / hasta',wrapBtn:'Resumen del año',wrapNone:'Sin lecturas',wrapT:y=>`Resumen ${y}`,wrapSub:'Tu año de lectura',wrapShare:'Compartir',wrapSave:'Guardar',wrapImgT:'Compartir el resumen',wrapImgAsk:'Crea una imagen vertical con tu año de lectura para compartirla o guardarla.',wrapMaking:'Creando la imagen…',wrapSaved:'Imagen guardada en Descargas',wrapErr:'No se pudo crear la imagen',wrapImgL:'Imagen',wrapImgS:'Imagen',wrapVidS:'Video',wrapImgD:'Una imagen vertical con el resumen del año.',wrapVidD:'Un video corto que recorre todos los meses con libros.',wrapVidL:'Video desplazándose por el resumen',wrapVidT:'Video del resumen',wrapVidPrep:'Preparando…',wrapVidRec:n=>`Grabando el video… ${n}%`,wrapVidSaved:'Video guardado en Descargas',wrapVidErr:'No se pudo crear el video',wrapVidBg:'Video cancelado: no salgas de la app mientras se graba',wrapVidNo:'Este teléfono no puede crear videos desde la app',wrapImgAsk2:'Una imagen vertical con el resumen, o un video que recorre todos los meses con libros.',wrapMore:n=>`+${n} más`,wrapEmpty:y=>`No hay libros leídos con fecha en ${y}.`,wrapTop:'Mes con más libros',wrapTime:'Tiempo',wrapBk:n=>`${n} ${n===1?'libro':'libros'}`,noDateL:'Sin fecha',stUndated:n=>`${n} ${n===1?'libro leído sin fecha':'libros leídos sin fecha'}`,pgMissT:'Sin páginas',pgMissLead:n=>`No encontré las páginas de ${n===1?'este libro':'estos '+n+' libros'}. Si las sabes, escríbelas aquí.`,pgMissSave:'Guardar',pgMissSaved:n=>`Se guardaron ${n} ${n===1?'libro':'libros'}`,yearPrev:'Año anterior',yearNext:'Año siguiente',
+  noSaga:'Sin serie',newSagaOpt:'Nueva serie…',sagaNo:'Orden',none:'Ninguno',uniOrder:'Orden',newSagaName:'Nombre de la nueva serie',readAtL:'Fecha de lectura',themeT:'Tema',thSys:'Sistema',thLight:'Claro',thDark:'Oscuro',thTime:'Horario',thFrom:'De noche, desde / hasta',wrapBtn:'Resumen del año',wrapNone:'Sin lecturas',wrapT:y=>`Resumen ${y}`,wrapSub:'Tu año de lectura',wrapShare:'Compartir',wrapSave:'Guardar',wrapImgT:'Compartir el resumen',wrapImgAsk:'Crea una imagen vertical con tu año de lectura para compartirla o guardarla.',wrapMaking:'Creando la imagen…',wrapSaved:'Imagen guardada en Descargas',wrapErr:'No se pudo crear la imagen',wrapImgL:'Imagen',wrapImgS:'Imagen',wrapVidS:'Video',wrapImgD:'Una imagen vertical con el resumen del año.',wrapVidD:'Un video corto que recorre todos los meses con libros.',wrapVidL:'Video desplazándose por el resumen',wrapVidT:'Video del resumen',wrapVidPrep:'Preparando…',wrapVidRec:n=>`Grabando el video… ${n}%`,wrapVidSaved:'Video guardado en Descargas',wrapVidErr:'No se pudo crear el video',wrapVidBg:'Video cancelado: no salgas de la app mientras se graba',wrapVidNo:'Este teléfono no puede crear videos desde la app',wrapImgAsk2:'Una imagen vertical con el resumen, o un video que recorre todos los meses con libros.',wrapMore:n=>`+${n} más`,wrapMoreW:'libros más',wrapFile:'resumen',wrapEmpty:y=>`No hay libros leídos con fecha en ${y}.`,wrapTop:'Mes con más libros',wrapTime:'Tiempo',wrapBk:n=>`${n} ${n===1?'libro':'libros'}`,noDateL:'Sin fecha',stUndated:n=>`${n} ${n===1?'libro leído sin fecha':'libros leídos sin fecha'}`,pgMissT:'Sin páginas',pgMissLead:n=>`No encontré las páginas de ${n===1?'este libro':'estos '+n+' libros'}. Si las sabes, escríbelas aquí.`,pgMissSave:'Guardar',pgMissSaved:n=>`Se guardaron ${n} ${n===1?'libro':'libros'}`,yearPrev:'Año anterior',yearNext:'Año siguiente',
   del:'Eliminar',sure:'¿Seguro?',cancel:'Cancelar',save:'Guardar',create:'Crear',
   bookDeleted:'Libro eliminado',missTitle:'Falta el título',missName:'Falta el nombre',unknown:'Autor desconocido',saved:'Cambios guardados',bookAdded:'Libro añadido',
   yourRating:'Tu valoración',ratingSaved:'Valoración guardada',
@@ -122,7 +123,7 @@ const I18N={
   exported:'Copia descargada',noExport:'No se pudo descargar la copia aquí',imported:'Copia importada',badBackup:'Ese archivo no es una copia válida',
   about:'Acerca de',version:'Versión',stats:(b,s,u)=>`${pl(b,'libro','libros')} · ${pl(s,'serie','series')} · ${pl(u,'universo','universos')}`,
   storage:'Los datos se guardan solo en este dispositivo.',
-  genres:'Géneros',genreOther:'Otro género',genreAdd:'Añadir',genreNone:'Sin género',genrePh:'Escribe un género +',covSave:'Guardar portada',covFile:'Portada del archivo',covOther:'Buscar otra portada',covSaved:'Portada guardada en Descargas',covBad:'No se pudo guardar la portada',covNone:'No hay otra portada disponible',discardQ:'¿Descartar los cambios sin guardar?',discardOk:'Descartar',keepEditing:'Seguir editando',wipeOk:'Borrar todo',wipeQ:(b,s)=>`¿Borrar todos los datos? Se eliminarán ${b} ${b===1?'libro':'libros'}${s?` y ${s} ${s===1?'saga':'sagas'}`:''} y sus archivos vinculados. No se puede deshacer.`,genDel:'Eliminar género',genDelOk:'Eliminar',genDelQ:(g,n)=>`¿Eliminar el género «${g}»?`+(n?` Se quitará de ${n} ${n===1?'libro':'libros'}.`:''),suggAuthor:'¿Es de…?',magic:'Fondo mágico',magicD:'Degradado diagonal morado con brillos y tarjetas semitransparentes (en teléfonos muy lentos viene apagado)',fileBig:'Archivo grande: se enlazó sin leer portada ni datos',updT:'Actualizaciones',updCheck:'Buscar actualización',updInst:v=>`Versión instalada: ${v}`,updChecking:'Buscando…',updNone:'Ya tienes la última versión',updNew:(v,b)=>`Nueva versión ${v} (build ${b})`,updGet:'Toca para descargar e instalar',updWeb:'Toca para abrir la página de descargas',updGetBtn:'Instalar',updOpenBtn:'Abrir',updDl:'Descargando…',updNeedPerm:'Activa «Permitir de esta fuente» y toca de nuevo',updOpened:'Se abrió el instalador. Si no lo ves, toca Instalar otra vez: ya no se vuelve a descargar',updFail:'No pude buscar actualizaciones',updDlFail:'No pude descargar la actualización',updOffline:'Sin conexión a internet',updNotify:'Avisar de nuevas versiones',updNotifyD:'Una vez al día revisa en segundo plano y te avisa con una notificación, aunque no abras la app (necesita internet)',updNotifTitle:'Nueva versión disponible',updNotifText:v=>`To be read ${v} está lista para instalar`,updNotifDenied:'Sin permiso de notificaciones: actívalo en los ajustes de Android',updAvail:v=>`Hay una nueva versión (${v}). Ajustes → Actualizaciones`,suggGenres:'Géneros sugeridos:',strike:'Tachar libros leídos',strikeD:'Quita la línea sobre título y autor; se mantiene el tono apagado',groupSortL:'Ordenar libros sin orden',groupSortD:'Si un libro o serie agrupado no tiene un número de Orden puesto, se ordena por esto',innerGen:'Géneros en libros agrupados',innerGenD:'Los libros dentro de una serie o universo también muestran su género',autoSaga:'Crear series autodetectadas',autoSagaD:'Activado: si la serie no existe, la crea. Apagado: solo la usa si ya la tienes.',sType:'Por tipo',scanIsbn:'Escanear ISBN',scanT:'Apunta al código de barras del libro',scanManual:'O escribe el ISBN',needNet:'Necesitas conexión a internet para escanear un ISBN',isbnLook:'Buscando libro…',isbnNone:'No encontré ese ISBN',isbnBad:'ISBN no válido',camDenied:'No pude usar la cámara. Escribe el ISBN.',ok:'OK',
+  genres:'Géneros',genreOther:'Otro género',genreAdd:'Añadir',genreNone:'Sin género',genrePh:'Escribe un género +',covSave:'Guardar portada',covFile:'Portada del archivo',covOther:'Buscar otra portada',covSaved:'Portada guardada en Descargas',covBad:'No se pudo guardar la portada',covNone:'No hay otra portada disponible',discardQ:'¿Descartar los cambios sin guardar?',discardOk:'Descartar',keepEditing:'Seguir editando',wipeOk:'Borrar todo',wipeQ:(b,s)=>`¿Borrar todos los datos? Se eliminarán ${b} ${b===1?'libro':'libros'}${s?` y ${s} ${s===1?'saga':'sagas'}`:''} y sus archivos vinculados. No se puede deshacer.`,genDel:'Eliminar género',genDelOk:'Eliminar',genDelQ:(g,n)=>`¿Eliminar el género «${g}»?`+(n?` Se quitará de ${n} ${n===1?'libro':'libros'}.`:''),suggAuthor:'¿Es de…?',magic:'Fondo mágico',magicD:'Degradado diagonal morado con brillos y tarjetas semitransparentes (en teléfonos muy lentos viene apagado)',fileBig:'Archivo grande: se enlazó sin leer portada ni datos',updT:'Actualizaciones',updCheck:'Buscar actualización',updInst:v=>`Versión instalada: ${v}`,updChecking:'Buscando…',updNone:'Ya tienes la última versión',updNew:(v,b)=>`Nueva versión ${v} (build ${b})`,updGet:'Toca para descargar e instalar',updWeb:'Toca para abrir la página de descargas',updGetBtn:'Instalar',updOpenBtn:'Abrir',updDl:'Descargando…',updNeedPerm:'Activa «Permitir de esta fuente» y toca de nuevo',updOpened:'Se abrió el instalador. Si no lo ves, toca Instalar otra vez: ya no se vuelve a descargar',updFail:'No pude buscar actualizaciones',updDlFail:'No pude descargar la actualización',updOffline:'Sin conexión a internet',updNotify:'Avisar de nuevas versiones',updNotifyD:'Te avisa con una notificación cuando hay una versión nueva',updNotifTitle:'Nueva versión disponible',updNotifText:v=>`To be read ${v} está lista para instalar`,updNotifDenied:'Sin permiso de notificaciones: actívalo en los ajustes de Android',updAvail:v=>`Hay una nueva versión (${v}). Ajustes → Actualizaciones`,suggGenres:'Géneros sugeridos:',strike:'Tachar libros leídos',strikeD:'Quita la línea sobre título y autor; se mantiene el tono apagado',groupSortL:'Ordenar libros sin orden',groupSortD:'Si un libro o serie agrupado no tiene un número de Orden puesto, se ordena por esto',innerGen:'Géneros en libros agrupados',innerGenD:'Los libros dentro de una serie o universo también muestran su género',autoSaga:'Crear series autodetectadas',autoSagaD:'Activado: si la serie no existe, la crea. Apagado: solo la usa si ya la tienes.',sType:'Por tipo',scanIsbn:'Escanear ISBN',scanT:'Apunta al código de barras del libro',scanManual:'O escribe el ISBN',needNet:'Necesitas conexión a internet para escanear un ISBN',isbnLook:'Buscando libro…',isbnNone:'No encontré ese ISBN',isbnBad:'ISBN no válido',camDenied:'No pude usar la cámara. Escribe el ISBN.',ok:'OK',
   g_fantasy:'Fantasía',g_scifi:'Ciencia ficción',g_romance:'Romance',g_mystery:'Policiaco',g_thriller:'Suspenso',g_horror:'Terror',g_historical:'Histórica',g_ya:'Juvenil',g_classic:'Clásico',g_dystopia:'Distopía',g_action:'Acción',g_drama:'Drama',g_nonfic:'No ficción',g_bio:'Biografía',g_selfhelp:'Desarrollo personal',g_comic:'Cómic y manga',g_poetry:'Poesía',g_adventure:'Aventura',
   statsT:'Estadísticas',rtT:'Tiempo de lectura',rtToday:'Hoy',rtWeek:'7 días',rtTotal:'Total',rtDays:'Últimos 7 días',rtBooks:'Libros a los que más tiempo has dedicado',rtNone:'Aún no hay tiempo registrado. Se cuenta mientras lees dentro del lector.',rtLess:'<1 min',rtLast:'Últimos libros abiertos',rtDayHint:'Tiempo leído por día (h:mm)',rtBook:'Tiempo de lectura',statsSub:'Tu lectura de un vistazo',stRead:'Leídos',stPending:'Pendientes',stAvg:'Nota media',stYear:'Este año',stRatings:'Tus notas',stGenres:'Géneros más leídos',stAuthors:'Autores con más libros',stMonths:'Leídos por año',stNoGenres:'Añade géneros a tus libros para ver aquí cuáles lees más.',stNoDates:'Desde ahora se guarda la fecha en que marcas un libro como leído; aquí verás tu ritmo por mes.',stEmpty:'Aún no hay libros. Añade alguno y aquí verás tus estadísticas.',stLegend:'Oscuro = leídos · claro = pendientes',stUnrated:'Sin nota',stClose:'Cerrar',
   st_unread:'Por leer',st_reading:'Leyendo',st_read:'Leído',st_dropped:'Abandonado',
@@ -146,7 +147,7 @@ const I18N={
   noMatch:'No books match these filters.',emptyList:'Your list is empty. Tap + to add your first book.',
   newBook:'New book',addCover:'Add cover',removeCover:'Remove cover',detected:'Details found in the file. Check them before saving.',
   title:'Title',author:'Author',status:'Status',toRead:'To read',isRead:'Read',rating:'Rating',halfHint:'Tap the left half of a star for a half.',
-  noSaga:'No series',newSagaOpt:'New series…',sagaNo:'Order',none:'None',uniOrder:'Order',newSagaName:'New series name',readAtL:'Date read',themeT:'Theme',thSys:'System',thLight:'Light',thDark:'Dark',thTime:'Schedule',thFrom:'Night, from / to',wrapBtn:'Year wrap',wrapNone:'Nothing read',wrapT:y=>`Wrap ${y}`,wrapSub:'Your reading year',wrapShare:'Share',wrapSave:'Save',wrapImgT:'Share the wrap',wrapImgAsk:'Creates a vertical image of your reading year to share or save.',wrapMaking:'Creating the image…',wrapSaved:'Image saved to Downloads',wrapErr:'Couldn’t create the image',wrapImgL:'Image',wrapImgS:'Image',wrapVidS:'Video',wrapImgD:'A vertical image with your year summary.',wrapVidD:'A short video scrolling through every month with books.',wrapVidL:'Video scrolling through the wrap',wrapVidT:'Wrap video',wrapVidPrep:'Preparing…',wrapVidRec:n=>`Recording the video… ${n}%`,wrapVidSaved:'Video saved to Downloads',wrapVidErr:'Couldn’t create the video',wrapVidBg:'Video cancelled: stay in the app while it records',wrapVidNo:'This phone can’t create videos from the app',wrapImgAsk2:'A vertical image with the summary, or a video scrolling through every month with books.',wrapMore:n=>`+${n} more`,wrapEmpty:y=>`No read books with a date in ${y}.`,wrapTop:'Top month',wrapTime:'Time',wrapBk:n=>`${n} ${n===1?'book':'books'}`,noDateL:'No date',stUndated:n=>`${n} ${n===1?'read book with no date':'read books with no date'}`,pgMissT:'No page count',pgMissLead:n=>`I couldn’t find the pages for ${n===1?'this book':'these '+n+' books'}. If you know them, type them here.`,pgMissSave:'Save',pgMissSaved:n=>`Saved ${n} ${n===1?'book':'books'}`,yearPrev:'Previous year',yearNext:'Next year',
+  noSaga:'No series',newSagaOpt:'New series…',sagaNo:'Order',none:'None',uniOrder:'Order',newSagaName:'New series name',readAtL:'Date read',themeT:'Theme',thSys:'System',thLight:'Light',thDark:'Dark',thTime:'Schedule',thFrom:'Night, from / to',wrapBtn:'Year wrap',wrapNone:'Nothing read',wrapT:y=>`Wrap ${y}`,wrapSub:'Your reading year',wrapShare:'Share',wrapSave:'Save',wrapImgT:'Share the wrap',wrapImgAsk:'Creates a vertical image of your reading year to share or save.',wrapMaking:'Creating the image…',wrapSaved:'Image saved to Downloads',wrapErr:'Couldn’t create the image',wrapImgL:'Image',wrapImgS:'Image',wrapVidS:'Video',wrapImgD:'A vertical image with your year summary.',wrapVidD:'A short video scrolling through every month with books.',wrapVidL:'Video scrolling through the wrap',wrapVidT:'Wrap video',wrapVidPrep:'Preparing…',wrapVidRec:n=>`Recording the video… ${n}%`,wrapVidSaved:'Video saved to Downloads',wrapVidErr:'Couldn’t create the video',wrapVidBg:'Video cancelled: stay in the app while it records',wrapVidNo:'This phone can’t create videos from the app',wrapImgAsk2:'A vertical image with the summary, or a video scrolling through every month with books.',wrapMore:n=>`+${n} more`,wrapMoreW:'more books',wrapFile:'wrap',wrapEmpty:y=>`No read books with a date in ${y}.`,wrapTop:'Top month',wrapTime:'Time',wrapBk:n=>`${n} ${n===1?'book':'books'}`,noDateL:'No date',stUndated:n=>`${n} ${n===1?'read book with no date':'read books with no date'}`,pgMissT:'No page count',pgMissLead:n=>`I couldn’t find the pages for ${n===1?'this book':'these '+n+' books'}. If you know them, type them here.`,pgMissSave:'Save',pgMissSaved:n=>`Saved ${n} ${n===1?'book':'books'}`,yearPrev:'Previous year',yearNext:'Next year',
   del:'Delete',sure:'Sure?',cancel:'Cancel',save:'Save',create:'Create',
   bookDeleted:'Book deleted',missTitle:'Title is missing',missName:'Name is missing',unknown:'Unknown author',saved:'Changes saved',bookAdded:'Book added',
   yourRating:'Your rating',ratingSaved:'Rating saved',
@@ -220,7 +221,7 @@ const I18N={
   exported:'Backup downloaded',noExport:'Couldn’t download the backup here',imported:'Backup imported',badBackup:'That file isn’t a valid backup',
   about:'About',version:'Version',stats:(b,s,u)=>`${pl(b,'book','books')} · ${pl(s,'series','series')} · ${pl(u,'universe','universes')}`,
   storage:'Your data is stored only on this device.',
-  genres:'Genres',genreOther:'Other genre',genreAdd:'Add',genreNone:'No genre',genrePh:'Type a genre +',covSave:'Save cover',covFile:'Cover from file',covOther:'Look for another cover',covSaved:'Cover saved to Downloads',covBad:'Couldn’t save the cover',covNone:'No other cover available',discardQ:'Discard unsaved changes?',discardOk:'Discard',keepEditing:'Keep editing',wipeOk:'Delete all',wipeQ:(b,s)=>`Delete all data? ${b} ${b===1?'book':'books'}${s?` and ${s} ${s===1?'series':'series'}`:''} and their linked files will be removed. This can’t be undone.`,genDel:'Delete genre',genDelOk:'Delete',genDelQ:(g,n)=>`Delete the genre “${g}”?`+(n?` It will be removed from ${n} ${n===1?'book':'books'}.`:''),suggAuthor:'Is it by…?',magic:'Magic background',magicD:'Diagonal purple gradient with sparkles and translucent cards',fileBig:'Large file: linked without reading cover or details',updT:'Updates',updCheck:'Check for updates',updInst:v=>`Installed version: ${v}`,updChecking:'Checking…',updNone:'You have the latest version',updNew:(v,b)=>`New version ${v} (build ${b})`,updGet:'Tap to download and install',updWeb:'Tap to open the downloads page',updGetBtn:'Install',updOpenBtn:'Open',updDl:'Downloading…',updNeedPerm:'Turn on “Allow from this source” and tap again',updOpened:'The installer opened. If you don’t see it, tap Install again: it won’t download again',updFail:'Couldn’t check for updates',updDlFail:'Couldn’t download the update',updOffline:'No internet connection',updNotify:'Notify about new versions',updNotifyD:'Checks once a day in the background and notifies you, even if you don’t open the app (needs internet)',updNotifTitle:'New version available',updNotifText:v=>`To be read ${v} is ready to install`,updNotifDenied:'Notification permission is off: enable it in Android settings',updAvail:v=>`A new version is available (${v}). Settings → Updates`,suggGenres:'Suggested genres:',strike:'Strike through read books',strikeD:'Removes the line over title and author; keeps the faded look',groupSortL:'Sort books without order',groupSortD:'If a grouped book or series has no manual Order number set, this decides how it sorts',innerGen:'Genres on grouped books',innerGenD:'Books inside a series or universe also show their genres',autoSaga:'Create auto-detected series',autoSagaD:'On: creates the detected series if it doesn’t exist. Off: only uses it if you already have it.',sType:'By type',scanIsbn:'Scan ISBN',scanT:'Point at the book’s barcode',scanManual:'Or type the ISBN',needNet:'You need an internet connection to scan an ISBN',isbnLook:'Looking up the book…',isbnNone:'I couldn’t find that ISBN',isbnBad:'Invalid ISBN',camDenied:'Couldn’t use the camera. Type the ISBN.',ok:'OK',
+  genres:'Genres',genreOther:'Other genre',genreAdd:'Add',genreNone:'No genre',genrePh:'Type a genre +',covSave:'Save cover',covFile:'Cover from file',covOther:'Look for another cover',covSaved:'Cover saved to Downloads',covBad:'Couldn’t save the cover',covNone:'No other cover available',discardQ:'Discard unsaved changes?',discardOk:'Discard',keepEditing:'Keep editing',wipeOk:'Delete all',wipeQ:(b,s)=>`Delete all data? ${b} ${b===1?'book':'books'}${s?` and ${s} ${s===1?'series':'series'}`:''} and their linked files will be removed. This can’t be undone.`,genDel:'Delete genre',genDelOk:'Delete',genDelQ:(g,n)=>`Delete the genre “${g}”?`+(n?` It will be removed from ${n} ${n===1?'book':'books'}.`:''),suggAuthor:'Is it by…?',magic:'Magic background',magicD:'Diagonal purple gradient with sparkles and translucent cards',fileBig:'Large file: linked without reading cover or details',updT:'Updates',updCheck:'Check for updates',updInst:v=>`Installed version: ${v}`,updChecking:'Checking…',updNone:'You have the latest version',updNew:(v,b)=>`New version ${v} (build ${b})`,updGet:'Tap to download and install',updWeb:'Tap to open the downloads page',updGetBtn:'Install',updOpenBtn:'Open',updDl:'Downloading…',updNeedPerm:'Turn on “Allow from this source” and tap again',updOpened:'The installer opened. If you don’t see it, tap Install again: it won’t download again',updFail:'Couldn’t check for updates',updDlFail:'Couldn’t download the update',updOffline:'No internet connection',updNotify:'Notify about new versions',updNotifyD:'Notifies you when a new version is available',updNotifTitle:'New version available',updNotifText:v=>`To be read ${v} is ready to install`,updNotifDenied:'Notification permission is off: enable it in Android settings',updAvail:v=>`A new version is available (${v}). Settings → Updates`,suggGenres:'Suggested genres:',strike:'Strike through read books',strikeD:'Removes the line over title and author; keeps the faded look',groupSortL:'Sort books without order',groupSortD:'If a grouped book or series has no manual Order number set, this decides how it sorts',innerGen:'Genres on grouped books',innerGenD:'Books inside a series or universe also show their genres',autoSaga:'Create auto-detected series',autoSagaD:'On: creates the detected series if it doesn’t exist. Off: only uses it if you already have it.',sType:'By type',scanIsbn:'Scan ISBN',scanT:'Point at the book’s barcode',scanManual:'Or type the ISBN',needNet:'You need an internet connection to scan an ISBN',isbnLook:'Looking up the book…',isbnNone:'I couldn’t find that ISBN',isbnBad:'Invalid ISBN',camDenied:'Couldn’t use the camera. Type the ISBN.',ok:'OK',
   g_fantasy:'Fantasy',g_scifi:'Sci-fi',g_romance:'Romance',g_mystery:'Crime',g_thriller:'Thriller',g_horror:'Horror',g_historical:'Historical',g_ya:'Juvenile',g_classic:'Classic',g_dystopia:'Dystopia',g_action:'Action',g_drama:'Drama',g_nonfic:'Non-fiction',g_bio:'Biography',g_selfhelp:'Self-help',g_comic:'Comics & manga',g_poetry:'Poetry',g_adventure:'Adventure',
   statsT:'Statistics',rtT:'Reading time',rtToday:'Today',rtWeek:'7 days',rtTotal:'Total',rtDays:'Last 7 days',rtBooks:'Books you spent the most time on',rtNone:'No time recorded yet. It is counted while you read inside the reader.',rtLess:'<1 min',rtLast:'Recently opened books',rtDayHint:'Time read per day (h:mm)',rtBook:'Reading time',statsSub:'Your reading at a glance',stRead:'Read',stPending:'To read',stAvg:'Avg rating',stYear:'This year',stRatings:'Your ratings',stGenres:'Most-read genres',stAuthors:'Most-read authors',stMonths:'Read per year',stNoGenres:'Add genres to your books to see which ones you read most.',stNoDates:'From now on the date you mark a book as read is saved; you’ll see your monthly pace here.',stEmpty:'No books yet. Add some and your statistics will show up here.',stLegend:'Dark = read · light = to read',stUnrated:'Unrated',stClose:'Close',
   st_unread:'To read',st_reading:'Reading',st_read:'Read',st_dropped:'Dropped',
@@ -688,7 +689,7 @@ function render(persist=true){
 }
 
 /* ---------- hoja inferior ---------- */
-function openSheet(html){ onDismiss=null; sheetGuard=null; const sh=$('#sheet'); sh.innerHTML=html; sh.scrollTop=0; $('#back').classList.add('on'); requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add('on'))); }
+function openSheet(html){ onDismiss=null; sheetGuard=null; const sh=$('#sheet'); sh.innerHTML=html; sh.scrollTop=0; $('#back').classList.add('on'); void sh.offsetHeight; requestAnimationFrame(()=>sh.classList.add('on')); }
 let onDismiss=null,sheetGuard=null;
 /* ---------- vistas a pantalla completa (Ajustes, Estadísticas) ----------
    Se superponen a la lista sin destruirla, así que volver atrás no vuelve a dibujarla
@@ -734,7 +735,7 @@ $('#back').onclick=dismissSheet;
 /* deslizar hacia abajo desde la cabecera para cerrar */
 (()=>{
   const sh=$('#sheet'),bk=$('#back');let y0=null,t0=0,dy=0,id=null;
-  sh.addEventListener('pointerdown',e=>{if(!e.target.closest('.hero')||e.target.closest('button,input,select,label'))return;
+  sh.addEventListener('pointerdown',e=>{if(!e.target.closest('.hero,.sgrip,.mhead')||e.target.closest('button,input,select,label'))return;
     y0=e.clientY;t0=performance.now();dy=0;id=e.pointerId;try{sh.setPointerCapture(id)}catch(_){}sh.classList.add('drag');bk.classList.add('drag')});
   sh.addEventListener('pointermove',e=>{if(y0==null||e.pointerId!==id)return;dy=Math.max(0,e.clientY-y0);
     sh.style.transform=`translate3d(0,${dy}px,0)`;bk.style.opacity=String(Math.max(0,1-dy/(sh.offsetHeight||600)))});
@@ -746,6 +747,10 @@ $('#back').onclick=dismissSheet;
 let tt;function toast(m){const x=$('#toast');x.textContent=m;x.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>x.classList.remove('on'),2600)}
 function hero(icon,title,sub){return `<div class="hero"><div class="grip"></div><div class="hrow">${icon}<div style="min-width:0"><h2>${title}</h2><div class="hs" id="hsub">${sub||''}</div></div></div></div>`}
 const medal=svg=>`<span class="medal">${svg}</span>`;
+/* panelito compacto (sin cabecera morada), al estilo de la hoja de compartir del resumen:
+   rayita para deslizar y una tarjeta con ícono (o portada), título, texto y lo demás dentro */
+const mini=(icon,title,text,tid,inner,isCov)=>`<div class="sgrip"></div><div class="mcard"><div class="mhead"><span class="mic${isCov?' c':''}">${icon}</span><div class="mtx"><b>${title}</b>${text!=null?`<small${tid?` id="${tid}"`:''}>${text}</small>`:''}</div></div>${inner||''}</div>`;
+const mprog=(el,a,b)=>{el.textContent=t('pgWork',a,b);const i=$('#mbar');if(i)i.style.width=Math.round(a/Math.max(1,b)*100)+'%'};
 
 /* estrellas editables: cada estrella tiene dos zonas táctiles (media y entera) */
 function rateWidget(id,val,onChange){
@@ -1082,7 +1087,9 @@ function tvars(title){
 const cleanTitle=t=>String(t||'').replace(/\s*[\(\[][^\)\]]*[\)\]]\s*/g,' ')
   .replace(/^\s*(?:(?:libro|book|vol(?:umen|ume)?\.?|tomo|parte|part|n[ºo°]\.?|#)\s*)?\d{1,3}\s*(?:[-–—.:)_]\s*|\s+)(?=[^\d\s])/i,'')
   .replace(/\s*[-–—#]\s*\d{1,3}\s*$/,'').replace(/\s+/g,' ').trim();
-const atoks=s=>norm(s).replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean);
+const atoks=s=>{const a=norm(s).replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean),o=[];let run=false;
+  /* iniciales sueltas seguidas ("T. J.") se unen: así "T. J. Klune" y "TJ Klune" son la misma persona */
+  a.forEach(x=>{if(x.length===1&&run)o[o.length-1]+=x;else{o.push(x);run=x.length===1}});return o};
 const asplit=s=>String(s||'').split(/\s*(?:;|&|\/|\||\by\b|\band\b)\s*/i).map(atoks).filter(x=>x.length);
 function aSimT(A,B){
   if(!A.length||!B.length)return false;
@@ -1964,7 +1971,7 @@ function bookForm(b,pre){
   const ffl=$('.fromfile[for]');if(ffl)ffl.addEventListener('click',e=>{pickTarget=null;if(NATIVE){e.preventDefault();pickBook(null)}});
   curFill=(m,fname,ref)=>{
     if(ref){if(d.file&&d.file!==ref)removed.push(d.file);d.file=ref;created.push(ref)}
-    applyMeta(m,fname,true);fillSaga(m.sagaName,m.sagaOrder);paintFile();fileCovSync();
+    applyMeta(m,fname,false);fillSaga(m.sagaName,m.sagaOrder);paintFile();fileCovSync();
     const ff=$('.fromfile[for]');if(ff){ff.classList.add('done');ff.querySelector('b').innerHTML=esc(t('fileDone'))+' '+SI_OK}
   };
   const cleanup=()=>{created.forEach(r=>{if(!(d.file&&d.file===r))FS.del(r)});};
@@ -2006,8 +2013,14 @@ function bookForm(b,pre){
     if(fcInfo&&fcSig===covSig(d.cover)&&fcEpub())d.cvf={f:fcKey(),c:fcSig,has:fcInfo.has,same:fcInfo.same};else delete d.cvf;
     if(b){const bk=book(b.id);Object.assign(bk,d);if(!noteV)delete bk.note;if(!d.cvf)delete bk.cvf;
       if(!d.pages)delete bk.pages;if(!d.pagesNo)delete bk.pagesNo;
-      if(d.file!==origFile)BROKEN.delete(bk.id)}else{d.id=uid();S.books.push(d)}
+      if(d.file!==origFile)BROKEN.delete(bk.id);
+      /* quitar el enlace: sin archivo principal no se queda el segundo, y se borran la copia de respaldo y los parches del lector que lo devolverían */
+      if(origFile&&!bk.file){if(bk.file2){bk.file=bk.file2;delete bk.file2}
+        try{const rf=JSON.parse(localStorage.getItem(REFKEY)||'{}');delete rf[bk.id];localStorage.setItem(REFKEY,JSON.stringify(rf));localStorage.removeItem(PKEY+':'+bk.id)}catch(e){}
+        if(!bk.file)delete bk.file}
+    }else{d.id=uid();S.books.push(d)}
     closeSheet();render();toast(b?t('saved'):t('bookAdded'));
+    if(b&&origFile&&!d.file){dirty=true;flush()}
     /* libro nuevo sin páginas: se buscan en segundo plano, sin bloquear ni avisar */
     if(!b&&!d.pages)fillPagesFor(d.id);
   };
@@ -2016,18 +2029,17 @@ function bookForm(b,pre){
 function statusForm(b){
   const cur=stOf(b);
   const ico={unread:'',reading:'<span style="width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,var(--fill2) 50%,var(--surface) 50%);border:1.5px solid var(--plum2)"></span>',read:CHECK.replace('<svg','<svg width="16" height="16"'),dropped:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"/></svg>'};
-  openSheet(`${hero(`<span class="cov">${b.cover?`<img src="${b.cover}" alt="">`:initial(b.title)}</span>`,esc(b.title),t('statusSub'))}
-    ${['unread','reading','read','dropped'].map(k=>`<button type="button" class="opt" data-s="${k}" aria-pressed="${cur===k}"><span class="oi">${ico[k]}</span><span><b>${t('st_'+k)}</b><small>${t('stD_'+k)}</small></span></button>`).join('')}
-    <div class="btns"><button type="button" class="btn" id="stcan">${t('cancel')}</button></div>`);
+  openSheet(mini(`<span class="cov">${b.cover?`<img src="${b.cover}" alt="">`:initial(b.title)}</span>`,esc(b.title),t('statusSub'),null,`<div class="mopts">
+    ${['unread','reading','read','dropped'].map(k=>`<button type="button" class="opt" data-s="${k}" aria-pressed="${cur===k}"><span class="oi">${ico[k]}</span><span><b>${t('st_'+k)}</b><small>${t('stD_'+k)}</small></span></button>`).join('')}</div>
+    <div class="btns mbtns"><button type="button" class="btn" id="stcan">${t('cancel')}</button></div>`,true));
   $('#stcan').onclick=closeSheet;
   $('#sheet').querySelectorAll('.opt').forEach(o=>o.onclick=()=>{setStatus(book(b.id),o.dataset.s);closeSheet();render()});
 }
 /* ---- Valorar rápido ---- */
 function rateForm(b){
   let v=rat(b);
-  openSheet(`${hero(`<span class="cov">${b.cover?`<img src="${b.cover}" alt="">`:initial(b.title)}</span>`,esc(b.title),esc(b.author))}
-    <div class="f"><span class="lbl">${t('yourRating')}</span><div class="box"><div class="rate" id="qrate"></div></div></div>
-    <div class="btns"><button type="button" class="btn" id="qcan">${t('cancel')}</button><button type="button" class="btn main" id="qok">${t('save')}</button></div>`);
+  openSheet(mini(`<span class="cov">${b.cover?`<img src="${b.cover}" alt="">`:initial(b.title)}</span>`,esc(b.title),esc(b.author),null,`<div class="rate mrate" id="qrate"></div>
+    <div class="btns mbtns"><button type="button" class="btn" id="qcan">${t('cancel')}</button><button type="button" class="btn main" id="qok">${t('save')}</button></div>`,true));
   rateWidget('qrate',v,x=>v=x);
   $('#qcan').onclick=closeSheet;
   $('#qok').onclick=()=>{book(b.id).rating=v;closeSheet();render();toast(t('ratingSaved'))};
@@ -2311,6 +2323,13 @@ async function lookupSeriesByTitle(title,author){
    "El nombre del viento: Crónica del asesino de reyes 1" cuenten como el mismo libro. */
 const coreTitle=t=>norm(t).replace(/[\(\[][^\)\]]*[\)\]]/g,' ').split(/\s[:\-–—]\s|:/)[0].replace(/^(the|a|an|el|la|los|las|un|una)\s+/,'').replace(/['’‘`´]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 const titleOk=(a,b)=>{const x=coreTitle(a),y=coreTitle(b);if(!x||!y)return false;return x===y||(Math.min(x.length,y.length)>=8&&(x.startsWith(y)||y.startsWith(x)))};
+const RN={i:1,ii:2,iii:3,iv:4,v:5,vi:6,vii:7,viii:8,ix:9,x:10};
+/* número de tomo de un título ("Volume II", "Vol. 3", "Libro 2", "… III"), o 0 si no trae */
+const volOf=t=>{const n=norm(t).replace(/[^a-z0-9]+/g,' ');
+  const m=/\b(?:volume|vol|book|libro|tomo|part|parte)\s+(\d+|[ivx]+)\b/.exec(n)||/\b([ivx]{1,4}|\d{1,2})\s*$/.exec(n);
+  if(!m)return 0;const v=m[1];return /^\d+$/.test(v)?+v:(RN[v]||0)};
+/* si los dos títulos traen tomo, deben ser el mismo */
+const volOk=(a,b)=>{const x=volOf(a),y=volOf(b);return !x||!y||x===y};
 const medianOf=a=>{const v=a.slice().sort((x,y)=>x-y);return v[v.length>>1]};
 /* devuelve {ok:boolean (¿respondió el servicio?), docs:[...]} */
 async function getJson(url,ms,tries){
@@ -2336,20 +2355,32 @@ async function lookupPages(title,author){
   const tq=queryTitle(title)||title;
   let answered=false;
   /* 1) Open Library: primero título+autor y, si no sale, solo título (el autor se comprueba después, con tolerancia) */
+  const tOk=(x)=>[x.title].concat(x.alternative_title||[]).some(tt=>titleOk(tt,title)&&volOk(tt,title));
   const ol=async u=>{const j=await getJson(u);if(!j)return 0;answered=true;
-    const ns=[];(j.docs||[]).forEach(x=>{if(!(titleOk(x.title,title)&&(!hasA||(x.author_name||[]).some(a=>aSim(a,author)))))return;
-      const n=okPg(x.number_of_pages_median);if(n)ns.push(n)});
-    return ns.length?medianOf(ns):0};
-  const F='&fields=title,author_name,number_of_pages_median&limit=20';
-  let n=await ol('https://openlibrary.org/search.json?title='+encodeURIComponent(tq)+(a1?'&author='+encodeURIComponent(a1):'')+F);
+    const ns=[],keys=[];(j.docs||[]).forEach(x=>{if(!(tOk(x)&&(!hasA||(x.author_name||[]).some(a=>aSim(a,author)))))return;
+      const n=okPg(x.number_of_pages_median);if(n)ns.push(n);else if(x.key&&keys.length<3)keys.push(x.key)});
+    if(ns.length)return medianOf(ns);
+    /* muchas obras no traen la mediana en la búsqueda, pero sus ediciones sí traen páginas */
+    for(const k of keys){
+      const e=await getJson('https://openlibrary.org'+k+'/editions.json?limit=40',7000,1);
+      const v=e&&(e.entries||[]).map(y=>okPg(y.number_of_pages)).filter(Boolean);
+      if(v&&v.length)return medianOf(v)}
+    return 0};
+  const F='&fields=key,title,alternative_title,author_name,number_of_pages_median&limit=20';
+  /* con tomo ("Volume II") se pregunta primero por el título completo, que es como lo conoce la base de datos */
+  let n=0;
+  if(volOf(title)&&title!==tq)n=await ol('https://openlibrary.org/search.json?title='+encodeURIComponent(String(title).replace(/[’‘`´]/g,"'"))+(a1?'&author='+encodeURIComponent(a1):'')+F);
+  if(!n)n=await ol('https://openlibrary.org/search.json?title='+encodeURIComponent(tq)+(a1?'&author='+encodeURIComponent(a1):'')+F);
   if(!n&&a1)n=await ol('https://openlibrary.org/search.json?title='+encodeURIComponent(tq)+F);
   /* búsqueda libre (q=): más tolerante cuando el campo título falla */
   if(!n)n=await ol('https://openlibrary.org/search.json?q='+encodeURIComponent(tq+(a1?' '+a1:''))+F);
   if(n)return n;
   /* 2) Google Books: más cobertura en ediciones en español; pageCount de cada edición, se toma la mediana */
-  const j=await getJson('https://www.googleapis.com/books/v1/volumes?printType=books&maxResults=20&fields=items(volumeInfo(title,authors,pageCount))&q='+encodeURIComponent('intitle:'+tq+(a1?' inauthor:'+a1:'')));
-  if(j){answered=true;
-    const ns=[];(j.items||[]).forEach(it=>{const v=it.volumeInfo||{},c=okPg(v.pageCount);if(c&&titleOk(v.title,title)&&(!hasA||(v.authors||[]).some(a=>aSim(a,author))))ns.push(c)});
+  const G='https://www.googleapis.com/books/v1/volumes?printType=books&maxResults=20&fields=items(volumeInfo(title,authors,pageCount))&q=';
+  for(const q of ['intitle:'+tq+(a1?' inauthor:'+a1:''),(title+' '+a1).replace(/[’‘`´]/g,"'"),tq+(a1?' '+a1:'')]){
+    const j=await getJson(G+encodeURIComponent(q),8000,2);
+    if(!j)continue;answered=true;
+    const ns=[];(j.items||[]).forEach(it=>{const v=it.volumeInfo||{},c=okPg(v.pageCount);if(c&&titleOk(v.title,title)&&volOk(v.title,title)&&(!hasA||(v.authors||[]).some(a=>aSim(a,author))))ns.push(c)});
     if(ns.length)return medianOf(ns)}
   /* 3) Wikidata: dato de una edición concreta, solo si el libro (título y autor) coincide */
   const w=await wikidataPages(tq,a1,title,hasA);
@@ -2363,12 +2394,12 @@ async function wikidataPages(tq,a1,title,hasA){
   if(!s)return undefined;
   const ids=(s.search||[]).map(x=>x.id).filter(Boolean);
   if(!ids.length)return 0;
-  const e=await getJson(W+'action=wbgetentities&props=claims|labels|descriptions&languages=en&ids='+ids.join('|'),6000,1);
+  const e=await getJson(W+'action=wbgetentities&props=claims|labels|aliases|descriptions&languages=en&ids='+ids.join('|'),6000,1);
   if(!e||!e.entities)return undefined;
   const last=hasA?norm(a1).split(/\s+/).filter(x=>x.length>2).pop():'';
   const vals=[];
   Object.values(e.entities).forEach(it=>{
-    const lb=it.labels&&it.labels.en&&it.labels.en.value;if(!lb||!titleOk(lb,title))return;
+    const lb=it.labels&&it.labels.en&&it.labels.en.value,als=((it.aliases&&it.aliases.en)||[]).map(z=>z.value);if(!lb||![lb].concat(als).some(z=>titleOk(z,title)&&volOk(z,title)))return;
     const ds=norm(it.descriptions&&it.descriptions.en&&it.descriptions.en.value);
     if(last&&!ds.includes(last))return;
     const c=it.claims&&it.claims.P1104;if(!c)return;
@@ -2417,22 +2448,21 @@ function pagesForm(manual){
   if(!miss.length){if(manual)toast(t('pgNone'));return}
   if(navigator.onLine===false){if(manual)toast(t('pgOffline'));return}
   if(!manual&&slowNet())return;   /* con la red muy lenta no se ofrece sola: se busca cuando tú quieras */
-  openSheet(`${hero(medal(I_PG),t('pgT'),'')}
-    <p class="lead" id="pgtx">${t('pgAsk',miss.length)}</p>
-    <div class="btns"><button type="button" class="btn" id="pgno">${t('pgLater')}</button><button type="button" class="btn main" id="pgyes">${t('pgGo')}</button></div>`);
+  openSheet(mini(I_PG,t('pgT'),t('pgAsk',miss.length),'pgtx',`<div class="wvbar"><i id="mbar"></i></div>
+    <div class="btns mbtns"><button type="button" class="btn" id="pgno">${t('pgLater')}</button><button type="button" class="btn main" id="pgyes">${t('pgGo')}</button></div>`));
   $('#pgno').onclick=()=>{if(!manual){CFG.pgSkip=true;saveCfg()}closeSheet()};
   $('#pgyes').onclick=async()=>{
     let stop=false,found=0;
     const tx=$('#pgtx'),btns=$('#sheet').querySelector('.btns');
     btns.innerHTML=`<button type="button" class="btn" id="pgstop">${t('pgStop')}</button>`;
-    $('#pgstop').onclick=()=>{stop=true};
+    $('#pgstop').onclick=()=>{stop=true};const mb=$('#sheet .wvbar');if(mb)mb.classList.add('on');
     /* Los que tienen ISBN se resuelven en bloques de 50 con UNA sola petición cada bloque,
        que es muchísimo más barato que preguntar por título libro a libro. */
     const conIsbn=miss.filter(b=>b.isbn),sinIsbn=miss.filter(b=>!b.isbn);
     let done=0;
     for(let i=0;i<conIsbn.length&&!stop;i+=50){
       const lote=conIsbn.slice(i,i+50);
-      if(tx)tx.textContent=t('pgWork',Math.min(done+1,miss.length),miss.length);
+      if(tx)mprog(tx,Math.min(done+1,miss.length),miss.length);
       const mapa=await lookupPagesByIsbns(lote.map(b=>b.isbn));
       lote.forEach(x=>{const b=book(x.id);if(!b||b.pages)return;
         const n=mapa&&mapa.get(b.isbn);
@@ -2443,7 +2473,7 @@ function pagesForm(manual){
     /* los que no tienen ISBN siguen buscándose por título, uno a uno */
     const again=[];
     for(let i=0;i<sinIsbn.length&&!stop;i++){
-      if(tx)tx.textContent=t('pgWork',Math.min(done+1,miss.length),miss.length);
+      if(tx)mprog(tx,Math.min(done+1,miss.length),miss.length);
       const b=book(sinIsbn[i].id);done++;if(!b||b.pages)continue;
       const n=await lookupPages(b.title,b.author);
       if(n){b.pages=n;found++}else if(n===null)b.pagesNo=true;else again.push(b.id);   /* undefined = fallo de red: no se marca */
@@ -2453,7 +2483,7 @@ function pagesForm(manual){
     /* los que fallaron por red/saturación se reintentan una vez, más despacio */
     if(again.length&&!stop)await new Promise(r=>setTimeout(r,3000));
     for(let i=0;i<again.length&&!stop;i++){
-      if(tx)tx.textContent=t('pgWork',Math.min(miss.length-again.length+i+1,miss.length),miss.length);
+      if(tx)mprog(tx,Math.min(miss.length-again.length+i+1,miss.length),miss.length);
       const b=book(again[i]);if(!b||b.pages)continue;
       const n=await lookupPages(b.title,b.author);
       if(n){b.pages=n;found++}else if(n===null)b.pagesNo=true;
@@ -2532,20 +2562,19 @@ function coversForm(){
   const miss=coversMissing();
   if(!miss.length){toast(t('cvNone'));return}
   if(navigator.onLine===false){toast(t('pgOffline'));return}
-  openSheet(`${hero(medal(I_CV),t('cvT'),'')}
-    <p class="lead" id="cvtx">${t('cvAsk',miss.length)}</p>
-    <div class="btns"><button type="button" class="btn" id="cvno">${t('pgLater')}</button><button type="button" class="btn main" id="cvyes">${t('pgGo')}</button></div>`);
+  openSheet(mini(I_CV,t('cvT'),t('cvAsk',miss.length),'cvtx',`<div class="wvbar"><i id="mbar"></i></div>
+    <div class="btns mbtns"><button type="button" class="btn" id="cvno">${t('pgLater')}</button><button type="button" class="btn main" id="cvyes">${t('pgGo')}</button></div>`));
   $('#cvno').onclick=closeSheet;
   $('#cvyes').onclick=async()=>{
     let stop=false,found=0;
     const tx=$('#cvtx'),btns=$('#sheet').querySelector('.btns');
     btns.innerHTML=`<button type="button" class="btn" id="cvstop">${t('pgStop')}</button>`;
-    $('#cvstop').onclick=()=>{stop=true};
+    $('#cvstop').onclick=()=>{stop=true};const mb=$('#sheet .wvbar');if(mb)mb.classList.add('on');
     for(let i=0;i<miss.length&&!stop;i++){
-      if(tx)tx.textContent=t('pgWork',i+1,miss.length);
+      if(tx)mprog(tx,i+1,miss.length);
       const b=book(miss[i].id);if(!b||b.cover)continue;
       const u=await lookupCover(b);
-      if(u){b.cover=u;found++;if(found%5===0){save();render(false)}}
+      if(u&&!b.cover){b.cover=u;found++;if(found%5===0){save();render(false)}}
       if(i<miss.length-1&&!stop)await new Promise(r=>setTimeout(r,300));
     }
     save();render();closeSheet();toast(t('cvDone',found));
@@ -2682,50 +2711,91 @@ function fitTileLabels(){
   set();
   while(size>6.5&&sps.some(s=>s.scrollWidth>s.clientWidth+.5)){size-=.5;set()}
 }
+/* ---- Wrap: dibujo compartido por la imagen y el video ----
+   Misma estética en los dos: título a un tamaño normal (no a todo el ancho), los números en una
+   tarjeta de filas como en la app (con 1, 2, 3 o 4 datos nunca queda un hueco) y portadas parejas. */
+const WSER="Fraunces, Georgia, serif",WSANS="'DM Sans', system-ui, sans-serif";
+async function wrapFonts(){try{await Promise.race([Promise.all([document.fonts.load('600 90px Fraunces'),document.fonts.load('600 40px "DM Sans"'),document.fonts.load('500 40px "DM Sans"')]),new Promise(r=>setTimeout(r,1200))])}catch(e){}}
+const wrapLoad=u=>new Promise(res=>{if(!u)return res(null);const im=new Image();if(!/^data:|^blob:/.test(u))im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=u});
+function wrapKit(x){
+  const rr=(px,py,w,h,r)=>{x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()};
+  /* baja la letra hasta que el texto quepa en el ancho dado; deja puesta la fuente final */
+  const fit=(txt,w,px,min,font)=>{let n=px;for(;n>min;n-=2){x.font=font(n);if(x.measureText(txt).width<=w)break}x.font=font(n);return n};
+  const ell=(txt,max)=>{txt=String(txt||'');if(x.measureText(txt).width<=max)return txt;while(txt.length>1&&x.measureText(txt+'…').width>max)txt=txt.slice(0,-1);return txt.trimEnd()+'…'};
+  const spaced=(txt,px,py,ls)=>{if('letterSpacing' in x){x.letterSpacing=ls+'px';x.fillText(txt,px,py);x.letterSpacing='0px'}else x.fillText(txt,px,py)};
+  return {rr,fit,ell,spaced};
+}
+function wrapBg(x,W,H){
+  const L=Math.min(H,3600),g=x.createLinearGradient(0,0,W*.35,L);g.addColorStop(0,'#5a2580');g.addColorStop(.5,'#38144f');g.addColorStop(1,'#1c0a29');x.fillStyle=g;x.fillRect(0,0,W,H);
+  if(H>L){x.fillStyle='#1c0a29';x.fillRect(0,L,W,H-L)}
+  const glow=(cx,cy,r,a)=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,`rgba(214,160,255,${a})`);rg.addColorStop(1,'rgba(214,160,255,0)');x.fillStyle=rg;x.fillRect(Math.max(0,cx-r),Math.max(0,cy-r),r*2,r*2)};
+  glow(W*.95,-40,900,.26);
+  for(let y=1500;y<H;y+=1800)glow(((y/1800)|0)%2?-60:W+60,y,820,.13);
+}
+/* cabecera: «TU AÑO DE LECTURA» pequeño y espaciado, y debajo «Resumen 2026» a un tamaño razonable */
+function wrapHead(x,K,o,W,P,y,center){
+  x.textBaseline='alphabetic';x.textAlign=center?'center':'left';const cx=center?W/2:P;
+  x.fillStyle='rgba(255,255,255,.66)';x.font=`600 27px ${WSANS}`;K.spaced(String(o.sub).toUpperCase(),cx,y,4);
+  x.fillStyle='#fff';K.fit(o.title,W-2*P,96,56,n=>`600 ${n}px ${WSER}`);x.fillText(o.title,cx,y+104);
+  x.textAlign='left';return y+104;
+}
+function wrapStats(x,K,o,W,P,y){
+  const T=o.tiles.slice(0,4),rh=104,w=W-2*P,h=T.length*rh;if(!T.length)return y;
+  x.fillStyle='rgba(255,255,255,.09)';K.rr(P,y,w,h,32);x.fill();
+  x.strokeStyle='rgba(255,255,255,.16)';x.lineWidth=2;K.rr(P,y,w,h,32);x.stroke();
+  T.forEach((it,i)=>{const ry=y+i*rh;
+    if(i){x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=2;x.beginPath();x.moveTo(P+36,ry);x.lineTo(P+w-36,ry);x.stroke()}
+    x.textAlign='left';x.fillStyle='rgba(255,255,255,.72)';x.font=`500 32px ${WSANS}`;x.fillText(K.ell(it[0],w*.56),P+40,ry+rh/2+11);
+    x.textAlign='right';x.fillStyle='#fff';K.fit(String(it[1]),w*.38,52,28,n=>`600 ${n}px ${WSER}`);x.fillText(String(it[1]),P+w-40,ry+rh/2+17)});
+  x.textAlign='left';return y+h;
+}
+/* una portada: se recorta para llenar la casilla (no se deforma); sin imagen, la inicial sobre un degradado */
+function wrapCov(x,K,b,im,px,py,w,h,r){
+  x.save();x.shadowColor='rgba(0,0,0,.38)';x.shadowBlur=22;x.shadowOffsetY=10;x.fillStyle='#2a0f3b';K.rr(px,py,w,h,r);x.fill();x.restore();
+  x.save();K.rr(px,py,w,h,r);x.clip();
+  if(im&&im.width){const s=Math.max(w/im.width,h/im.height),dw=im.width*s,dh=im.height*s;x.drawImage(im,px+(w-dw)/2,py+(h-dh)/2,dw,dh)}
+  else{let hh=0;for(const c of String(b.title||''))hh=(hh*31+c.charCodeAt(0))%360;const g=x.createLinearGradient(px,py,px+w,py+h);g.addColorStop(0,`hsl(${hh} 42% 44%)`);g.addColorStop(1,`hsl(${(hh+40)%360} 48% 26%)`);x.fillStyle=g;x.fillRect(px,py,w,h);
+    x.fillStyle='rgba(255,255,255,.92)';x.textAlign='center';x.font=`600 ${Math.round(w*.4)}px ${WSER}`;x.fillText((String(b.title||'·').trim()[0]||'·').toUpperCase(),px+w/2,py+h/2+w*.14);x.textAlign='left'}
+  x.restore();x.strokeStyle='rgba(255,255,255,.16)';x.lineWidth=2;K.rr(px,py,w,h,r);x.stroke();
+}
+/* casilla «+N»: los libros que no caben, dentro de la cuadrícula (no un texto suelto en una esquina) */
+function wrapMoreCell(x,K,o,n,px,py,w,h,r){
+  x.fillStyle='rgba(255,255,255,.1)';K.rr(px,py,w,h,r);x.fill();x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=2;K.rr(px,py,w,h,r);x.stroke();
+  x.fillStyle='#fff';x.textAlign='center';K.fit('+'+n,w-24,Math.round(w*.34),28,s=>`600 ${s}px ${WSER}`);x.fillText('+'+n,px+w/2,py+h/2+w*.06);
+  x.fillStyle='rgba(255,255,255,.7)';x.font=`500 ${Math.max(20,Math.round(w*.11))}px ${WSANS}`;x.fillText(K.ell(o.moreW,w-20),px+w/2,py+h/2+w*.06+Math.max(34,Math.round(w*.2)));x.textAlign='left';
+}
+/* cuadrícula centrada (o alineada a la izquierda desde x0); si sobran libros, la última casilla es «+N» */
+function wrapGrid(x,K,o,books,imgs,W,y0,cols,cw,ch,gap,maxCells,label,x0){
+  const n0=books.length,more=n0>maxCells?n0-(maxCells-1):0,list=books.slice(0,more?maxCells-1:n0),cells=list.length+(more?1:0),lh=label?58:0;
+  for(let i=0;i<cells;i++){const r=Math.floor(i/cols),inRow=Math.min(cols,cells-r*cols),rowW=inRow*cw+(inRow-1)*gap,px=(x0!=null?x0:Math.round((W-rowW)/2))+(i%cols)*(cw+gap),py=y0+r*(ch+lh+gap);
+    if(i<list.length){wrapCov(x,K,list[i],imgs.get(list[i]),px,py,cw,ch,16);
+      if(label){x.fillStyle='rgba(255,255,255,.86)';x.font=`500 26px ${WSANS}`;x.fillText(K.ell(list[i].title,cw),px,py+ch+40)}}
+    else wrapMoreCell(x,K,o,more,px,py,cw,ch,16)}
+  const rows=Math.ceil(cells/cols);return y0+rows*(ch+lh)+(rows-1)*gap;
+}
+function wrapFoot(x,W,y){x.fillStyle='rgba(255,255,255,.5)';x.font=`600 24px ${WSANS}`;x.textAlign='center';x.fillText('To be read',W/2,y);x.textAlign='left'}
 /* Imagen del Wrap: tarjeta vertical 1080x1920 (tipo historia) dibujada a propósito, no una captura de la pantalla */
 async function wrapCard(o){
-  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;
-  const x=c.getContext('2d');
-  try{await Promise.race([Promise.all([document.fonts.load('600 90px Fraunces'),document.fonts.load('600 40px "DM Sans"')]),new Promise(r=>setTimeout(r,1200))])}catch(e){}
-  const SER="Fraunces, Georgia, serif",SANS="'DM Sans', system-ui, sans-serif";
-  const rr=(px,py,w,h,r)=>{x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()};
-  const g=x.createLinearGradient(0,0,W*.6,H);g.addColorStop(0,'#5d2680');g.addColorStop(.5,'#3b1552');g.addColorStop(1,'#1d0a2b');x.fillStyle=g;x.fillRect(0,0,W,H);
-  const rg=x.createRadialGradient(W*.92,-60,0,W*.92,-60,980);rg.addColorStop(0,'rgba(255,255,255,.24)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
-  const rg2=x.createRadialGradient(-80,H*.62,0,-80,H*.62,700);rg2.addColorStop(0,'rgba(190,120,230,.16)');rg2.addColorStop(1,'rgba(190,120,230,0)');x.fillStyle=rg2;x.fillRect(0,0,W,H);
-  const fit=(txt,font,max,px)=>{let n=px;do{x.font=font.replace('#',n);if(x.measureText(txt).width<=max)break;n-=2}while(n>20);return n};
-  x.textBaseline='alphabetic';x.textAlign='left';
-  x.fillStyle='rgba(255,255,255,.78)';x.font=`600 38px ${SANS}`;x.fillText('To be read',80,130);
-  x.fillStyle='#fff';const ty=o.title;fit(ty,`600 #px ${SER}`,920,170);x.fillText(ty,80,300);
-  x.fillStyle='rgba(255,255,255,.72)';x.font=`500 40px ${SANS}`;x.fillText(o.sub,80,372);
-  /* estadísticas: 2 columnas */
-  const T=o.tiles.slice(0,4),cw=440,ch=190,gx=40,gy=34;
-  T.forEach((it,i)=>{const px=80+(i%2)*(cw+gx),py=450+Math.floor(i/2)*(ch+gy);
-    x.fillStyle='rgba(255,255,255,.12)';rr(px,py,cw,ch,34);x.fill();
-    x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=2;rr(px,py,cw,ch,34);x.stroke();
-    x.fillStyle='rgba(255,255,255,.75)';x.font=`600 30px ${SANS}`;x.fillText(String(it[0]).toUpperCase(),px+32,py+58);
-    x.fillStyle='#fff';const f=fit(String(it[1]),`600 #px ${SER}`,cw-64,82);x.font=`600 ${f}px ${SER}`;x.fillText(String(it[1]),px+32,py+152)});
-  const gTop=450+Math.ceil(T.length/2)*(ch+gy)+30,gBot=1790;
-  /* portadas */
-  const list=o.books.slice(0,15),n=list.length,cols=n<=6?3:n<=8?4:5,gap=24,cwid=Math.floor((920-(cols-1)*gap)/cols),chei=Math.round(cwid*1.5),rows=Math.ceil(n/cols);
-  const load=u=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=u});
-  const imgs=await Promise.all(list.map(b=>b.cover?load(b.cover):null));
-  const gh=rows*chei+(rows-1)*gap,y0=gTop+Math.max(0,Math.round((gBot-gTop-gh)/2));
-  list.forEach((b,i)=>{const r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols),rowW=inRow*cwid+(inRow-1)*gap,px=Math.round((W-rowW)/2)+(i%cols)*(cwid+gap),py=y0+r*(chei+gap);
-    x.save();x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=24;x.shadowOffsetY=10;x.fillStyle='#2a0f3b';rr(px,py,cwid,chei,16);x.fill();x.restore();
-    x.save();rr(px,py,cwid,chei,16);x.clip();
-    if(imgs[i]){x.drawImage(imgs[i],px,py,cwid,chei)}
-    else{let h=0;for(const ch2 of String(b.title||''))h=(h*31+ch2.charCodeAt(0))%360;const gg=x.createLinearGradient(px,py,px+cwid,py+chei);gg.addColorStop(0,`hsl(${h} 45% 42%)`);gg.addColorStop(1,`hsl(${(h+40)%360} 50% 26%)`);x.fillStyle=gg;x.fillRect(px,py,cwid,chei);
-      x.fillStyle='rgba(255,255,255,.9)';x.textAlign='center';x.font=`600 ${Math.round(cwid*.42)}px ${SER}`;x.fillText((String(b.title||'·').trim()[0]||'·').toUpperCase(),px+cwid/2,py+chei/2+cwid*.15);x.textAlign='left'}
-    x.restore();x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;rr(px,py,cwid,chei,16);x.stroke()});
-  if(o.more>0){x.fillStyle='rgba(255,255,255,.8)';x.font=`600 34px ${SANS}`;x.textAlign='right';x.fillText(o.moreT,1000,y0+gh+56);x.textAlign='left'}
-  x.fillStyle='rgba(255,255,255,.55)';x.font=`500 30px ${SANS}`;x.textAlign='center';x.fillText(o.foot,W/2,1868);
+  const W=1080,H=1920,P=84,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),K=wrapKit(x);
+  await wrapFonts();wrapBg(x,W,H);
+  let y=wrapHead(x,K,o,W,P,170);
+  y=wrapStats(x,K,o,W,P,y+66);
+  /* portadas: las más grandes que dejen ver todos los libros; si no caben todos, 5 columnas y la última casilla es «+N» */
+  const top=y+72,bot=H-128,avail=bot-top,w=W-2*P,gap=22,n0=o.books.length;
+  let G=null;
+  for(const cols of [2,3,4,5]){const cw=Math.floor((w-(cols-1)*gap)/cols),ch=Math.round(cw*1.5),rows=Math.max(1,Math.floor((avail+gap)/(ch+gap)));G={cols,cw,ch,cap:cols*rows};if(G.cap>=n0)break}
+  const shown=o.books.slice(0,n0>G.cap?G.cap-1:n0),imgs=new Map();
+  await Promise.all(shown.map(async b=>{imgs.set(b,await wrapLoad(b.cover))}));
+  const cells=Math.min(n0,G.cap),rows=Math.ceil(cells/G.cols),gh=rows*G.ch+(rows-1)*gap;
+  wrapGrid(x,K,o,o.books,imgs,W,top+Math.max(0,Math.round((avail-gh)/2)),G.cols,G.cw,G.ch,gap,G.cap,false);
+  wrapFoot(x,W,H-70);
   return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.92));
 }
 const blobB64=bl=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(bl)});
 async function wrapImage(o,mode){
   try{
     toast(t('wrapMaking'));
-    const blob=await wrapCard(o),name=`wrap-${o.year}.jpg`;
+    const blob=await wrapCard(o),name=`${t('wrapFile')}-${o.year}.jpg`;
     if(mode==='save'){
       const FO=CAP&&CAP.FileOpener;
       if(FO&&FO.saveDownload){await FO.saveDownload({name,data:await blobB64(blob),mime:'image/jpeg'});toast(t('wrapSaved'))}
@@ -2743,91 +2813,141 @@ async function wrapImage(o,mode){
     else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
   }catch(e){toast(t('wrapErr'))}
 }
-/* Video del resumen: el resumen completo dibujado como una imagen larga (solo los meses con libros) y un video
-   vertical que la recorre de arriba abajo, con una pausa corta en cada mes. Se graba del lienzo con MediaRecorder. */
+/* Video del resumen: una portada (título, números y los libros mejor valorados), los meses con libros
+   (hasta 8 portadas por mes; el resto en una casilla «+N») y un cierre. Todo se dibuja en un lienzo largo
+   que el video recorre de arriba abajo, con una pausa en cada mes. Se graba del lienzo con MediaRecorder. */
 async function wrapLong(o){
-  const W=1080,P=80,SER="Fraunces, Georgia, serif",SANS="'DM Sans', system-ui, sans-serif";
-  try{await Promise.race([Promise.all([document.fonts.load('600 90px Fraunces'),document.fonts.load('600 40px "DM Sans"')]),new Promise(r=>setTimeout(r,1200))])}catch(e){}
-  const load=u=>new Promise(res=>{if(!u)return res(null);const im=new Image();if(!/^data:|^blob:/.test(u))im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=u});
-  const months=o.months.filter(m=>m.books.length);
-  const all=[].concat(...months.map(m=>m.books)),imgs=new Map();
-  await Promise.all(all.map(async b=>{imgs.set(b,await load(b.cover))}));
-  const cols=4,gap=24,cw=Math.floor((W-2*P-(cols-1)*gap)/cols),ch=Math.round(cw*1.5),cellH=ch+16+40,rowGap=26;
-  const HEAD=930,MON_T=150,MON_GAP=70;
-  let h=HEAD;const stops=[];
-  months.forEach(m=>{stops.push(h);const rows=Math.ceil(m.books.length/cols);h+=MON_T+rows*cellH+(rows-1)*rowGap+MON_GAP});
-  h+=140;
-  const H=Math.min(30000,Math.max(1920,h));
-  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const rr=(px,py,w,hh,r)=>{x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+hh,r);x.arcTo(px+w,py+hh,px,py+hh,r);x.arcTo(px,py+hh,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()};
-  const fit=(txt,font,max,px)=>{let n=px;do{x.font=font.replace('#',n);if(x.measureText(txt).width<=max)break;n-=2}while(n>20);return n};
-  const ell=(txt,max)=>{txt=String(txt||'');if(x.measureText(txt).width<=max)return txt;while(txt.length>1&&x.measureText(txt+'…').width>max)txt=txt.slice(0,-1);return txt.trimEnd()+'…'};
-  /* fondo: el mismo degradado de la imagen, repetido por tramos para que no se aplane en lo largo */
-  const g=x.createLinearGradient(0,0,W*.4,Math.min(H,4000));g.addColorStop(0,'#5d2680');g.addColorStop(.45,'#3b1552');g.addColorStop(1,'#1d0a2b');x.fillStyle=g;x.fillRect(0,0,W,H);
-  if(H>4000){x.fillStyle='#1d0a2b';x.fillRect(0,4000,W,H-4000)}
-  for(let y=0;y<H;y+=1900){const rg=x.createRadialGradient(y/1900%2?-80:W+80,y+500,0,y/1900%2?-80:W+80,y+500,900);rg.addColorStop(0,'rgba(200,140,240,.16)');rg.addColorStop(1,'rgba(200,140,240,0)');x.fillStyle=rg;x.fillRect(0,Math.max(0,y-450),W,1950)}
-  const rg=x.createRadialGradient(W*.92,-60,0,W*.92,-60,980);rg.addColorStop(0,'rgba(255,255,255,.24)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,1200);
-  x.textBaseline='alphabetic';x.textAlign='left';
-  x.fillStyle='rgba(255,255,255,.78)';x.font=`600 38px ${SANS}`;x.fillText('To be read',P,130);
-  x.fillStyle='#fff';fit(o.title,`600 #px ${SER}`,W-2*P,170);x.fillText(o.title,P,300);
-  x.fillStyle='rgba(255,255,255,.72)';x.font=`500 40px ${SANS}`;x.fillText(o.sub,P,372);
-  const T=o.tiles.slice(0,4),tw=440,th=190,gx=40,gy=34;
-  T.forEach((it,i)=>{const px=P+(i%2)*(tw+gx),py=450+Math.floor(i/2)*(th+gy);
-    x.fillStyle='rgba(255,255,255,.12)';rr(px,py,tw,th,34);x.fill();x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=2;rr(px,py,tw,th,34);x.stroke();
-    x.fillStyle='rgba(255,255,255,.75)';x.font=`600 30px ${SANS}`;x.fillText(String(it[0]).toUpperCase(),px+32,py+58);
-    x.fillStyle='#fff';const f=fit(String(it[1]),`600 #px ${SER}`,tw-64,82);x.font=`600 ${f}px ${SER}`;x.fillText(String(it[1]),px+32,py+152)});
-  months.forEach((m,mi)=>{let y=stops[mi];
-    x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();
-    x.fillStyle='#fff';x.font=`600 66px ${SER}`;x.fillText(m.name,P,y+86);
-    x.fillStyle='rgba(255,255,255,.72)';x.font=`500 32px ${SANS}`;x.fillText(m.sum,P,y+132);
-    y+=MON_T;
-    m.books.forEach((b,i)=>{const px=P+(i%cols)*(cw+gap),py=y+Math.floor(i/cols)*(cellH+rowGap);
-      x.save();x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=22;x.shadowOffsetY=10;x.fillStyle='#2a0f3b';rr(px,py,cw,ch,14);x.fill();x.restore();
-      x.save();rr(px,py,cw,ch,14);x.clip();const im=imgs.get(b);
-      if(im)x.drawImage(im,px,py,cw,ch);
-      else{let hh=0;for(const c2 of String(b.title||''))hh=(hh*31+c2.charCodeAt(0))%360;const gg=x.createLinearGradient(px,py,px+cw,py+ch);gg.addColorStop(0,`hsl(${hh} 45% 42%)`);gg.addColorStop(1,`hsl(${(hh+40)%360} 50% 26%)`);x.fillStyle=gg;x.fillRect(px,py,cw,ch);
-        x.fillStyle='rgba(255,255,255,.9)';x.textAlign='center';x.font=`600 ${Math.round(cw*.42)}px ${SER}`;x.fillText((String(b.title||'·').trim()[0]||'·').toUpperCase(),px+cw/2,py+ch/2+cw*.15);x.textAlign='left'}
-      x.restore();x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;rr(px,py,cw,ch,14);x.stroke();
-      x.fillStyle='rgba(255,255,255,.88)';x.font=`500 26px ${SANS}`;x.fillText(ell(b.title,cw),px,py+ch+42)})});
-  x.fillStyle='rgba(255,255,255,.55)';x.font=`500 30px ${SANS}`;x.textAlign='center';x.fillText(o.foot,W/2,H-70);x.textAlign='left';
-  return {c,stops,H};
+  const W=1080,P=84,VH=1920,cols=4,gap=22,cw=Math.floor((W-2*P-(cols-1)*gap)/cols),ch=Math.round(cw*1.5),MAXM=8,MON_GAP=120;
+  await wrapFonts();
+  const months=o.months.filter(m=>m.books.length),best=o.books.slice(0,4),imgs=new Map(),all=new Set(best);
+  months.forEach(m=>m.books.slice(0,MAXM).forEach(b=>all.add(b)));
+  await Promise.all([...all].map(async b=>{imgs.set(b,await wrapLoad(b.cover))}));
+  /* posiciones: la portada y el cierre ocupan una pantalla cada uno; cada mes, lo que midan sus portadas */
+  const mH=m=>{const rows=Math.ceil(Math.min(m.books.length,MAXM)/cols);return 150+rows*(ch+58)+(rows-1)*gap};
+  const tops=[];let h=VH;
+  months.forEach(m=>{h+=MON_GAP;tops.push(h);h+=mH(m)});
+  h+=MON_GAP;
+  const endTop=h,H=Math.min(30000,h+VH);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),K=wrapKit(x);
+  wrapBg(x,W,H);
+  /* portada, centrada en la primera pantalla */
+  const nT=Math.min(4,o.tiles.length),headH=104+66+nT*104+(best.length?72+ch:0);
+  let y=wrapHead(x,K,o,W,P,Math.max(190,Math.round((VH-headH)/2)-40));
+  y=wrapStats(x,K,o,W,P,y+66);
+  if(best.length)wrapGrid(x,K,o,best,imgs,W,y+72,cols,cw,ch,gap,4,false);
+  /* meses */
+  months.forEach((m,i)=>{const my=tops[i];
+    x.fillStyle='rgba(214,160,255,.75)';K.rr(P,my+2,8,62,4);x.fill();
+    x.textAlign='left';x.fillStyle='#fff';x.font=`600 60px ${WSER}`;x.fillText(m.name,P+30,my+54);
+    x.fillStyle='rgba(255,255,255,.7)';x.font=`500 30px ${WSANS}`;x.fillText(K.ell(m.sum,W-2*P-30),P+30,my+102);
+    wrapGrid(x,K,o,m.books,imgs,W,my+150,cols,cw,ch,gap,MAXM,true,P)});
+  /* cierre */
+  if(endTop+VH<=H){const ey=endTop+Math.round(VH/2)-90;
+    wrapHead(x,K,o,W,P,ey,true);
+    if(o.endT){x.fillStyle='rgba(255,255,255,.74)';x.font=`500 36px ${WSANS}`;x.textAlign='center';x.fillText(K.ell(o.endT,W-2*P),W/2,ey+180);x.textAlign='left'}
+    wrapFoot(x,W,H-110)}
+  return {c,stops:tops.map(t=>t-70),H};
 }
 function vidMime(){
   if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return null;
   for(const m of ['video/mp4;codecs=avc1.42E01E','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm']){try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}}
   return null;
 }
-/* línea de tiempo del recorrido: pausa al principio, paradas en cada mes (con su título arriba), pausa al final */
+/* línea de tiempo del recorrido: pausa al principio, paradas en cada mes (con su título arriba), pausa en el cierre.
+   Después se ajusta todo a unos 15 s (nunca menos de 6) para que quepa en una historia. */
 function wrapPlan(stops,H,VH){
   const max=Math.max(0,H-VH),pts=[0];
-  stops.forEach(s=>{const y=Math.min(max,Math.max(0,s-60));if(y-pts[pts.length-1]>120)pts.push(y)});
+  stops.forEach(s=>{const y=Math.min(max,Math.max(0,s));if(y-pts[pts.length-1]>120)pts.push(y)});
   if(max-pts[pts.length-1]>40)pts.push(max);
-  let speed=520;const hold=.9,first=1.6,last=2;
-  const dist=pts.slice(1).reduce((a,y,i)=>a+(y-pts[i]),0);
-  const moveT=d=>Math.max(.7,d/speed);
-  let total=first+last+(pts.length-2>0?(pts.length-2)*hold:0)+pts.slice(1).reduce((a,y,i)=>a+moveT(y-pts[i]),0);
-  if(total>45){speed*=total/45;total=45}
-  const seg=[];let t=0;
-  seg.push({t0:0,t1:first,a:0,b:0});t=first;
+  const speed=620,hold=.8,first=1.5,last=1.8,moveT=d=>Math.max(.6,d/speed);
+  const seg=[];let t=first;
+  seg.push({t0:0,t1:first,a:0,b:0});
   for(let i=1;i<pts.length;i++){const d=moveT(pts[i]-pts[i-1]);seg.push({t0:t,t1:t+d,a:pts[i-1],b:pts[i]});t+=d;
     const hd=i===pts.length-1?last:hold;seg.push({t0:t,t1:t+hd,a:pts[i],b:pts[i]});t+=hd}
   if(pts.length===1){seg.push({t0:t,t1:t+last,a:0,b:0});t+=last}
-  return {seg,dur:t};
+  const dur=Math.min(15,Math.max(6,t)),k=dur/t;
+  seg.forEach(g=>{g.t0*=k;g.t1*=k});
+  return {seg,dur};
+}
+/* El MP4 que graba el navegador viene «fragmentado» y su cabecera dice que dura una fracción de segundo
+   (y el WebM directamente no dice cuánto dura). Muchos reproductores y galerías de Android leen ese dato
+   y lo muestran como un video de 1 segundo. Aquí se escribe la duración real en la cabecera, sin recodificar nada. */
+function mp4FixDur(u,ms){
+  const N=u.length,dv=new DataView(u.buffer,u.byteOffset,N),typ=p=>String.fromCharCode(u[p+4],u[p+5],u[p+6],u[p+7]);
+  const kids=(s,e)=>{const out=[];let p=s;while(p+8<=e){let sz=dv.getUint32(p),hd=8;if(sz===1){sz=dv.getUint32(p+8)*4294967296+dv.getUint32(p+12);hd=16}else if(sz===0)sz=e-p;if(sz<8||p+sz>e)break;out.push({p,sz,hd,t:typ(p)});p+=sz}return out};
+  const inner=b=>kids(b.p+b.hd,b.p+b.sz),v1=b=>u[b.p+8]===1;
+  const top=kids(0,N),moov=top.find(b=>b.t==='moov');if(!moov||moov.hd!==8)return null;
+  const mv=inner(moov),mvhd=mv.find(b=>b.t==='mvhd'),trak=mv.find(b=>b.t==='trak'),mvex=mv.find(b=>b.t==='mvex');if(!mvhd||!trak)return null;
+  const tk=inner(trak),tkhd=tk.find(b=>b.t==='tkhd'),mdia=tk.find(b=>b.t==='mdia'),mdhd=mdia&&inner(mdia).find(b=>b.t==='mdhd');if(!tkhd||!mdhd)return null;
+  const mts=dv.getUint32(mdhd.p+(v1(mdhd)?28:20)),mvts=dv.getUint32(mvhd.p+(v1(mvhd)?28:20));
+  const trex=mvex&&inner(mvex).find(b=>b.t==='trex'),defDur=trex?dv.getUint32(trex.p+20):0;
+  /* duración real = suma de las muestras de todos los fragmentos */
+  let tot=0,rel=true;
+  top.filter(b=>b.t==='moof').forEach(mf=>inner(mf).filter(b=>b.t==='traf').forEach(tf=>{
+    const tb=inner(tf),tfhd=tb.find(b=>b.t==='tfhd');let dd=defDur;
+    if(tfhd){const fl=dv.getUint32(tfhd.p+8)&0xffffff;if(fl&1)rel=false;let q=tfhd.p+16;if(fl&1)q+=8;if(fl&2)q+=4;if(fl&8)dd=dv.getUint32(q)}
+    tb.filter(b=>b.t==='trun').forEach(tr=>{const fl=dv.getUint32(tr.p+8)&0xffffff,n=dv.getUint32(tr.p+12);let q=tr.p+16;if(fl&1)q+=4;if(fl&4)q+=4;
+      const per=(fl&0x100?4:0)+(fl&0x200?4:0)+(fl&0x400?4:0)+(fl&0x800?4:0);
+      if(fl&0x100){for(let k=0;k<n;k++){tot+=dv.getUint32(q);q+=per}}else tot+=n*dd})}));
+  const sec=tot>0&&mts>0?tot/mts:ms/1000;if(!(sec>0)||!mvts)return null;
+  const put=(b,o0,o1,val)=>{const v=Math.round(val);if(v1(b)){dv.setUint32(b.p+o1,Math.floor(v/4294967296));dv.setUint32(b.p+o1+4,v>>>0)}else dv.setUint32(b.p+o0,Math.min(v,4294967295))};
+  put(mvhd,24,32,sec*mvts);put(tkhd,28,36,sec*mvts);put(mdhd,24,32,sec*mts);
+  /* «mehd» (duración total de los fragmentos): se añade dentro de mvex. Insertar bytes ahí no mueve nada
+     porque cada fragmento cuenta sus datos desde su propio moof (si no, solo se deja lo de arriba) */
+  if(!mvex||mvex.hd!==8||!rel||inner(mvex).some(b=>b.t==='mehd'))return u;
+  const add=new Uint8Array(20),ad=new DataView(add.buffer),fd=Math.round(sec*mvts);
+  ad.setUint32(0,20);add.set([109,101,104,100],4);ad.setUint32(8,0x01000000);ad.setUint32(12,Math.floor(fd/4294967296));ad.setUint32(16,fd>>>0);
+  const at=mvex.p+8,out=new Uint8Array(N+20),od=new DataView(out.buffer);
+  out.set(u.subarray(0,at),0);out.set(add,at);out.set(u.subarray(at),at+20);
+  od.setUint32(moov.p,moov.sz+20);od.setUint32(mvex.p,mvex.sz+20);
+  return out;
+}
+function webmFixDur(u,ms){
+  const N=u.length,vl=b=>{for(let i=0;i<8;i++)if(b&(0x80>>i))return i+1;return 0};
+  const el=p=>{if(p>=N)return null;const il=vl(u[p]);if(!il||il>4)return null;let id=0;for(let i=0;i<il;i++)id=id*256+u[p+i];
+    const sl=vl(u[p+il]);if(!sl)return null;let v=u[p+il]&(0xFF>>sl),unk=v===(0xFF>>sl);for(let i=1;i<sl;i++){v=v*256+u[p+il+i];if(u[p+il+i]!==255)unk=false}
+    return {p,id,il,sl,ds:p+il+sl,sz:unk?-1:v}};
+  let p=0,seg=null;
+  while(p<N){const e=el(p);if(!e)return null;if(e.id===0x18538067){seg=e;break}if(e.sz<0)return null;p=e.ds+e.sz}
+  if(!seg)return null;
+  let info=null,seek=false;p=seg.ds;
+  while(p<N){const e=el(p);if(!e||e.sz<0)return null;if(e.id===0x114D9B74)seek=true;if(e.id===0x1549A966){info=e;break}p=e.ds+e.sz}
+  if(!info)return null;
+  const end=info.ds+info.sz;let scale=1000000,dur=null;p=info.ds;
+  while(p<end){const e=el(p);if(!e||e.sz<0)break;if(e.id===0x2AD7B1){scale=0;for(let i=0;i<e.sz;i++)scale=scale*256+u[e.ds+i]}if(e.id===0x4489)dur=e;p=e.ds+e.sz}
+  const val=ms*1e6/(scale||1000000),dv=new DataView(u.buffer,u.byteOffset,N);
+  if(dur&&dur.sz===8){dv.setFloat64(dur.ds,val);return u}
+  if(dur&&dur.sz===4){dv.setFloat32(dur.ds,val);return u}
+  /* no trae Duration: se rehace Info con ella (con un índice de posiciones no se toca, se descuadraría) */
+  if(seek)return null;
+  const body=u.subarray(info.ds,end),nb=body.length+11;
+  const head=new Uint8Array([0x15,0x49,0xA9,0x66,0x10|((nb>>>24)&15),(nb>>>16)&255,(nb>>>8)&255,nb&255]);
+  const du=new Uint8Array(11);du.set([0x44,0x89,0x88]);new DataView(du.buffer).setFloat64(3,val);
+  const delta=head.length+nb-(end-info.p),out=new Uint8Array(N+delta);let o=0;
+  out.set(u.subarray(0,info.p),o);o+=info.p;out.set(head,o);o+=head.length;out.set(body,o);o+=body.length;out.set(du,o);o+=11;out.set(u.subarray(end),o);
+  /* Segment con tamaño conocido: se corrige (MediaRecorder normalmente lo deja «desconocido») */
+  if(seg.sz>=0){const ns=seg.sz+delta,q=seg.p+seg.il;if(ns>=Math.pow(2,7*seg.sl)-1)return null;
+    let v=ns;for(let i=seg.sl-1;i>=0;i--){out[q+i]=i?v&255:((v&(0xFF>>seg.sl))|(0x80>>(seg.sl-1)));v=Math.floor(v/256)}}
+  return out;
+}
+async function vidFix(blob,type,ms){
+  try{const u=new Uint8Array(await blob.arrayBuffer()),r=/mp4/.test(type)?mp4FixDur(u,ms):webmFixDur(u,ms);return r?new Blob([r],{type}):blob}catch(e){return blob}
 }
 async function wrapVideo(o,mode){
   const mime=vidMime();if(!mime){toast(t('wrapVidNo'));return}
   let cancel=false;
-  openSheet(`${hero(medal('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>'),t('wrapVidT'),'')}
-    <p class="lead" id="wvp">${t('wrapVidPrep')}</p><div class="wvbar"><i id="wvb"></i></div>
-    <div class="btns"><button type="button" class="btn" id="wvx">${t('cancel')}</button></div>`);
+  openSheet(mini('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',t('wrapVidT'),t('wrapVidPrep'),'wvp',`<div class="wvbar on"><i id="wvb"></i></div>
+    <div class="btns mbtns"><button type="button" class="btn" id="wvx">${t('cancel')}</button></div>`));
   onDismiss=()=>{cancel=true};
   $('#wvx').onclick=()=>{cancel=true;closeSheet()};
   /* si la app pasa a segundo plano el lienzo deja de dibujarse y el video saldría a saltos: se cancela */
   const onHide=()=>{if(document.hidden&&!cancel){cancel=true;try{closeSheet()}catch(e){}toast(t('wrapVidBg'))}};document.addEventListener('visibilitychange',onHide);
+  let v=null;
   try{
     const L=await wrapLong(o);if(cancel)return;
     const VW=720,VH=1280,k=VW/1080,srcH=Math.round(VH/k);
-    const v=document.createElement('canvas');v.width=VW;v.height=VH;const x=v.getContext('2d');
+    /* el lienzo va dentro de la página (casi invisible): en algunos WebView un lienzo suelto no entrega fotogramas al grabador */
+    v=document.createElement('canvas');v.width=VW;v.height=VH;v.style.cssText='position:fixed;left:0;bottom:0;width:4px;height:4px;opacity:.01;pointer-events:none;z-index:-1';document.body.appendChild(v);const x=v.getContext('2d');
     const plan=wrapPlan(L.stops,L.H,srcH);
     const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
     const yAt=s=>{for(const g of plan.seg)if(s<=g.t1){const p=g.t1>g.t0?(s-g.t0)/(g.t1-g.t0):1;return g.a+(g.b-g.a)*ease(Math.min(1,Math.max(0,p)))}return plan.seg[plan.seg.length-1].b};
@@ -2843,9 +2963,10 @@ async function wrapVideo(o,mode){
       const pc=Math.min(100,Math.round(s/plan.dur*100)),pe=$('#wvp'),pb=$('#wvb');if(pe)pe.textContent=t('wrapVidRec',pc);if(pb)pb.style.width=pc+'%';
       if(s>=plan.dur+.15){res();return}requestAnimationFrame(step)};requestAnimationFrame(step)});
     document.removeEventListener('visibilitychange',onHide);
+    const recMs=performance.now()-t0;
     rec.stop();await done;try{st.getTracks().forEach(tr=>tr.stop())}catch(e){}
     if(cancel)return;
-    const type=mime.split(';')[0],ext=type==='video/mp4'?'mp4':'webm',blob=new Blob(parts,{type}),name=`wrap-${o.year}.${ext}`;
+    const type=mime.split(';')[0],ext=type==='video/mp4'?'mp4':'webm',blob=await vidFix(new Blob(parts,{type}),type,recMs),name=`${t('wrapFile')}-${o.year}.${ext}`;
     closeSheet();
     if(mode==='save'){
       const FO=CAP&&CAP.FileOpener;
@@ -2863,6 +2984,7 @@ async function wrapVideo(o,mode){
     if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name})}catch(e){if(e&&e.name==='AbortError')return;throw e}}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
   }catch(e){try{closeSheet()}catch(x){}toast(t('wrapVidErr'))}
+  finally{try{v&&v.remove()}catch(e){}}
 }
 /* Wrap del año: los libros leídos ese año (por su fecha de lectura) agrupados por mes, con sus páginas y,
    si lo tienen registrado, el tiempo de lectura. Los leídos "sin fecha" no entran (no se sabe de qué año son). */
@@ -2903,7 +3025,7 @@ function wrapForm(year){
     /* para la imagen: lo mejor valorado primero (a igual valoración, por fecha) */
     const ranked=bs.slice().sort((a,z)=>((z.rating||0)-(a.rating||0))||(a.readAt-z.readAt));
     const months=byM.map((l,i)=>{const mp=l.reduce((a,b)=>a+pg(b),0),mt=l.reduce((a,b)=>a+tm(b),0),sm=[t('wrapBk',l.length)];if(mp)sm.push(mp.toLocaleString(CFG.lang)+' '+t('pagesU'));if(mt)sm.push(ft(mt));return {name:cap(mname.format(new Date(year,i,1))),sum:sm.join(' · '),books:l}});
-    const info={months,year,title:t('wrapT',year),sub:t('wrapSub'),tiles:tiles.map(([ic,l,v])=>[cap(String(l)),String(v)]),books:ranked,more:Math.max(0,ranked.length-15),moreT:t('wrapMore',Math.max(0,ranked.length-15)),foot:'To be read'};
+    const info={months,year,title:t('wrapT',year),sub:t('wrapSub'),tiles:tiles.map(([ic,l,v])=>[cap(String(l)),String(v)]),books:ranked,moreW:t('wrapMoreW'),endT:[t('wrapBk',bs.length)].concat(totP>0?[totP.toLocaleString(CFG.lang)+' '+t('pagesU')]:[]).join(' · '),foot:'To be read'};
     /* botón de compartir en la cabecera; abre una hoja con las dos opciones */
     const hr=document.querySelector('#view .vhrow');
     if(hr){
@@ -2912,7 +3034,7 @@ function wrapForm(year){
         const IS=WI('<path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/>').replace('width="18" height="18"','width="20" height="20"'),ID=WI('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>').replace('width="18" height="18"','width="20" height="20"');
         const card=(k,lab,play)=>`<div class="wcard"><div class="wth${play?' v':''}"><i></i><i></i><i></i><i></i><i></i><i></i>${play?'<b></b>':''}</div><div class="wcl">${lab}</div>
           <div class="wci"><button type="button" class="wb main" data-a="share" data-k="${k}" aria-label="${esc(t('wrapShare'))}">${IS}</button><button type="button" class="wb" data-a="save" data-k="${k}" aria-label="${esc(t('wrapSave'))}">${ID}</button></div></div>`;
-        openSheet(`<div class="wcards">${card('img',t('wrapImgS'),0)}${card('vid',t('wrapVidS'),1)}</div>`);
+        openSheet(`<div class="sgrip"></div><div class="wcards">${card('img',t('wrapImgS'),0)}${card('vid',t('wrapVidS'),1)}</div>`);
         document.querySelectorAll('.wcards .wb').forEach(x=>x.onclick=()=>{const k=x.dataset.k,m=x.dataset.a;closeSheet();if(k==='img')wrapImage(info,m);else setTimeout(()=>wrapVideo(info,m),320)});
       };
     }
@@ -3346,10 +3468,10 @@ function shareText(opt){
 }
 function shareForm(){
   const opt={unread:true,read:true};
-  openSheet(`${hero(medal('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>'),t('share'),t('shareSub'))}
-    <div class="f"><span class="lbl">${t('incl')}</span><div class="chk" id="shinc"><button type="button" class="chip" data-k="unread" aria-pressed="true">${t('incUnread')}</button><button type="button" class="chip" data-k="read" aria-pressed="true">${t('incRead')}</button></div></div>
+  openSheet(mini('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>',t('share'),t('shareSub'),null,`
+    <div class="chk mchk" id="shinc"><span class="mlbl">${t('incl')}</span><button type="button" class="chip" data-k="unread" aria-pressed="true">${t('incUnread')}</button><button type="button" class="chip" data-k="read" aria-pressed="true">${t('incRead')}</button></div>
     <textarea class="sharetxt" id="shtxt" readonly spellcheck="false"></textarea>
-    <div class="btns" id="shbtns"><button type="button" class="btn main" id="shgo">${t('shareNow')}</button><button type="button" class="btn" id="shcopy">${t('copy')}</button></div>`);
+    <div class="btns mbtns" id="shbtns"><button type="button" class="btn" id="shcopy"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>${t('copy')}</button><button type="button" class="btn main" id="shgo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg>${t('shareNow')}</button></div>`));
   const upd=()=>{$('#shtxt').value=shareText(opt)};upd();
   $('#shinc').onclick=e=>{const x=e.target.closest('[data-k]');if(!x)return;const k=x.dataset.k,o=k==='read'?'unread':'read';if(opt[k]&&!opt[o])return;opt[k]=!opt[k];x.setAttribute('aria-pressed',opt[k]);upd()};
   const txt=()=>$('#shtxt').value;

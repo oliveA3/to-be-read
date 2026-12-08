@@ -635,3 +635,38 @@ html[data-theme=dark] .bar .bt2 i b{background:var(--tsolid,hsl(var(--gh,272) 50
 .sheet .fpair small{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:600;display:block;margin-bottom:4px}
 @media (max-width:400px){.sheet .f{margin:9px 0}.chk.fil .chip{font-size:13.5px}}
 .sheet .f .box{padding:4px 12px}
+
+/* v1.0.26: círculo de estado un poco más chico (el título cabe mejor, sobre todo en libros leídos) y paneles que suben más ágiles */
+.seal{width:22px;height:22px;border-width:1.4px}.gbody .seal{width:19px;height:19px}
+.seal .ico,.seal svg{width:12px;height:12px}.gbody .seal .ico,.gbody .seal svg{width:11px;height:11px}
+.row .ord{margin-right:0}
+.sheet{transition:transform .22s cubic-bezier(.16,.84,.3,1);touch-action:pan-y;-webkit-overflow-scrolling:touch;box-shadow:0 -4px 16px rgba(35,15,50,.3)}
+.sheet.drag{transition:none}
+.back{transition:opacity .18s ease,visibility 0s .18s}.back.on{transition:opacity .18s ease}
+.view,.view.on{transition-duration:.2s}.view{transition-duration:.2s,0s}
+.view{transition-delay:0s,.2s}.view.on{transition-delay:0s}
+
+/* panelitos compactos (buscar páginas/portadas, video, valorar, compartir lista): sin cabecera, como la hoja de compartir del resumen */
+.sgrip{width:40px;height:5px;border-radius:5px;background:var(--line);margin:9px auto 10px;touch-action:none;cursor:grab}
+.mcard{padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin-bottom:2px}
+.mhead{display:flex;gap:12px;align-items:center;touch-action:none}
+.mic{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--fill2),var(--fill));box-shadow:0 3px 10px rgba(91,42,122,.25)}
+.mic svg{width:22px;height:22px}
+.mic.c{width:auto;height:auto;background:none;box-shadow:none;border-radius:0}
+.mic.c .cov{width:40px;height:58px;font-size:20px;margin:0}
+.mtx{min-width:0;flex:1}
+.mtx b{display:block;font-size:16px;font-weight:600;color:var(--ink);line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.mtx small{display:block;font-size:13.5px;color:var(--ink2);line-height:1.4;margin-top:3px}
+.mcard .wvbar{display:none;margin:14px 0 0}.mcard .wvbar.on{display:block}
+.sheet .mbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.mbtns .btn{flex:none;width:auto;padding:10px 18px;font-size:15px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.mbtns .btn.main{font-weight:600}
+.mbtns .btn svg{width:17px;height:17px}
+.mrate{justify-content:center;margin:16px 0 0}
+.mchk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 10px}
+.mlbl{font-size:13px;color:var(--muted);margin-right:4px}
+.mcard .sharetxt{height:36vh;min-height:170px}
+@media (prefers-reduced-motion:no-preference){.mcard{animation:fadeUp .26s ease-out backwards}}
+/* estado del libro dentro de la tarjeta compacta */
+.mopts{margin-top:12px}.mopts .opt{margin:6px 0;padding:10px 12px;background:var(--parch2)}
+.mopts .opt:first-child{margin-top:0}
