@@ -670,3 +670,5 @@ html[data-theme=dark] .bar .bt2 i b{background:var(--tsolid,hsl(var(--gh,272) 50
 /* estado del libro dentro de la tarjeta compacta */
 .mopts{margin-top:12px}.mopts .opt{margin:6px 0;padding:10px 12px;background:var(--parch2)}
 .mopts .opt:first-child{margin-top:0}
+/* v1.1.6: aro del + en oscuro: igual que la barra pero un poco más claro (como en el tema claro) */
+html[data-theme=dark] .nav .fab{box-shadow:0 0 0 5px #31233c,0 8px 16px rgba(0,0,0,.4)}
