@@ -1680,10 +1680,10 @@ async function show(i, o) {
   if (chapDone && !o.snap) chapDone();
   if (P.anim === 'fade' && !o.snap) move.classList.add('lx-out');
   /* el aviso de "cargando" solo aparece si el capítulo tarda de verdad */
-  const lt = setTimeout(() => { load.hidden = false; }, 180);
+  const lt = setTimeout(() => { if (load.hidden) { loadShow(curBook()); loadStage(90); } }, 180);
   let html = '';
   try { html = await chHtml(si); } catch (e) { html = ''; }
-  clearTimeout(lt); load.hidden = true;
+  clearTimeout(lt); loadDone();
   /* hojas sin nada que leer (portadas vacías, separadores): se saltan en el sentido en que vas */
   if (!hasContent(html) && o.para == null && !o.noSkip) {
     const nx = si + (o.end ? -1 : 1);
@@ -4605,12 +4605,23 @@ function close() {
   }, 300);
 }
 
+/* pantalla de carga: título del libro y una barra cíclica (sin porcentaje, como la de ReadEra) */
+let ldT = 0;
+function loadShow(b) {
+  clearInterval(ldT);
+  loadEl.hidden = false;
+  loadEl.innerHTML = `<div class="lx-lw"><div class="lx-lt">${esc((b && b.title) || '')}</div><div class="lx-la">${esc((b && b.author) || '')}</div>` +
+    `<div class="lx-lbar" role="progressbar" aria-label="${esc(t('lxLoading'))}"><i></i></div><div class="lx-lp">${esc(t('lxLoading'))}</div></div>`;
+}
+const loadStage = () => {};
+function loadDone() { if (loadEl) loadEl.hidden = true; }
 /* si el archivo no se puede abrir: aviso y, si el enlace se perdió, botón para elegirlo otra vez */
 function loadErr(e) {
   const gone = /gone/.test(String(e && e.message)), ld = loadEl;
   const m = String((e && e.message) || e || '').slice(0, 160);
   /* el motivo técnico, en pequeño: sin él no hay forma de saber qué falló en otro aparato */
   const det = !gone && m ? `<br><small style="opacity:.7;font-size:12px;word-break:break-word">${esc(m)}</small>` : '';
+  clearInterval(ldT);
   ld.hidden = false;
   ld.innerHTML = `<div>${esc(gone ? t('fileGone') : t('lxBad'))}${det}${gone && API.relink ? `<br><button type="button" class="lx-dbtn pri" data-x="relink" style="margin-top:14px">${esc(T('relink'))}</button>` : ''}</div>`;
 }
@@ -4647,6 +4658,25 @@ async function pdfOpenDoc(b) {
 }
 const pdfCl = (v, a, z) => Math.max(a, Math.min(z, v));
 const pdfSz = i => (PM.sz[i] || PM.def);
+/* tamaños de las páginas del PDF, guardados por libro (como la caché de «estructuras» de ReadEra): al reabrirlo las alturas son
+   las reales desde el principio y el desplazamiento y los saltos de página no «bailan» mientras se van descubriendo */
+const szKey = m => 'por-leer-pdfsz:' + (m.bid || '');
+function szLoad(m) {
+  try {
+    const o = JSON.parse(localStorage.getItem(szKey(m)) || 'null');
+    if (!o || o.n !== m.n || o.k !== m.size || !Array.isArray(o.s)) return;
+    let i = 0; for (const [w, h, c] of o.s) { for (let j = 0; j < c && i < m.n; j++, i++) if (w > 0 && h > 0 && !m.sz[i]) m.sz[i] = [w, h]; }
+    if (o.d && !m.sz.length) m.def = o.d;
+  } catch (e) {}
+}
+function szSave(m) {
+  try {
+    clearTimeout(m.szT); if (!m.bid || !m.szDirty) return; m.szDirty = false;
+    const s = []; let lw = -1, lh = -1;
+    for (let i = 0; i < m.n; i++) { const z = m.sz[i], w = z ? Math.round(z[0] * 10) / 10 : 0, h = z ? Math.round(z[1] * 10) / 10 : 0; if (w === lw && h === lh) s[s.length - 1][2]++; else { s.push([w, h, 1]); lw = w; lh = h; } }
+    localStorage.setItem(szKey(m), JSON.stringify({ n: m.n, k: m.size, d: m.def, s }));
+  } catch (e) {}
+}
 const pdfVw = () => wrapEl.clientWidth, pdfVh = () => wrapEl.clientHeight;
 /* una página (con caché corta: no se guardan cientos de páginas en memoria) */
 async function pdfPage(i) {
@@ -4656,7 +4686,8 @@ async function pdfPage(i) {
     p = await m.doc.getPage(i + 1);
     if (PM !== m) throw new Error('closed');
     m.pages.set(i, p);
-    const v = p.getViewport({ scale: 1 }); m.sz[i] = [v.width, v.height];
+    const v = p.getViewport({ scale: 1 });
+    const o = m.sz[i]; if (!o || Math.abs(o[0] - v.width) > .5 || Math.abs(o[1] - v.height) > .5) { m.sz[i] = [v.width, v.height]; m.szDirty = true; clearTimeout(m.szT); m.szT = setTimeout(() => szSave(m), 2500); }
     if (m.pages.size > 14) { const k = m.pages.keys().next().value; if (k !== i) { try { m.pages.get(k).cleanup(); } catch (e) {} m.pages.delete(k); } }
   }
   return p;
@@ -5330,9 +5361,12 @@ function pdfTapHook(e) {
 /* ---- abrir y cerrar ---- */
 async function pdfOpen(b, p0) {
   let R;
+  loadStage(55);
   try { R = await pdfOpenDoc(b); } catch (e) { loadErr(e); return; }
+  loadStage(80);
   if (cur !== b.id || !el.classList.contains('on')) { try { R.doc.destroy(); } catch (e) {} return; }
-  PM = { L: R.L, doc: R.doc, n: R.doc.numPages, size: R.size, pg: 0, fr: 0, z: 1, zc: 1, tx: 0, ty: 0, pages: new Map(), sz: [], text: new Map(), toc: null, segStart: [0], def: [595, 842], hlq: '' };
+  PM = { L: R.L, doc: R.doc, n: R.doc.numPages, size: R.size, pg: 0, fr: 0, z: 1, zc: 1, tx: 0, ty: 0, pages: new Map(), sz: [], text: new Map(), toc: null, segStart: [0], def: [595, 842], hlq: '', bid: b.id };
+  szLoad(PM);
   bk = null; lastBm = null;
   try { const p = await pdfPage(0); const v = p.getViewport({ scale: 1 }); PM.def = [v.width, v.height]; } catch (e) { if (!PM) return; }
   if (!PM) return;
@@ -5341,7 +5375,7 @@ async function pdfOpen(b, p0) {
   if (!wrapEl._pdfWired) { wrapEl._pdfWired = true; pdfWire(); }
   applyPrefs();
   P.pfit = P.pfit === 'width' ? 'width' : 'page';
-  loadEl.hidden = true;
+  loadDone();
   const i0 = pdfCl(p0 && typeof p0.i === 'number' ? p0.i : 0, 0, PM.n - 1);
   PM.pg = i0; PM.fr = p0 && p0.p > 0 && p0.p < 1 ? p0.p : 0;
   pdfRelayout(true);
@@ -5356,6 +5390,7 @@ function pdfDrop() {
   const m = PM; if (!m) return;
   PM = null;
   try { clearTimeout(m.zT); } catch (e) {}
+  try { szSave(m); } catch (e) {}
   try { if (m.root) m.root.remove(); } catch (e) {}
   try { m.pages.forEach(p => { try { p.cleanup(); } catch (x) {} }); m.doc.destroy(); } catch (e) {}
   if (moveEl) moveEl.hidden = false;
@@ -5378,14 +5413,13 @@ async function open(b) {
   applyPrefs(); schTick(); clearInterval(schT); schT = setInterval(() => { if (el && el.classList.contains('on') && !document.hidden) schTick(); }, 30000);
   titleEl.textContent = b.title || ''; authEl.textContent = b.author || ''; chapEl.textContent = '';
   colEl.innerHTML = '';
-  loadEl.hidden = false;
-  loadEl.textContent = t('lxLoading');
+  loadShow(b);
   el.classList.add('on');
   sbHide = null; sbWatch(); sbSync();
   lockPage(true);
   document.addEventListener('keydown', onKey);
   if (isPdfBook(b)) { ver = 0; return pdfOpen(b, p0); }
-  try { bks[ver] = await openEpub(await bookSrc(ver ? b.file2 : b.file)); bk = bks[ver]; }
+  try { loadStage(55); bks[ver] = await openEpub(await bookSrc(ver ? b.file2 : b.file)); bk = bks[ver]; loadStage(72); }
   catch (e) {
     if (ver === 1) { ver = 0; try { bks[0] = await openEpub(await bookSrc(b.file)); bk = bks[0]; } catch (e2) { loadErr(e2); return; } }
     else { loadErr(e); return; }
@@ -5394,13 +5428,14 @@ async function open(b) {
   try { if (await migrateRecs(b, bk, ver)) { try { save(); } catch (e) {} } } catch (e) {}
   const p1 = b.pos && typeof b.pos.i === 'number' && verOf(b.pos) === ver ? b.pos : p0;
   if (p1 !== p0) Object.assign(p0, { i: p1.i, p: p1.p, o: p1.o });
-  loadEl.hidden = true;
+  loadStage(88);
   /* si algo falla al pintar, el aviso sale DENTRO del lector (con el motivo), no en una pantalla en blanco */
   try {
     paintLang();
     const sameVer = (p0.v === 1 ? 1 : 0) === ver;
     await show(Math.min(p0.i, bk.spine.length - 1), { pct: p0.p || 0, off: sameVer && typeof p0.o === 'number' ? p0.o : null, noSkip: p0.i > 0 || p0.p > 0 || !!p0.o });
   } catch (e) { busy = false; loadErr(e); return; }
+  loadDone();
   openedAt = performance.now(); rtLast = Date.now();
   startBright();
   setTimeout(() => askReading(b.id), 1800);
@@ -5412,7 +5447,7 @@ async function open(b) {
 }
 
 /* guardar ya (la app se va a segundo plano o la quitan de recientes) */
-function saveNow() { if (el && el.classList.contains('on') && (bk || PM)) { clearTimeout(posT); rtMark(true); if (PM) pdfWritePos(); else writePos(); } }
+function saveNow() { if (el && el.classList.contains('on') && (bk || PM)) { clearTimeout(posT); rtMark(true); if (PM) { pdfWritePos(); szSave(PM); } else writePos(); } }
 window.__LECTOR__ = { open, close, back, save: saveNow, isOpen: () => !!(el && el.classList.contains('on')) };
 if (window.__LXTEST__) window.__LXTEST__.lx = { rtT: { mark: rtMark, set: v => { rtLast = v; }, get: () => rtLast }, where: () => alWhere, getAlign, alPos, herePos, paraMap, refineSel, isoOf, webTr, twinsDbg: () => { const ims = imgsOf(colEl); const o = []; for (let i = 0; i + 1 < ims.length; i++) { const a = ims[i], b = ims[i + 1]; const sa = aSig(a), sb = aSig(b); o.push({ aw: a.naturalWidth, bw: b.naturalWidth, txt: textBetween(a, b), ra: +(a.naturalWidth / a.naturalHeight).toFixed(2), rb: +(b.naturalWidth / b.naturalHeight).toFixed(2), sa: !!sa, sb: !!sb, c: sa && sb ? +aCorr(sa, sb).toFixed(3) : -9 }); } return o; }, pcDbg: () => { const c = pageCol(page); if (!c) return 'null'; const box = moveEl.cloneNode(false); box.removeAttribute('id'); box.style.cssText = 'position:absolute;inset:0;overflow:hidden;contain:paint;visibility:hidden'; box.appendChild(c); moveEl.after(box); c.style.transform = slX(-page * wrapEl.clientWidth); const W = wrapEl.clientWidth; const texts = root => { const out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.nodeValue.trim()) out.push(n); return out; }; const A = []; for (let i = c._lx.a; i <= c._lx.z; i++) A.push(...texts(colEl.children[i])); const B = []; [...c.children].slice(1).forEach(k => B.push(...texts(k))); const ca = colEl.getBoundingClientRect(), cb = c.getBoundingClientRect(); const bx = (n, cc) => { const rg = document.createRange(); rg.selectNodeContents(n); return [...rg.getClientRects()].filter(r => r.width).map(r => [Math.round(r.left - cc.left), Math.round(r.top - cc.top), pageOfRect(r, cc, W)]); }; const out = { lx: c._lx, page, A: A.length, B: B.length, sp: c.firstChild.style.height, first: [bx(A[0], ca), bx(B[0], cb)], mid: [bx(A[A.length >> 1], ca), bx(B[B.length >> 1], cb)], ok: pageColOk(c, page) }; box.remove(); return out; }, askReading, anc: f => { const a = anchorEl(f); const sel = '[data-lxid="' + CSS.escape(f) + '"]'; return { found: !!a, sel, q: !!colEl.querySelector(sel), pg: anchorPage(a), page, pages }; }, dbg: () => ({ o: anchorOff(), p: pageOfOff(anchorOff()), page, cur: curOff }), state: () => ({ ver, si, page, pages, busy, curling }) };
 })();
