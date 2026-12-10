@@ -178,6 +178,10 @@ fs.writeFileSync(gradlePath, g);
       + '        </receiver>\n';
     m = m.replace('</application>', rcv2 + '    </application>');
   }
+  // Si la revisión diaria no tuvo internet: tarea que corre en cuanto vuelve la conexión
+  if (!/UpdateJobService/.test(m)) {
+    m = m.replace('</application>', '        <service android:name=".UpdateJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" />\n    </application>');
+  }
   fs.writeFileSync(mp, m);
   console.log('Manifiesto: aviso diario de versión nueva añadido');
 })();
@@ -1894,6 +1898,7 @@ public class UpdateReceiver extends BroadcastReceiver {
             PendingIntent p = pi(c, PendingIntent.FLAG_NO_CREATE);
             if (p != null) { if (am != null) am.cancel(p); p.cancel(); }
         } catch (Exception e) { }
+        UpdateJobService.cancel(c);
     }
 
     @Override
@@ -1906,7 +1911,9 @@ public class UpdateReceiver extends BroadcastReceiver {
         final Context app = ctx.getApplicationContext();
         new Thread(new Runnable() {
             @Override public void run() {
-                try { check(app); } catch (Throwable t) { } finally { pr.finish(); }
+                try { check(app); UpdateJobService.cancel(app); }
+                catch (java.io.IOException e) { UpdateJobService.schedule(app); }   // sin internet: se reintenta cuando vuelva la conexión
+                catch (Throwable t) { } finally { pr.finish(); }
             }
         }).start();
     }
@@ -1983,6 +1990,67 @@ public class UpdateReceiver extends BroadcastReceiver {
         nm.notify(7412, b.build());
         return true;
     }
+}
+`.replace(/__APPID__/g, appId));
+  fs.writeFileSync(path.join(javaDir, 'UpdateJobService.java'), String.raw`package __APPID__;
+
+import android.app.job.JobInfo;
+import android.app.job.JobParameters;
+import android.app.job.JobScheduler;
+import android.app.job.JobService;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.SharedPreferences;
+
+/** Reintento de la revisión de versión: solo corre cuando hay internet. Hay una única tarea pendiente a la vez (mismo número),
+ *  así que si pasa un día entero sin conexión no se acumulan: la revisión del día siguiente se junta con la que ya estaba esperando. */
+public class UpdateJobService extends JobService {
+    static final int ID = 7415;
+
+    static void schedule(Context c) {
+        try {
+            JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+            if (js == null) return;
+            for (JobInfo j : js.getAllPendingJobs()) if (j.getId() == ID) return;     // ya hay una esperando: se deja como está
+            js.schedule(new JobInfo.Builder(ID, new ComponentName(c, UpdateJobService.class))
+                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                .setPersisted(true)
+                .build());
+        } catch (Exception e) { }
+    }
+
+    static void cancel(Context c) {
+        try {
+            JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+            if (js != null) js.cancel(ID);
+            c.getSharedPreferences(UpdateReceiver.PREFS, 0).edit().putInt("jtries", 0).apply();
+        } catch (Exception e) { }
+    }
+
+    @Override
+    public boolean onStartJob(final JobParameters p) {
+        final Context app = getApplicationContext();
+        final SharedPreferences sp = app.getSharedPreferences(UpdateReceiver.PREFS, 0);
+        if (!sp.getBoolean("on", false)) return false;
+        new Thread(new Runnable() {
+            @Override public void run() {
+                boolean again = false;
+                try {
+                    UpdateReceiver.check(app);
+                    sp.edit().putInt("jtries", 0).apply();
+                } catch (java.io.IOException e) {
+                    int n = sp.getInt("jtries", 0) + 1;
+                    sp.edit().putInt("jtries", n).apply();
+                    again = n < 4;            // con conexión pero fallando: unos pocos reintentos y se deja para la alarma de mañana
+                } catch (Throwable t) { }
+                jobFinished(p, again);
+            }
+        }).start();
+        return true;
+    }
+
+    @Override
+    public boolean onStopJob(JobParameters p) { return true; }
 }
 `.replace(/__APPID__/g, appId));
   console.log('Android: aviso diario de versión nueva listo');
