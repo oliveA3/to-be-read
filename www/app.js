@@ -688,6 +688,10 @@ function render(persist=true){
   if(persist)save();
 }
 
+/* al borrar libros: se quitan también sus restos guardados aparte (parche del lector, respaldo del enlace, tamaños del PDF) */
+function purgeBooks(ids){try{const rf=JSON.parse(localStorage.getItem(REFKEY)||'{}');let ch=false;
+  ids.forEach(id=>{if(rf[id]){delete rf[id];ch=true}localStorage.removeItem(PKEY+':'+id);localStorage.removeItem('por-leer-pdfsz:'+id)});
+  if(ch)localStorage.setItem(REFKEY,JSON.stringify(rf))}catch(e){}}
 /* ---------- hoja inferior ---------- */
 function openSheet(html){ onDismiss=null; sheetGuard=null; const sh=$('#sheet'); sh.innerHTML=html; sh.scrollTop=0; $('#back').classList.add('on'); void sh.offsetHeight; requestAnimationFrame(()=>sh.classList.add('on')); }
 let onDismiss=null,sheetGuard=null;
@@ -1615,7 +1619,9 @@ function genPicker(box,order,isOn,toggle,X){
     chips.forEach(c=>{box.insertBefore(c,more);c.hidden=false});more.hidden=false;
     const putAdd=()=>{if(add)box.insertBefore(add,more)};
     if(open){chips.slice().sort(alpha).forEach(c=>box.insertBefore(c,more));putAdd();more.innerHTML=t('genLess')+' '+SI_UP;return}
+    /* primero se mide todo de una vez: así el bucle empieza ya cerca del número que cabe (antes medía la página hasta 20 veces) */
     let k=chips.length;
+    if(k>1){const t0=chips[0].offsetTop;let n=0;while(n<chips.length&&chips[n].offsetTop===t0)n++;k=Math.max(1,Math.min(chips.length,n))}
     for(;k>=1;k--){
       chips.forEach((c,i)=>c.hidden=i>=k);
       const hid=chips.length-k;more.hidden=hid===0;more.textContent=hid?'··· +'+hid:'';
@@ -1993,7 +1999,7 @@ function bookForm(b,pre){
   let sig0=null;setTimeout(()=>{sig0=sig()},450);
   sheetGuard=()=>sig0!==null&&sig()!==sig0;
   $('#bcan').onclick=()=>{if(sheetGuard()){confirmDlg(t('discardQ'),t('discardOk'),()=>{sheetGuard=null;doCancel()},null,t('keepEditing'))}else doCancel()};
-  if(b)armDelete($('#bdel'),()=>{(FS.del(b.file),FS.del(b.file2));created.forEach(r=>FS.del(r));S.books=S.books.filter(x=>x.id!==b.id);closeSheet();render();toast(t('bookDeleted'))});
+  if(b)armDelete($('#bdel'),()=>{(FS.del(b.file),FS.del(b.file2));created.forEach(r=>FS.del(r));S.books=S.books.filter(x=>x.id!==b.id);purgeBooks([b.id]);closeSheet();render();toast(t('bookDeleted'))});
   $('#bok').onclick=()=>{
     const title=$('#bt').value.trim();if(!title){toast(t('missTitle'));$('#bt').focus();return}
     d.title=title;d.author=$('#ba').value.trim()||t('unknown');
@@ -2040,7 +2046,7 @@ function bookForm(b,pre){
 function statusForm(b){
   const cur=stOf(b);
   const ico={unread:'',reading:'<span style="width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,var(--fill2) 50%,var(--surface) 50%);border:1.5px solid var(--plum2)"></span>',read:CHECK.replace('<svg','<svg width="16" height="16"'),dropped:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"/></svg>'};
-  openSheet(mini(`<span class="cov">${b.cover?`<img src="${b.cover}" alt="">`:initial(b.title)}</span>`,esc(b.title),t('statusSub'),null,`<div class="mopts">
+  openSheet(mini(`<span class="cov">${b.cover?`<img src="${b.cover}" alt="" decoding="async">`:initial(b.title)}</span>`,esc(b.title),t('statusSub'),null,`<div class="mopts">
     ${['unread','reading','read','dropped'].map(k=>`<button type="button" class="opt" data-s="${k}" aria-pressed="${cur===k}"><span class="oi">${ico[k]}</span><span><b>${t('st_'+k)}</b><small>${t('stD_'+k)}</small></span></button>`).join('')}</div>
     <div class="btns mbtns"><button type="button" class="btn" id="stcan">${t('cancel')}</button></div>`,true));
   $('#stcan').onclick=closeSheet;
@@ -2049,7 +2055,7 @@ function statusForm(b){
 /* ---- Valorar rápido ---- */
 function rateForm(b){
   let v=rat(b);
-  openSheet(mini(`<span class="cov">${b.cover?`<img src="${b.cover}" alt="">`:initial(b.title)}</span>`,esc(b.title),esc(b.author),null,`<div class="rate mrate" id="qrate"></div>
+  openSheet(mini(`<span class="cov">${b.cover?`<img src="${b.cover}" alt="" decoding="async">`:initial(b.title)}</span>`,esc(b.title),esc(b.author),null,`<div class="rate mrate" id="qrate"></div>
     <div class="btns mbtns"><button type="button" class="btn" id="qcan">${t('cancel')}</button><button type="button" class="btn main" id="qok">${t('save')}</button></div>`,true));
   rateWidget('qrate',v,x=>v=x);
   $('#qcan').onclick=closeSheet;
@@ -2080,7 +2086,7 @@ function sagaForm(s,pre){
   $('#scan').onclick=closeSheet;
   wireAuthorSug('#sn','#sa','#ssug',()=>{const m=new Map();(s?S.books.filter(b=>b.sagaId===s.id):[]).forEach(b=>{if(b.author&&b.author!==t('unknown')&&!m.has(norm(b.author)))m.set(norm(b.author),b.author)});return [...m.values()]});
   if(s)$('#saddbook').onclick=()=>bookForm(null,{sagaId:s.id});
-  if(s)armDelete($('#sdel'),()=>{S.books.filter(b=>b.sagaId===s.id).forEach(b=>(FS.del(b.file),FS.del(b.file2)));S.books=S.books.filter(b=>b.sagaId!==s.id);S.sagas=S.sagas.filter(x=>x.id!==s.id);closeSheet();render();toast(t('sagaDeleted'))},null,t('delAllSure'));
+  if(s)armDelete($('#sdel'),()=>{S.books.filter(b=>b.sagaId===s.id).forEach(b=>(FS.del(b.file),FS.del(b.file2)));purgeBooks(S.books.filter(b=>b.sagaId===s.id).map(b=>b.id));S.books=S.books.filter(b=>b.sagaId!==s.id);S.sagas=S.sagas.filter(x=>x.id!==s.id);closeSheet();render();toast(t('sagaDeleted'))},null,t('delAllSure'));
   $('#sok').onclick=()=>{
     const nm=$('#sn').value.trim();if(!nm){toast(t('missName'));$('#sn').focus();return}
     d.name=nm;d.author=$('#sa').value.trim()||t('unknown');d.universeId=$('#su').value;
@@ -2110,7 +2116,7 @@ function uniForm(u){
   $('#ucan').onclick=closeSheet;
   wireAuthorSug('#un','#ua','#usug',()=>{const m=new Map();(u?uniBooks(u.id):[]).forEach(b=>{if(b.author&&b.author!==t('unknown')&&!m.has(norm(b.author)))m.set(norm(b.author),b.author)});return [...m.values()]});
   if(u){$('#uaddbook').onclick=()=>bookForm(null,{universeId:u.id});$('#uaddsaga').onclick=()=>sagaForm(null,{universeId:u.id,author:u.author});}
-  if(u)armDelete($('#udel'),()=>{const sids=new Set(S.sagas.filter(x=>x.universeId===u.id).map(x=>x.id));S.books.filter(b=>sids.has(b.sagaId)||b.universeId===u.id).forEach(b=>(FS.del(b.file),FS.del(b.file2)));S.books=S.books.filter(b=>!sids.has(b.sagaId)&&b.universeId!==u.id);S.sagas=S.sagas.filter(x=>!sids.has(x.id));S.universes=S.universes.filter(x=>x.id!==u.id);closeSheet();render();toast(t('uniDeleted'))},null,t('delAllSure'));
+  if(u)armDelete($('#udel'),()=>{const sids=new Set(S.sagas.filter(x=>x.universeId===u.id).map(x=>x.id));S.books.filter(b=>sids.has(b.sagaId)||b.universeId===u.id).forEach(b=>(FS.del(b.file),FS.del(b.file2)));purgeBooks(S.books.filter(b=>sids.has(b.sagaId)||b.universeId===u.id).map(b=>b.id));S.books=S.books.filter(b=>!sids.has(b.sagaId)&&b.universeId!==u.id);S.sagas=S.sagas.filter(x=>!sids.has(x.id));S.universes=S.universes.filter(x=>x.id!==u.id);closeSheet();render();toast(t('uniDeleted'))},null,t('delAllSure'));
   $('#uok').onclick=()=>{const nm=$('#un').value.trim();if(!nm){toast(t('missName'));$('#un').focus();return}
     d.name=nm;
     /* Si lo que hay escrito coincide con los autores que se calculan solos, se deja en automático
@@ -3126,7 +3132,7 @@ function wrapForm(year){
   if(totT>0)tiles.push([WI('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 3h5"/>'),t('wrapTime'),ft(totT)]);
   if(top>=0)tiles.push([WI('<path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/>'),t('wrapTop'),cap(mname.format(new Date(year,top,1)))]);
   const card=b=>{const p=pg(b),x=tm(b);
-    return `<div class="lcard"><span class="cov">${b.cover?`<img src="${b.cover}" alt="">`:initial(b.title)}</span><span class="lct">${esc(b.title||'')}</span>`
+    return `<div class="lcard"><span class="cov">${b.cover?`<img src="${b.cover}" alt="" decoding="async">`:initial(b.title)}</span><span class="lct">${esc(b.title||'')}</span>`
       +(p?`<span class="lcm"><b>${p.toLocaleString(CFG.lang)}</b> ${t('pagesU')}</span>`:'')+(x?`<span class="lcm"><b>${ft(x)}</b></span>`:'')+`</div>`};
   /* se muestran todos los meses hasta hoy (año en curso) o hasta diciembre (años pasados); los vacíos con 'Sin lecturas' */
   const lastM=year===new Date().getFullYear()?Math.max(new Date().getMonth(),byM.reduce((a,l,i)=>l.length?i:a,0)):11;
@@ -3195,7 +3201,7 @@ function statsForm(yr){
     const orden=conPg.slice().sort((a,b)=>a.pages-b.pages);
     const corto=orden[0],largo=orden[orden.length-1];
     const media=Math.round(conPg.reduce((s,b)=>s+b.pages,0)/conPg.length);
-    const cv=b=>`<span class="cov sm">${b.cover?`<img src="${b.cover}" alt="">`:initial(b.title)}</span>`;
+    const cv=b=>`<span class="cov sm">${b.cover?`<img src="${b.cover}" alt="" decoding="async">`:initial(b.title)}</span>`;
     const fila=(lbl,b)=>`<div class="lbk">${cv(b)}<span class="lbt"><small>${esc(lbl)}</small><b>${esc(b.title||'')}</b></span><span class="lbn">${b.pages.toLocaleString(CFG.lang)}<small>${t('pagesU')}</small></span></div>`;
     return `<div class="sec">${t('stLength')}</div>`
       +`<div class="avgbig"><b>${media.toLocaleString(CFG.lang)}</b><span>${t('stAvgOf')}</span></div>`
@@ -3235,8 +3241,8 @@ function statsForm(yr){
       <div class="months wk">${last.map(x=>`<div class="${x.s?'':'z'}"><span>${x.s?fmtT(Math.max(60,x.s)):''}</span><i style="height:${x.s?Math.max(8,Math.round(x.s/mx*62)):3}px"></i><span>${esc(wd.format(x.d))}</span></div>`).join('')}</div>
       <div class="note" style="text-align:center;font-size:12px;margin:6px 0 10px">${t('rtDayHint')}</div>
       ${lr.length?`<div class="sec">${t('rtLast')}</div>`+(lr.length===1
-        ?`<div class="lbk">${lr.map(b=>`<span class="cov sm">${b.cover?`<img src="${b.cover}" alt="">`:initial(b.title)}</span><span class="lbt"><b>${esc(b.title||'')}</b></span><span class="lbn">${rtSum(b)>0?fmtT(Math.max(60,rtSum(b))):'—'}</span>`).join('')}</div>`
-        :`<div class="lcards" style="grid-template-columns:repeat(${lr.length},minmax(0,1fr))">`+lr.map(b=>`<div class="lcard"><span class="cov">${b.cover?`<img src="${b.cover}" alt="">`:initial(b.title)}</span><span class="lct">${esc(b.title||'')}</span><b>${rtSum(b)>0?fmtT(Math.max(60,rtSum(b))):'—'}</b></div>`).join('')+`</div>`):''}`;
+        ?`<div class="lbk">${lr.map(b=>`<span class="cov sm">${b.cover?`<img src="${b.cover}" alt="" decoding="async">`:initial(b.title)}</span><span class="lbt"><b>${esc(b.title||'')}</b></span><span class="lbn">${rtSum(b)>0?fmtT(Math.max(60,rtSum(b))):'—'}</span>`).join('')}</div>`
+        :`<div class="lcards" style="grid-template-columns:repeat(${lr.length},minmax(0,1fr))">`+lr.map(b=>`<div class="lcard"><span class="cov">${b.cover?`<img src="${b.cover}" alt="" decoding="async">`:initial(b.title)}</span><span class="lct">${esc(b.title||'')}</span><b>${rtSum(b)>0?fmtT(Math.max(60,rtSum(b))):'—'}</b></div>`).join('')+`</div>`):''}`;
   })();
   openView(medal(I_ST),t('statsT'),t('statsSub'),`
     <div class="tiles">
@@ -3270,7 +3276,7 @@ async function exportBackup(){
   /* lo último que guardó el lector (progreso, subrayados…) se aplica antes de copiar */
   try{rdrSaveNow();rdrPatchApply()}catch(e){}
   /* ajustes del lector (tema, letra, márgenes…); el brillo es del aparato y no se copia */
-  let rd=null;try{rd=JSON.parse(localStorage.getItem('por-leer-lector')||'null');if(rd&&typeof rd==='object')delete rd.bright;else rd=null}catch(e){rd=null}
+  let rd=null;try{rd=JSON.parse(localStorage.getItem('por-leer-lector')||'null');if(rd&&typeof rd==='object'){delete rd.bright;delete rd._t}else rd=null}catch(e){rd=null}
   const json=JSON.stringify({app:'por-leer',version:VERSION,build:BUILD,date:new Date().toISOString(),settings:CFG,reader:rd||undefined,data:S},null,1);
   const name=`to-be-read-${dateInputVal(Date.now())}.json`;   /* fecha local (con UTC salía la de mañana por las noches) */
   if(CAP){
@@ -3420,7 +3426,7 @@ function settingsForm(){
   $('#sexp').onclick=exportBackup;
   armDelete($('#simp'),()=>{const fi=$('#jsonfile');fi.onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
     try{const j=JSON.parse(await f.text()),d=j.data||j;if(!Array.isArray(d.books)||!Array.isArray(d.sagas))throw 0;
-      S=migrate({books:d.books,sagas:d.sagas,universes:d.universes,gcolors:d.gcolors});if(j.settings&&typeof j.settings==='object'){CFG=Object.assign({},DEF,j.settings);if(j.settings.sortReading===undefined&&j.settings.sortPend!==undefined)CFG.sortReading=j.settings.sortPend;cfgFix(CFG);applyCfg()}if(j.reader&&typeof j.reader==='object'&&!Array.isArray(j.reader)){try{const o=Object.assign({},j.reader);delete o.bright;const cur=JSON.parse(localStorage.getItem('por-leer-lector')||'{}');if(cur&&cur.bright!=null)o.bright=cur.bright;localStorage.setItem('por-leer-lector',JSON.stringify(o))}catch(e){}}ui.open={};render();closeView();toast(t('imported'))}catch(err){toast(t('badBackup'))}};fi.click()},null,t('impSure'));
+      S=migrate({books:d.books,sagas:d.sagas,universes:d.universes,gcolors:d.gcolors});if(j.settings&&typeof j.settings==='object'){CFG=Object.assign({},DEF,j.settings);if(j.settings.sortReading===undefined&&j.settings.sortPend!==undefined)CFG.sortReading=j.settings.sortPend;cfgFix(CFG);applyCfg()}if(j.reader&&typeof j.reader==='object'&&!Array.isArray(j.reader)){try{const o=Object.assign({},j.reader);delete o.bright;const cur=JSON.parse(localStorage.getItem('por-leer-lector')||'{}');if(cur&&cur.bright!=null)o.bright=cur.bright;o._t=Date.now();localStorage.setItem('por-leer-lector',JSON.stringify(o))}catch(e){}}ui.open={};render();closeView();toast(t('imported'))}catch(err){toast(t('badBackup'))}};fi.click()},null,t('impSure'));
   rdrWire();
   $('#spg').onclick=()=>pagesForm(true);
   $('#scov').onclick=()=>coversForm();

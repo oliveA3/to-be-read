@@ -176,6 +176,7 @@ async function sizeOf(fo, ref) {
 }
 function forgetSize(ref) { try { const m = JSON.parse(localStorage.getItem(FSZ) || '{}') || {}; delete m[ref.uri]; localStorage.setItem(FSZ, JSON.stringify(m)); } catch (e) {} }
 /* índice del zip leído por trozos; cada archivo se descomprime aparte (con JSZip, sobre un zip mínimo de un solo archivo) */
+const RAW_OK = (() => { try { new DecompressionStream('deflate-raw'); return true; } catch (e) { return false; } })();
 async function rangeZip(rf) {
   const tl = Math.min(rf.size, 65557), tail = await rf.read(rf.size - tl, tl);
   let e = -1;
@@ -206,6 +207,16 @@ async function rangeZip(rf) {
         if (type === 'blob') return new Blob([data]);
         return data;
       }
+      /* «deflate» (lo normal en un epub): el navegador lo descomprime por sí solo, sin cargar JSZip, mucho más rápido */
+      if (method === 8 && RAW_OK) {
+        try {
+          const u = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+          if (type === 'string') return dec.decode(u);
+          if (type === 'blob') return new Blob([u]);
+          return u;
+        } catch (e) { /* si algo raro falla, abajo se intenta con JSZip */ }
+      }
+      await lib('lib/jszip.min.js');
       const nl = en.nl, name8 = r.subarray(46, 46 + nl), lhLen = 30 + nl, cdLen = 46 + nl, total = lhLen + en.csize + cdLen + 22, out = new Uint8Array(total), ov = new DataView(out.buffer);
       ov.setUint32(0, 0x04034b50, true); ov.setUint16(4, 20, true); ov.setUint16(6, rv.getUint16(8, true) & ~8, true); ov.setUint16(8, method, true);
       ov.setUint16(10, rv.getUint16(12, true), true); ov.setUint16(12, rv.getUint16(14, true), true); ov.setUint32(14, rv.getUint32(16, true), true);
@@ -231,7 +242,6 @@ async function bookSrc(ref) {
   return { blob: await FS.get(ref), ref };
 }
 async function openEpub(src) {
-  await lib('lib/jszip.min.js');
   if (src instanceof Blob) src = { blob: src };
   let zip = null;
   try { zip = await rangeZip(src.rf || blobRF(src.blob)); }
@@ -240,7 +250,7 @@ async function openEpub(src) {
     if (src.rf && src.ref) { forgetSize(src.ref); src.blob = await FS.get(src.ref); }
     if (!src.blob) throw e;
   }
-  if (!zip) zip = await JSZip.loadAsync(src.blob);
+  if (!zip) { await lib('lib/jszip.min.js'); zip = await JSZip.loadAsync(src.blob); }
   const blob = src.blob || { size: src.rf.size };
   /* nombres dentro del zip: el manifiesto los escribe con %20, %C3%AD… y a veces con otras mayúsculas */
   let zNm = null;
@@ -1680,7 +1690,7 @@ async function show(i, o) {
   if (chapDone && !o.snap) chapDone();
   if (P.anim === 'fade' && !o.snap) move.classList.add('lx-out');
   /* el aviso de "cargando" solo aparece si el capítulo tarda de verdad */
-  const lt = setTimeout(() => { if (load.hidden) { loadShow(curBook()); loadStage(90); } }, 180);
+  const lt = setTimeout(() => { if (load.hidden) loadShow(); }, 180);
   let html = '';
   try { html = await chHtml(si); } catch (e) { html = ''; }
   clearTimeout(lt); loadDone();
@@ -4605,13 +4615,11 @@ function close() {
   }, 300);
 }
 
-/* pantalla de carga: título del libro y una barra cíclica (sin porcentaje, como la de ReadEra) */
+/* pantalla de carga: solo una barra cíclica (sin porcentaje, como la de ReadEra) */
 let ldT = 0;
-function loadShow(b) {
-  clearInterval(ldT);
+function loadShow() {
   loadEl.hidden = false;
-  loadEl.innerHTML = `<div class="lx-lw"><div class="lx-lt">${esc((b && b.title) || '')}</div><div class="lx-la">${esc((b && b.author) || '')}</div>` +
-    `<div class="lx-lbar" role="progressbar" aria-label="${esc(t('lxLoading'))}"><i></i></div><div class="lx-lp">${esc(t('lxLoading'))}</div></div>`;
+  if (!loadEl.querySelector('.lx-lbar')) loadEl.innerHTML = `<div class="lx-lbar" role="progressbar" aria-label="${esc(t('lxLoading'))}"><i></i></div>`;
 }
 const loadStage = () => {};
 function loadDone() { if (loadEl) loadEl.hidden = true; }
@@ -5361,9 +5369,9 @@ function pdfTapHook(e) {
 /* ---- abrir y cerrar ---- */
 async function pdfOpen(b, p0) {
   let R;
-  loadStage(55);
+
   try { R = await pdfOpenDoc(b); } catch (e) { loadErr(e); return; }
-  loadStage(80);
+
   if (cur !== b.id || !el.classList.contains('on')) { try { R.doc.destroy(); } catch (e) {} return; }
   PM = { L: R.L, doc: R.doc, n: R.doc.numPages, size: R.size, pg: 0, fr: 0, z: 1, zc: 1, tx: 0, ty: 0, pages: new Map(), sz: [], text: new Map(), toc: null, segStart: [0], def: [595, 842], hlq: '', bid: b.id };
   szLoad(PM);
@@ -5403,7 +5411,10 @@ function pdfDrop() {
 async function open(b) {
   /* ajustes globales: tomar la copia más reciente (local o nativa) para que valgan en todos los libros */
   try { const L = JSON.parse(localStorage.getItem(CK) || 'null'); if (L && (L._t || 0) > (P._t || 0)) Object.assign(P, DEF, L); } catch (e) {}
-  try { await Promise.race([prefsSync(), new Promise(r => setTimeout(r, 800))]); } catch (e) {}
+  /* la copia nativa se consulta mientras carga el libro (no retrasa la apertura); si era más nueva, se aplica antes de pintar */
+  const prefsP = prefsSync().catch(() => false);
+  const mk = n => { try { performance.mark('lx:' + n); } catch (e) {} };
+  mk('open');
   if (!el) build();
   if (PM) pdfDrop();
   cur = b.id; openedAt = performance.now();
@@ -5413,13 +5424,13 @@ async function open(b) {
   applyPrefs(); schTick(); clearInterval(schT); schT = setInterval(() => { if (el && el.classList.contains('on') && !document.hidden) schTick(); }, 30000);
   titleEl.textContent = b.title || ''; authEl.textContent = b.author || ''; chapEl.textContent = '';
   colEl.innerHTML = '';
-  loadShow(b);
+  loadShow();
   el.classList.add('on');
   sbHide = null; sbWatch(); sbSync();
   lockPage(true);
   document.addEventListener('keydown', onKey);
-  if (isPdfBook(b)) { ver = 0; return pdfOpen(b, p0); }
-  try { loadStage(55); bks[ver] = await openEpub(await bookSrc(ver ? b.file2 : b.file)); bk = bks[ver]; loadStage(72); }
+  if (isPdfBook(b)) { ver = 0; prefsP.then(ch => { if (ch && cur === b.id) { try { applyPrefs(); } catch (e) {} } }); return pdfOpen(b, p0); }
+  try { const src = await bookSrc(ver ? b.file2 : b.file); mk('src'); bks[ver] = await openEpub(src); mk('epub'); bk = bks[ver]; }
   catch (e) {
     if (ver === 1) { ver = 0; try { bks[0] = await openEpub(await bookSrc(b.file)); bk = bks[0]; } catch (e2) { loadErr(e2); return; } }
     else { loadErr(e); return; }
@@ -5428,13 +5439,15 @@ async function open(b) {
   try { if (await migrateRecs(b, bk, ver)) { try { save(); } catch (e) {} } } catch (e) {}
   const p1 = b.pos && typeof b.pos.i === 'number' && verOf(b.pos) === ver ? b.pos : p0;
   if (p1 !== p0) Object.assign(p0, { i: p1.i, p: p1.p, o: p1.o });
-  loadStage(88);
+  try { if (await prefsP) applyPrefs(); } catch (e) {}
+  mk('pre');
   /* si algo falla al pintar, el aviso sale DENTRO del lector (con el motivo), no en una pantalla en blanco */
   try {
     paintLang();
     const sameVer = (p0.v === 1 ? 1 : 0) === ver;
     await show(Math.min(p0.i, bk.spine.length - 1), { pct: p0.p || 0, off: sameVer && typeof p0.o === 'number' ? p0.o : null, noSkip: p0.i > 0 || p0.p > 0 || !!p0.o });
   } catch (e) { busy = false; loadErr(e); return; }
+  mk('shown');
   loadDone();
   openedAt = performance.now(); rtLast = Date.now();
   startBright();
