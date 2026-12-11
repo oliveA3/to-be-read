@@ -780,8 +780,8 @@ function build() {
     <div class="lx-foot">
       <div class="lx-fi"><span id="lxPg"></span><span class="lx-sep">·</span><span id="lxPct"></span>
         <button type="button" class="lx-ico lx-orient" data-x="orient" aria-label="${esc(T('orient'))}">${I.rot}</button></div>
-      <div class="lx-trk" id="lxTrk"><span class="lx-segs" id="lxSegs"></span><b id="lxDot"></b></div>
       <div class="lx-trk lx-trk2" id="lxTrk2"><span class="lx-segs"><i id="lxSeg2" class="part"></i></span><b id="lxDot2"></b></div>
+      <div class="lx-trk" id="lxTrk"><span class="lx-segs" id="lxSegs"></span><b id="lxDot"></b></div>
     </div>
     <div class="lx-menu" id="lxMenu"></div>
     <div class="lx-panel" id="lxP"></div>`;
@@ -4466,11 +4466,11 @@ async function appPicker(kind, q, fresh) {
   let apps = [];
   try { const r = await fo.textApps({ mode: kind === 't' ? 'translate' : 'define' }); apps = (r && r.apps) || []; } catch (e) { apps = []; }
   const key = kind === 't' ? 'trApp' : 'dictApp', cur = P[key];
-  const row = (a, i) => `<button type="button" class="lx-item lx-app${cur && cur.pkg === a.pkg ? ' cur' : ''}" data-app="${i}">${a.icon ? `<img src="${a.icon}" alt="">` : '<i></i>'}<span>${esc(a.label || a.pkg)}</span></button>`;
+  const row = (a, i) => `<button type="button" class="lx-item lx-app${cur && cur.pkg === a.pkg ? ' cur' : ''}" data-app="${i}">${a.icon ? `<img src="${a.icon}" alt="">` : `<i>${esc(String(a.label || a.pkg).trim().charAt(0).toUpperCase())}</i>`}<span>${esc(a.label || a.pkg)}</span></button>`;
   panel(`<div class="lx-phead"><button type="button" class="lx-ico" data-x="pclose">${I.back}</button><b>${esc(T(kind === 't' ? 'trPick' : 'dictPick'))}</b></div>
     <div class="lx-plist">${apps.length ? apps.map(row).join('') : `<p class="lx-note">${esc(T('pickNone'))}</p>`}
-    <button type="button" class="lx-item lx-app${cur === 'sys' ? ' cur' : ''}" data-app="sys"><i></i><span>${esc(T('pickSys'))}</span></button>
-    ${cur && cur.pkg && apps.some(a => a.pkg === cur.pkg) ? `<button type="button" class="lx-item lx-app" data-app="next"><i></i><span>${esc(T('pickNext', cur.label || cur.pkg))}</span></button>` : ''}
+    <button type="button" class="lx-item lx-app${cur === 'sys' ? ' cur' : ''}" data-app="sys"><i class="g">?</i><span>${esc(T('pickSys'))}</span></button>
+    ${cur && cur.pkg && apps.some(a => a.pkg === cur.pkg) ? `<button type="button" class="lx-item lx-app" data-app="next"><i class="g">↻</i><span>${esc(T('pickNext', cur.label || cur.pkg))}</span></button>` : ''}
     <p class="lx-note">${esc(T('pickHint'))}</p>${P.lookHow ? `<p class="lx-note" style="opacity:.6;font-size:12px">${esc(T('pickHow'))}: ${esc(P.lookHow)}</p>` : ''}</div>`);
   panelEl.querySelectorAll('[data-app]').forEach(b => b.onclick = async () => {
     const v = b.dataset.app; closePanel();
@@ -4490,11 +4490,13 @@ async function openIn(fo, pkg, text, kind, next) {
   if (P.dictWayV !== 4) { P.dictWay = {}; P.dictOk = {}; P.dictWayV = 4; }
   const ways = P.dictWay && typeof P.dictWay === 'object' ? P.dictWay : (P.dictWay = {});
   const oks = P.dictOk && typeof P.dictOk === 'object' ? P.dictOk : (P.dictOk = {});
-  const w = (ways[pkg] | 0) + (next ? 1 : 0);
+  /* el traductor guarda su forma aparte (clave «t2:»): así vuelve a la ventanita flotante aunque antes se recordara otra */
+  const key = kind === 't' ? 't2:' + pkg : pkg;
+  const w = (ways[key] | 0) + (next ? 1 : 0);
   const r = await fo.textOpen({ pkg, text, mode: kind === 't' ? 'translate' : 'define', way: w });
   if (r && r.how) P.lookHow = r.how;
-  if (r && typeof r.way === 'number') ways[pkg] = r.way;
-  if (next) delete oks[pkg];
+  if (r && typeof r.way === 'number') ways[key] = r.way;
+  if (next) delete oks[key];
   savePrefs();
   if (r && r.copied) { toast(T('dictPaste')); return; }
   /* ya no se pregunta «¿salió la palabra?» al volver: si alguna vez no sale, la forma se cambia a mano

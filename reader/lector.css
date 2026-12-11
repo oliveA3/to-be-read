@@ -425,12 +425,17 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
 
 .lx-qsz{flex-wrap:wrap}
 .lx-qsz .lx-range{flex:1 1 100%}
-/* lista propia de diccionarios / traductores */
-.lx-item.lx-app{display:flex;align-items:center;gap:14px;padding:10px 16px}
-.lx-app img,.lx-app i{flex:none;width:36px;height:36px;border-radius:9px;object-fit:contain}
-.lx-app i{background:var(--lx-sel)}
+/* lista propia de diccionarios / traductores: tarjetas redondeadas, la elegida con borde y marca */
+.lx-plist:has(.lx-app){padding:12px 14px 18px}
+.lx-item.lx-app{display:flex;align-items:center;gap:14px;padding:11px 14px;margin:0 0 9px;border:1.5px solid var(--lx-line);border-radius:16px;background:var(--lx-bar);font-weight:500}
+.lx-item.lx-app.cur{border-color:var(--lx-ac);background:var(--lx-sel);font-weight:600}
+.lx-item.lx-app.cur::before{display:none}
+.lx-app img,.lx-app i{flex:none;width:40px;height:40px;border-radius:11px;object-fit:contain}
+.lx-app i{background:var(--lx-sel);color:var(--lx-ac);font:700 18px var(--lx-ui);font-style:normal;display:flex;align-items:center;justify-content:center}
+.lx-app i.g{background:transparent;border:1.5px dashed var(--lx-line);color:var(--lx-soft);font-weight:600}
 .lx-app span{min-width:0;flex:1;overflow-wrap:anywhere}
-.lx-app.cur span::after{content:" ✓";color:var(--lx-ac)}
+.lx-app.cur::after{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--lx-ac);color:var(--lx-on);font:700 13px/22px var(--lx-ui);text-align:center}
+.lx-plist:has(.lx-app) .lx-note{padding:6px 6px 0}
 
 /* asa propia de selección (tras cruzar de página) */
 .lx-ch{position:fixed;z-index:8;width:0;height:0;display:none;touch-action:none}

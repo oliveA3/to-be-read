@@ -126,6 +126,9 @@ fs.writeFileSync(gradlePath, g);
     'android.intent.action.SEND': '        <intent>\n            <action android:name="android.intent.action.SEND" />\n            <data android:mimeType="text/plain" />\n        </intent>\n',
     // enlaces web: los diccionarios que solo se abren por su propia página (Merriam-Webster, WordReference…)
     'q-view-https': '        <!-- q-view-https -->\n        <intent>\n            <action android:name="android.intent.action.VIEW" />\n            <category android:name="android.intent.category.BROWSABLE" />\n            <data android:scheme="https" />\n        </intent>\n',
+    // Merriam-Webster y Wordhunt: su enlace es http (no https) y se ven por su nombre de paquete, aunque Android esconda las demás apps
+    'q-view-http': '        <!-- q-view-http -->\n        <intent>\n            <action android:name="android.intent.action.VIEW" />\n            <category android:name="android.intent.category.BROWSABLE" />\n            <data android:scheme="http" />\n        </intent>\n',
+    'q-pkg-mw': '        <!-- q-pkg-mw -->\n        <package android:name="com.merriamwebster" />\n        <package android:name="com.merriamwebster.premium" />\n        <package android:name="onedict.wordhunt.pwa" />\n',
     // último recurso: abrir el diccionario instalado aunque no acepte ningún aviso
     'q-launcher': '        <!-- q-launcher -->\n        <intent>\n            <action android:name="android.intent.action.MAIN" />\n            <category android:name="android.intent.category.LAUNCHER" />\n        </intent>\n'
   };
@@ -1369,7 +1372,8 @@ fs.writeFileSync(gradlePath, g);
     '                    String pkg = ri.activityInfo.packageName;',
     '                    if (pkg == null || pkg.equals(me) || found.containsKey(pkg) || browsers.contains(pkg)) continue;',
     '                    String label = String.valueOf(ri.loadLabel(pm));',
-    '                    if (tr ? trLike(pkg + \" \" + label) : dictLike(pkg + \" \" + label)) found.put(pkg, label);',
+    '                    boolean mw = !tr && (pkg.startsWith(\"com.merriamwebster\") || pkg.startsWith(\"onedict.wordhunt\"));',
+    '                    if (mw || (tr ? trLike(pkg + \" \" + label) : dictLike(pkg + \" \" + label))) found.put(pkg, label);',
     '                }',
     '            } catch (Exception e) { }',
     '            JSArray arr = new JSArray();',
@@ -1483,7 +1487,9 @@ fs.writeFileSync(gradlePath, g);
     '               la pone en su buscador y busca sola. Primero las formas que llegan a esa pantalla; si ninguna llega,',
     '               se le manda igualmente la palabra a esa pantalla (compartir y búsqueda). Después, todo lo demás. */',
     '            String lc = null;',
-    '            try {',
+    '            /* el traductor NO pasa por la pantalla de arranque: con «procesar texto» lanzado desde el lector, Google Traductor',
+    '               (y similares) muestra su ventanita flotante encima del libro con la palabra y la traducción */',
+    '            if (!tr) try {',
     '                Intent li = pm.getLaunchIntentForPackage(pkg);',
     '                lc = li != null && li.getComponent() != null ? li.getComponent().getClassName() : null;',
     '                if (lc != null) {',
