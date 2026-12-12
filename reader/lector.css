@@ -8,10 +8,10 @@
 .lx.on{transform:translate3d(0,0,0);visibility:visible;transition:transform .24s cubic-bezier(.4,0,.2,1)}
 html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:none}
 .lx{--lx-ui:var(--font-body,'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif);--lx-ti:var(--font-title,'Fraunces',Georgia,serif)}
-.lx[data-theme=light]{--lx-bg:#f8f3f8;--lx-fg:#2a1d33;--lx-soft:#6b587a;--lx-line:#cbb8d5;--lx-bar:#ece3ef;--lx-sel:#e3d6e9;--lx-ac:#5b2a7a;--lx-on:#f8f0fb}
-.lx[data-theme=sepia]{--lx-bg:#f3e9d6;--lx-fg:#3b3222;--lx-soft:#7a6b53;--lx-line:#ddcfb4;--lx-bar:#eadcbf;--lx-sel:#e3d3ad;--lx-ac:#7a4a2a;--lx-on:#fbf3e4}
-.lx[data-theme=dark]{--lx-bg:#1d1626;--lx-fg:#e8deef;--lx-soft:#a994b8;--lx-line:#3a2d47;--lx-bar:#251c30;--lx-sel:#3a2c4a;--lx-ac:#c9a6e3;--lx-on:#1d1626}
-.lx[data-theme=amoled]{--lx-bg:#000;--lx-fg:#d6cbe0;--lx-soft:#8f7fa0;--lx-line:#2a2033;--lx-bar:#000;--lx-sel:#2a2038;--lx-ac:#c9a6e3;--lx-on:#000}
+.lx[data-theme=light]{--lx-un:#a597af;--lx-bg:#f8f3f8;--lx-fg:#2a1d33;--lx-soft:#6b587a;--lx-line:#cbb8d5;--lx-bar:#ece3ef;--lx-sel:#e3d6e9;--lx-ac:#5b2a7a;--lx-on:#f8f0fb}
+.lx[data-theme=sepia]{--lx-un:#a19379;--lx-bg:#f3e9d6;--lx-fg:#3b3222;--lx-soft:#7a6b53;--lx-line:#ddcfb4;--lx-bar:#eadcbf;--lx-sel:#e3d3ad;--lx-ac:#7a4a2a;--lx-on:#fbf3e4}
+.lx[data-theme=dark]{--lx-un:#6e5e7b;--lx-bg:#1d1626;--lx-fg:#e8deef;--lx-soft:#a994b8;--lx-line:#3a2d47;--lx-bar:#251c30;--lx-sel:#3a2c4a;--lx-ac:#c9a6e3;--lx-on:#1d1626}
+.lx[data-theme=amoled]{--lx-un:#4f4658;--lx-bg:#000;--lx-fg:#d6cbe0;--lx-soft:#8f7fa0;--lx-line:#2a2033;--lx-bar:#000;--lx-sel:#2a2038;--lx-ac:#c9a6e3;--lx-on:#000}
 
 /* barras */
 .lx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 8px;
@@ -46,9 +46,9 @@ html.lx-open,html.lx-open body{overflow:hidden!important;overscroll-behavior:non
 .lx.ui .lx-segs{display:block}
 /* cada tramo va colocado en su sitio exacto (no repartido por flex): así el final de lo leído
    cae justo bajo el puntito, que se coloca con ese mismo porcentaje */
-.lx-segs i{position:absolute;top:0;height:100%;min-width:1px;border-radius:2px;background:var(--lx-line)}
+.lx-segs i{position:absolute;top:0;height:100%;min-width:1px;border-radius:2px;background:var(--lx-un,var(--lx-line))}
 .lx-segs i.done{background:var(--lx-ac)}
-.lx-segs i.part{background:linear-gradient(90deg,var(--lx-ac) var(--p),var(--lx-line) var(--p))}
+.lx-segs i.part{background:linear-gradient(90deg,var(--lx-ac) var(--p),var(--lx-un,var(--lx-line)) var(--p))}
 .lx-trk b{position:absolute;top:50%;left:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;
   background:var(--lx-ac);will-change:transform}
 .lx.ui .lx-trk b{width:18px;height:18px;margin:-9px 0 0 -9px;box-shadow:0 1px 6px rgba(0,0,0,.3)}

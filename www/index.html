@@ -38,6 +38,8 @@
   <button data-a="new-book"><span class="ic" style="background:#7f47a3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></span><span data-t="book">Libro</span></button>
   <button data-a="new-saga"><span class="ic" style="background:#9a5fb8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="4" width="4" height="16" rx="1"/><path d="M15.5 5.5l3.8-1 3 15.4-3.8 1z"/></svg></span><span data-t="saga">Saga</span></button>
   <button data-a="new-uni"><span class="ic" style="background:#5b2a7a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg></span><span data-t="universe">Universo</span></button>
+  <div class="msep" role="separator"></div>
+  <button data-a="scan-folder"><span class="ic" style="background:#6a3f8e"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.2h7A1.5 1.5 0 0 1 19 9.7v2"/><path d="M3 7.5v10A1.5 1.5 0 0 0 4.5 19h7.6"/><circle cx="17.3" cy="16.3" r="3.2"/><path d="M19.7 18.7L22 21"/></svg></span><span data-t="scT">Escanear carpeta</span></button>
 </div>
 <nav class="nav" id="nav">
   <button class="nb" id="statsbtn" aria-label="Estadísticas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-t="statsT">Estadísticas</span></button>
@@ -56,7 +58,7 @@
 <div id="scan" role="dialog" aria-modal="true"><video id="scv" playsinline muted></video><div class="scfr"></div><div class="scbar"><div id="scmsg"></div><div class="scman"><input id="scisbn" type="text" inputmode="numeric" autocomplete="off"><button type="button" id="scgo"></button></div><button type="button" id="scx"></button></div></div>
 <script>
 /* Versión semántica MAYOR.MENOR.PARCHE · BUILD = versionCode de Android (sube +1 en cada actualización) */
-const VERSION='1.1.16',BUILD=238;
+const VERSION='1.1.22',BUILD=244;
 </script>
 <script src="app.js"></script>
 </body>

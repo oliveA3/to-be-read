@@ -58,10 +58,10 @@ const I18N={
   sagaDeleted:'Serie y sus libros eliminados',sagaUpd:'Serie actualizada',sagaNew:'Serie creada',
   newUni:'Nuevo universo',uniSub:'Un mundo con series y libros sueltos',uniDeleted:'Universo y todo su contenido eliminados',uniUpd:'Universo actualizado',uniNew:'Universo creado',
   filtSub:'Afina lo que ves en la lista',minRating:'Valoración mínima',clear:'Limpiar',apply:'Aplicar',
-  scT:'Escanear carpeta',scD:'Busca los .epub de una carpeta y los enlaza con tus libros',
+  scT:'Escanear carpeta',scD:'Busca los .epub y .pdf de una carpeta y los enlaza con tus libros',
   scSub:f=>f?'Carpeta: '+f:'Revisa antes de importar',
   scLooking:'Buscando archivos…',scCheck:'Comparando con tus libros…',scWork:(a,b)=>`Leyendo ${a} de ${b}…`,
-  scNone:'No encontré ningún .epub en esa carpeta',
+  scNone:'No encontré ningún .epub ni .pdf en esa carpeta',scTreeT:'Respetar carpetas',scTreeD:'Cada carpeta es una serie: los libros de una misma carpeta van juntos. Apagado, una carpeta solo cuenta como serie si se confirma con los datos del libro o por internet',scGoBtn:'Buscar',scCut:'La carpeta es enorme: solo se revisó una parte. Escanea una subcarpeta para el resto',
   scNoNative:'El escaneo de carpetas solo funciona en la app del teléfono',
   scOld:'Instala la última versión de la app para escanear carpetas',
   scFail:'No pude leer esa carpeta',scNoSaga:'Sin serie',
@@ -71,7 +71,7 @@ const I18N={
   scPkSearch:'Buscar en tu lista',scPkNone:'Ninguno: crear como libro nuevo',scPkEmpty:'No encontré ese libro',
   scPkHas:'ya tiene archivo',scLinked:n=>`Enlazado con «${n}»`,
   scStLink:'enlazar',scStLinkQ:'enlazar, comprueba que sea el mismo',scStLink2:'añadir 2ª versión',
-  scStNew:'nuevo',scStHas:'ya enlazado',scStDup:'repetido',
+  scStNew:'nuevo',scStHas:'ya enlazado',scStDup:'repetido',scStSwap:'cambiar el PDF por este EPUB',
   scVer2:'2ª versión',scSplit:'Separar',scJoin:'Juntar con otro',scPick:'Elige el otro',
   scPickHint:'Toca ⇄ en el otro libro para juntarlos',scMerged:'Juntados como dos versiones',
   scMrgLang:'Los dos archivos están en el mismo idioma',
@@ -156,10 +156,10 @@ const I18N={
   sagaDeleted:'Series and its books deleted',sagaUpd:'Series updated',sagaNew:'Series created',
   newUni:'New universe',uniSub:'A world with series and standalone books',uniDeleted:'Universe and everything in it deleted',uniUpd:'Universe updated',uniNew:'Universe created',
   filtSub:'Narrow down what you see',minRating:'Minimum rating',clear:'Clear',apply:'Apply',
-  scT:'Scan a folder',scD:'Finds the .epub files in a folder and links them to your books',
+  scT:'Scan a folder',scD:'Finds the .epub and .pdf files in a folder and links them to your books',
   scSub:f=>f?'Folder: '+f:'Check before importing',
   scLooking:'Looking for files…',scCheck:'Comparing with your books…',scWork:(a,b)=>`Reading ${a} of ${b}…`,
-  scNone:'I couldn’t find any .epub in that folder',
+  scNone:'I couldn’t find any .epub or .pdf in that folder',scTreeT:'Follow folders',scTreeD:'Each folder is a series: books in the same folder go together. Off, a folder only counts as a series if the book’s details or the internet confirm it',scGoBtn:'Search',scCut:'The folder is huge: only part of it was checked. Scan a subfolder for the rest',
   scNoNative:'Folder scanning only works in the phone app',
   scOld:'Install the latest version of the app to scan folders',
   scFail:'I couldn’t read that folder',scNoSaga:'No series',
@@ -169,7 +169,7 @@ const I18N={
   scPkSearch:'Search your list',scPkNone:'None: create as a new book',scPkEmpty:'I couldn\u2019t find that book',
   scPkHas:'already has a file',scLinked:n=>`Linked to \u201c${n}\u201d`,
   scStLink:'link',scStLinkQ:'link, check it’s the same one',scStLink2:'add 2nd version',
-  scStNew:'new',scStHas:'already linked',scStDup:'duplicate',
+  scStNew:'new',scStHas:'already linked',scStDup:'duplicate',scStSwap:'replace the PDF with this EPUB',
   scVer2:'2nd version',scSplit:'Split',scJoin:'Join with another',scPick:'Pick the other',
   scPickHint:'Tap ⇄ on the other book to join them',scMerged:'Joined as two versions',
   scMrgLang:'Both files are in the same language',
@@ -896,8 +896,9 @@ const FS=(()=>{
       const fo=FO();if(!fo)throw new Error('fail');
       let r;try{r=await fo.scanTree({uri})}catch(e){const w=why(e);
         throw new Error(/implement|not available/i.test(w)?'oldapk':/permission/i.test(w)?'gone':'fail')}
-      return (r&&r.files)||[];
+      const out=(r&&r.files)||[];out.cut=!!(r&&r.cut);return out;
     },
+    scanCancel(){try{const fo=FO();if(fo&&fo.scanCancel)fo.scanCancel().catch(()=>{})}catch(e){}},
     /* descarga de un archivo pequeño desde GitHub hecha por el teléfono (la web no puede: CORS bloquea las descargas de GitHub) */
     async download(url){
       const fo=FO();if(!fo)throw new Error('fail');
@@ -913,7 +914,7 @@ const FS=(()=>{
       catch(e){const w=why(e);throw new Error(/implement|not available/i.test(w)?'oldapk':'fail')}
     },
     /* un .epub encontrado al escanear se enlaza igual que uno elegido a mano */
-    treeRef(f){return {name:f.name||'libro',type:'application/epub+zip',uri:f.uri}}
+    treeRef(f){return {name:f.name||'libro',type:mime(f.name||''),uri:f.uri}}
   };
 })();
 const BROKEN=new Set();
@@ -1066,7 +1067,50 @@ const skey=s=>norm(s).replace(/[^a-z0-9 ]+/g,' ').replace(/\b(el|la|los|las|lo|u
 const akey=s=>skey(s).split(' ').filter(Boolean).sort().join(' ');
 let SCAN=null;
 /* lee los datos de un .epub: por trozos (lo normal) y, si el proveedor no da el tamaño, leyéndolo entero */
+/* Un .pdf casi nunca trae serie; el título y el autor, si están, se sacan de sus datos (se leen solo el principio y el final del archivo).
+   Si el PDF los guarda comprimidos o vacíos, se usa el nombre del archivo. */
+function pdfStr(raw){
+  raw=String(raw||'').trim();if(!raw)return '';
+  let b;
+  if(raw[0]==='<'){const h=raw.replace(/[^0-9a-fA-F]/g,'');b=[];for(let i=0;i+1<h.length;i+=2)b.push(parseInt(h.substr(i,2),16))}
+  else{b=[];raw=raw.replace(/^\(|\)$/g,'');for(let i=0;i<raw.length;i++){let c=raw.charCodeAt(i);
+    if(c===92&&i+1<raw.length){const n=raw[++i];if(n==='n')c=10;else if(n==='r')c=13;else if(n==='t')c=9;else if(/[0-7]/.test(n)){let o=n;while(o.length<3&&/[0-7]/.test(raw[i+1]||''))o+=raw[++i];c=parseInt(o,8)&255}else c=n.charCodeAt(0)}
+    b.push(c&255)}}
+  let out='';
+  if(b[0]===0xFE&&b[1]===0xFF){for(let i=2;i+1<b.length;i+=2)out+=String.fromCharCode(b[i]<<8|b[i+1])}
+  else if(b[0]===0xEF&&b[1]===0xBB&&b[2]===0xBF){try{out=new TextDecoder('utf-8').decode(new Uint8Array(b.slice(3)))}catch(e){}}
+  else out=b.map(c=>String.fromCharCode(c)).join('');
+  return out.replace(/[\u0000-\u001f]+/g,' ').replace(/\s+/g,' ').trim();
+}
+async function scanReadPdf(ref,size){
+  if(!(size>0)&&ref&&ref.uri){try{size=await FS.size(ref)}catch(e){}}
+  if(!(size>0))return null;
+  const rf=FS.range(ref,size),dec=u=>{let o='';for(let i=0;i<u.length;i+=8192)o+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return o};
+  let txt='';
+  try{txt=dec(await rf.read(Math.max(0,size-24576),Math.min(size,24576)));
+    if(!/\/Title|\/Author/.test(txt)&&size>24576)txt+=dec(await rf.read(0,Math.min(size,16384)))}catch(e){return null}
+  /* el título bueno está en el diccionario «Info» del PDF; los marcadores también tienen /Title («Capítulo 1») y no sirven */
+  const val=(src,k)=>{const m=new RegExp('/'+k+'\\s*(\\((?:\\\\.|[^\\\\)])*\\)|<[0-9a-fA-F\\s]*>)').exec(src);return m?pdfStr(m[1]):''};
+  let info='';
+  const ir=/\/Info\s+(\d+)\s+(\d+)\s+R/.exec(txt);
+  if(ir){const o=new RegExp('(?:^|[^0-9])'+ir[1]+'\\s+'+ir[2]+'\\s+obj\\s*<<([\\s\\S]*?)>>\\s*endobj').exec(txt);if(o)info=o[1]}
+  /* sin referencia legible: solo vale un diccionario con datos de documento (autor, programa, fechas), nunca uno de marcador */
+  if(!info){const re=/<<((?:(?!<<|>>)[\s\S]){0,4000})>>/g;let m;
+    while((m=re.exec(txt))){if(/\/(Title|Author)\b/.test(m[1])&&/\/(Author|Producer|Creator|CreationDate|ModDate)\b/.test(m[1])&&!/\/(Parent|Dest|First|Next|Prev)\b/.test(m[1])){info=m[1];break}}}
+  let title=val(info,'Title'),author=val(info,'Author');
+  /* títulos que no dicen nada: el nombre del archivo es mejor */
+  if(/^(untitled|sin t[ií]tulo|microsoft word|document\d*|scan|scanned|portada|cover|\S+\.(docx?|pdf|indd|tmp))\b/i.test(title)||title.length<2)title='';
+  if(/^(unknown|desconocido|admin|user|usuario|owner|pc|windows user)$/i.test(author))author='';
+  return {title,author,lang:'',pdf:true};
+}
 async function scanRead(ref,size,light){
+  if(/\.pdf$/i.test(ref&&ref.name||'')){
+    if(light)return await scanReadPdf(ref,size);
+    /* al importar: la primera página como portada (con tiempo límite, un PDF raro no detiene todo) */
+    if(!(size>0)&&ref&&ref.uri){try{size=await FS.size(ref)}catch(e){return null}}
+    if(!(size>0))return null;
+    try{return await Promise.race([readPdf({rf:FS.range(ref,size)}),new Promise(z=>setTimeout(()=>z(null),20000))])}catch(e){return null}
+  }
   /* sin tamaño se averigua: leer un epub grande entero congelaba la app */
   if(!(size>0)&&ref&&ref.uri){try{size=await FS.size(ref)}catch(e){if(e&&e.message==='gone')return null}}
   if(size>0){try{return await readEpub({rf:FS.range(ref,size)},light)}catch(e){}}
@@ -1179,23 +1223,28 @@ function scanMkRow(ix,item){
   const m=item.meta||{};
   const title=String(item.title||'').trim(),author=String(item.author||'').trim();
   const folder=String(item.path||'').split('/').filter(Boolean).pop()||'';
-  const sname=String(m.sagaName||'').trim()||folder;
+  /* la carpeta solo es la serie si así lo pediste («Respetar carpetas»); si no, queda como candidata y se confirma después */
+  const metaS=String(m.sagaName||'').trim(),useF=!metaS&&!!folder&&SCOPT.tree;
+  const sname=metaS||(useF?folder:'');
   const sg=sname?(ix.sgK.get(skey(sname))||null):null;
   const tv=tvars(title),fv=tvars(item.base||'');
   let sorder=m.sagaOrder!=null?m.sagaOrder:null;
-  if(sorder==null&&!m.sagaName&&folder&&fv.num!=null)sorder=fv.num;
+  if(sorder==null&&useF&&fv.num!=null)sorder=fv.num;
   const nhint=tv.num!=null?tv.num:(fv.num!=null?fv.num:null);
   const tk=skey(title),ak=akey(author);
   const f=scanFind(ix,{title,author,tk,ak,vars:tv.vars,isbn:m.isbn||'',sg,sorder,nhint});
-  return {id:uid(),target:f.target,fuzzy:f.fuzzy,how:f.how,tk,ak,sname,sorder,sg,isbn:m.isbn||'',items:[item]};
+  return {id:uid(),target:f.target,fuzzy:f.fuzzy,how:f.how,tk,ak,sname,sorder,sg,isbn:m.isbn||'',items:[item],
+    folder:!metaS&&!useF?folder:'',fpath:String(item.path||''),fnum:fv.num!=null?fv.num:tv.num,fst:!metaS&&!useF&&folder?'?':''};
 }
 function scanRows(items){
   const ix=scanIx();
   const rows=items.map(it=>{
     const m=it.meta||{};
-    const title=String(m.title||it.base||'').trim()||it.base;
+    let title=String(m.title||it.base||'').trim()||it.base,author=String(m.author||'').trim();
+    const nameOnly=!it.linked&&!author;
+    if(nameOnly){const g=nameGuess(it.base,ix);if(g){author=g.author;if(!m.title||skey(m.title)===skey(it.base))title=g.title}}
     return scanMkRow(ix,{ref:it.ref,size:+it.file.size||0,name:it.file.name,path:it.file.path||'',
-      lang:m.lang||'',title,author:String(m.author||'').trim(),meta:m,base:it.base});
+      lang:m.lang||'',title,author,meta:m,base:it.base,linked:it.linked||null,nameOnly:nameOnly&&!author});
   });
   /* Sin coincidencia por título ni por serie (típico de un libro suelto con el título traducido): si el autor tiene
      en tu lista UN solo libro que podría ser este, se propone como posible. Nunca se aplica solo: queda apagado
@@ -1209,16 +1258,89 @@ function scanRows(items){
      if(c.length!==1)return;
      g.forEach(r=>{r.target=c[0];r.fuzzy=true;r.guess=true;r.how='author'});
    })}
+  /* archivos que ya están enlazados a un libro tuyo: no se leyeron, se reconocen por su enlace */
+  rows.forEach(r=>{const lb=r.items[0].linked;if(lb){r.target=lb;r.fuzzy=false;r.guess=false;r.how='file'}});
   const out=scanPair(rows);
+  scanFolders(out);
   scanMarkDup(out);
   return out;
+}
+/* ---- ¿la carpeta es una serie? ----
+   Nunca: nombres genéricos (Libros, Descargas…), el nombre del autor o el del propio libro (Calibre guarda cada libro en su carpeta).
+   Sí, sin internet: si el título lo contiene («Harry Potter y…» en «Harry Potter»), si otro archivo de la carpeta trae esa serie en
+   sus datos, o si hay al menos dos libros del mismo autor con número. Lo que quede en duda lo comprueba internet (scanNet). */
+let SCOPT={tree:false};
+const GENERIC_DIR=/^(libros?|books?|e ?books?|epubs?|pdfs?|downloads?|descargas?|documentos?|documents?|docs|biblioteca|library|calibre( library)?|lecturas?|leer|por leer|to read|reading|novelas?|novels?|varios|misc|otros|others?|nuevos?|new|old|viejos|sd|sd ?card|tarjeta( sd)?|card|storage|almacenamiento|interno|internal|kindle|mis libros|my books|archivos|files|import(ados)?|backup|respaldo|temp|tmp)$/;
+function scanFolderOk(rs,F){
+  const fk=skey(F);
+  if(!fk||GENERIC_DIR.test(norm(F).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()))return 'no';
+  if(rs.some(r=>r.items[0].author&&aSim(F,r.items[0].author)))return 'no';
+  /* carpeta con el nombre del propio libro (Calibre: «Título (123)»), aunque dentro esté en EPUB y PDF */
+  const fb=skey(F.replace(/\s*[\(\[][^\)\]]*[\)\]]\s*/g,' '));
+  if(fb&&rs.every(r=>r.tk&&(r.tk===fb||tvars(r.items[0].title).vars.includes(fb))))return 'no';
+  if(rs.some(r=>{const ms=String(r.items[0].meta&&r.items[0].meta.sagaName||'');return ms&&skey(ms)===fk}))return 'ok';
+  if(fk.length>=4&&rs.some(r=>r.tk&&r.tk!==fk&&(' '+r.tk+' ').includes(' '+fk+' ')))return 'ok';
+  const byA=new Map();rs.forEach(r=>{if(r.ak&&r.fnum!=null){if(!byA.has(r.ak))byA.set(r.ak,new Set());byA.get(r.ak).add(r.fnum)}});
+  for(const v of byA.values())if(v.size>=2)return 'ok';
+  return '?';
+}
+function scanSetSeries(r,name,order){
+  r.sname=name;if(r.sorder==null&&order!=null)r.sorder=order;
+  const ix=scanIx();r.sg=ix.sgK.get(skey(name))||null;r.fst='ok';
+}
+function scanFolders(rows){
+  const g=new Map();
+  rows.forEach(r=>{if(r.fst==='?'&&!r.manual){const k=r.fpath;if(!g.has(k))g.set(k,[]);g.get(k).push(r)}});
+  g.forEach(rs=>{
+    const F=rs[0].folder,v=scanFolderOk(rs,F);
+    if(v==='ok')rs.forEach(r=>scanSetSeries(r,F,r.fnum));
+    else if(v==='no')rs.forEach(r=>{r.fst='no'});
+  });
+}
+/* sin autor en los datos: el nombre del archivo suele ser «Autor - Título» (o al revés). Se decide por los autores que ya tienes;
+   si no hay forma de saberlo, se deja el nombre entero como título y lo resuelve internet */
+function nameGuess(base,ix){
+  const b=String(base||'').replace(/[\(\[][^\)\]]*[\)\]]/g,' ').replace(/\s+/g,' ').trim();
+  const m=/^(.+?)\s+[-–—]\s+(.+)$/.exec(b);if(!m)return null;
+  const A=m[1].trim(),B=m[2].trim(),isA=x=>!/\d/.test(x)&&ix.cand(x).length>0;
+  if(isA(A)&&!isA(B))return {author:A,title:B};
+  if(isA(B)&&!isA(A))return {author:B,title:A};
+  return null;
+}
+/* internet: busca el nombre del archivo en Open Library y acepta el resultado solo si su título y su autor salen en el nombre */
+async function olName(base,net){
+  const q=String(base||'').replace(/[\(\[][^\)\]]*[\)\]]/g,' ').replace(/[_.]+/g,' ').replace(/\b(epub|pdf|ebook|spanish|espanol|español)\b/gi,' ').replace(/\s+/g,' ').trim();
+  if(q.length<4)return null;
+  const key='n:'+skey(q),c=OLQ.get(key);if(c!==undefined)return c;
+  if(net.q>=net.max)return null;
+  net.q++;
+  const j=await olGet('https://openlibrary.org/search.json?limit=5&fields=key,title,author_name&q='+encodeURIComponent(q));
+  const qs=new Set(wtoks(q)),hit=(j&&j.docs||[]).find(d=>{
+    const tt=wtoks(d.title||'');if(!tt.length||!tt.every(x=>[...qs].some(y=>tokEq(x,y))))return false;
+    return (d.author_name||[]).some(a=>atoks(a).filter(x=>x.length>=3).some(x=>[...qs].some(y=>tokEq(x,y))));
+  });
+  const v=hit?{title:hit.title,author:(hit.author_name||[]).find(a=>atoks(a).some(x=>x.length>=3&&[...qs].some(y=>tokEq(x,y))))||hit.author_name[0],wk:hit.key}:null;
+  OLQ.set(key,v);return v;
+}
+/* cambia título/autor de una fila y la vuelve a cruzar con tu lista */
+function scanRetitle(r,title,author){
+  const p=r.items[0];p.title=title;p.author=author;p.nameOnly=false;
+  const ix=scanIx(),tv=tvars(title);
+  r.tk=skey(title);r.ak=akey(author);
+  if(!r.manual&&(!r.target||r.guess)){
+    const f=scanFind(ix,{title,author,tk:r.tk,ak:r.ak,vars:tv.vars,isbn:r.isbn,sg:r.sg,sorder:r.sorder,nhint:tv.num});
+    if(f.target){r.target=f.target;r.fuzzy=f.fuzzy;r.how=f.how;r.guess=false}
+  }
 }
 /* dos archivos que son el mismo libro y no se pudieron juntar (mismo idioma): el segundo sobra.
    Los enlazados a mano van primero para que ganen ellos. */
 function scanMarkDup(rows){
   const ya=new Set();
   rows.forEach(r=>{r.dup=false});
-  rows.filter(r=>r.manual).concat(rows.filter(r=>!r.manual)).forEach(r=>{
+  /* si hay EPUB y PDF del mismo libro gana el EPUB: el PDF es el que queda como repetido */
+  const pdfL=r=>/\.pdf$/i.test(r.items[0]&&r.items[0].ref&&r.items[0].ref.name||'')?1:0;
+  const auto=rows.filter(r=>!r.manual).sort((a,b)=>pdfL(a)-pdfL(b));
+  rows.filter(r=>r.manual).concat(auto).forEach(r=>{
     const k=r.target?('b:'+r.target.id):(r.tk?'n:'+r.tk+'|'+r.ak:'');
     if(!k)return;
     if(ya.has(k))r.dup=true;else ya.add(k);
@@ -1280,6 +1402,8 @@ function scState(r){
   if(!b)return 'new';
   if(!b.file||BROKEN.has(b.id))return r.guess?'guess':(r.fuzzy?'linkq':'link');
   if(r.items.length>1&&!b.file2)return 'link2';
+  /* el libro tiene un PDF y aquí está su EPUB: se propone cambiarlo */
+  if(/\.pdf$/i.test(b.file.name||'')&&!/\.pdf$/i.test(r.items[0].ref.name||'')&&b.file.uri!==r.items[0].ref.uri)return 'swap';
   /* el libro ya tiene su archivo y este es OTRO archivo en OTRO idioma: pasa a ser la segunda versión del lector.
      Si el idioma es el mismo (o no se pudo saber) es una copia repetida y no se toca nada. */
   const p=r.items[0];
@@ -1304,8 +1428,10 @@ async function scanTargetLangs(rows){
   }
 }
 /* por defecto se deja apagado lo que no aporta nada: ya enlazado y repetido */
-const scanOff=r=>r.off===undefined?(scState(r)==='has'||scState(r)==='dup'||!!r.guess):!!r.off;
-const SC_ST={guess:'scStGuess',link:'scStLink',linkq:'scStLinkQ',link2:'scStLink2',new:'scStNew',has:'scStHas',dup:'scStDup'};
+/* el cambio de PDF a EPUB viene encendido salvo que ya hayas leído o subrayado el PDF en el lector (eso no pasa al EPUB) */
+const pdfUsed=b=>!!(b&&(b.pos&&b.pos.i>0||(b.marks&&b.marks.length)||(b.hl&&b.hl.length)));
+const scanOff=r=>r.off===undefined?(scState(r)==='has'||scState(r)==='dup'||!!r.guess||(scState(r)==='swap'&&pdfUsed(book(r.target.id)))):!!r.off;
+const SC_ST={guess:'scStGuess',link:'scStLink',linkq:'scStLinkQ',link2:'scStLink2',swap:'scStSwap',new:'scStNew',has:'scStHas',dup:'scStDup'};
 /* ---- ayuda de Open Library: solo con internet, pocas consultas pequeñas y con caché ---- */
 const OLQ={m:null,tm:0,
   load(){if(!this.m){try{this.m=JSON.parse(localStorage.getItem('tbr-olc')||'{}')||{}}catch(e){this.m={}}}return this.m},
@@ -1386,10 +1512,43 @@ function scanAutoJoin(){
 async function scanNet(){
   const sc=SCAN;
   if(!sc||navigator.onLine===false||typeof fetch!=='function')return;
+  const pre=sc.rows.filter(r=>!r.manual&&r.items[0].nameOnly);
+  const fg=new Map();sc.rows.forEach(r=>{if(r.fst==='?'&&!r.manual){if(!fg.has(r.fpath))fg.set(r.fpath,[]);fg.get(r.fpath).push(r)}});
+  const rows0=sc.rows.filter(r=>!r.manual&&r.off===undefined&&(!r.target||r.guess)&&r.items[0].title);
+  if(!rows0.length&&!pre.length&&!fg.size)return;
+  const net=sc.net={q:0,max:120,n:0,total:pre.length+Math.min(fg.size,40)+rows0.length,fail:0,hits:0,stop:false,state:'run'};
+  const show0=()=>{if(SCAN===sc&&sc.upNet)sc.upNet()},paint0=()=>{if(SCAN===sc&&sc.paint)sc.paint()};
+  /* 1) libros sin autor en sus datos: el nombre del archivo buscado en internet da título y autor */
+  for(const r of pre){
+    if(SCAN!==sc||net.stop||net.fail>=3)break;
+    try{const v=await olName(r.items[0].base,net);net.fail=0;
+      if(v&&r.items[0].nameOnly){scanRetitle(r,v.title,v.author);r.wk=v.wk;net.hits++}}
+    catch(e){net.fail++;if(String(e&&e.message)==='rate')net.fail=3}
+    net.n++;show0();await new Promise(z=>setTimeout(z,130));
+  }
+  /* 2) carpetas en duda: si internet dice que sus libros son de esa serie, la carpeta es la serie (hasta 3 libros por carpeta) */
+  let gi=0;
+  for(const rs of fg.values()){
+    if(SCAN!==sc||net.stop||net.fail>=3||gi++>=40)break;
+    const F=rs[0].folder,fk=skey(F);let ok=false;
+    for(const r of rs.slice(0,3)){
+      if(r.fst!=='?')continue;
+      try{const se=await lookupSeriesByTitle(cleanTitle(r.items[0].title),r.items[0].author);
+        if(se&&se.name){const sk=skey(se.name);
+          if(sk===fk||(fk.length>=4&&(sk.includes(fk)||fk.includes(sk)))||simil(sk,fk)>=.8){ok=true;scanSetSeries(r,F,se.order!=null?se.order:r.fnum)}
+          else scanSetSeries(r,se.name,se.order);}   /* internet conoce otra serie para este libro: se usa esa */
+      }catch(e){}
+      await new Promise(z=>setTimeout(z,130));
+    }
+    if(ok)rs.forEach(r=>{if(r.fst==='?')scanSetSeries(r,F,r.fnum)});
+    rs.forEach(r=>{if(r.fst==='?')r.fst='no'});
+    net.n++;show0();paint0();
+  }
+  if(SCAN!==sc)return;
+  paint0();
   const rows=sc.rows.filter(r=>!r.manual&&r.off===undefined&&(!r.target||r.guess)&&r.items[0].title);
-  if(!rows.length)return;
   rows.sort((a,b)=>(b.isbn?1:0)-(a.isbn?1:0));
-  const net=sc.net={q:0,max:80,n:0,total:rows.length,fail:0,hits:0,stop:false,state:'run'};
+  net.total=net.n+rows.length;
   const ix=scanIx();let i=0,tm=0;
   const show=()=>{if(SCAN===sc&&sc.upNet)sc.upNet()};
   const rp=()=>{if(tm)return;tm=setTimeout(()=>{tm=0;if(SCAN===sc&&sc.paint)sc.paint()},600)};
@@ -1425,29 +1584,49 @@ async function scanStart(){
   let tree;
   try{tree=await FS.pickTree()}
   catch(e){const m=String(e&&e.message);if(m!=='cancelled')toast(t(m==='oldapk'?'scOld':'scFail'));return}
+  /* después de elegir la carpeta y antes de buscar: ¿cada carpeta es una serie? (se recuerda la última elección) */
+  const go=await new Promise(res=>{
+    openSheet(mini(I_FOLD,t('scT'),esc(tree.name||''),null,`<div class="group" style="margin:12px 0 0"><label class="srow" for="sctree"><div class="stx"><div>${t('scTreeT')}</div><small>${t('scTreeD')}</small></div>${sw('sctree',!!CFG.scanTree)}</label></div>
+      <div class="btns mbtns"><button type="button" class="btn" id="scno">${t('cancel')}</button><button type="button" class="btn main" id="scyes">${t('scGoBtn')}</button></div>`));
+    onDismiss=()=>res(false);
+    $('#sctree').onclick=e=>{e.preventDefault();CFG.scanTree=!CFG.scanTree;e.currentTarget.setAttribute('aria-checked',CFG.scanTree);saveCfg()};
+    $('#scno').onclick=()=>{res(false);closeSheet()};
+    $('#scyes').onclick=()=>res(true);
+  });
+  if(!go)return;
+  SCOPT={tree:!!CFG.scanTree};
   let stop=false;
-  openSheet(`${hero(medal(I_FOLD),t('scT'),esc(tree.name||''))}
-    <p class="lead" id="sctx">${t('scLooking')}</p>
-    <div class="btns"><button type="button" class="btn" id="scstop">${t('pgStop')}</button></div>`);
-  $('#scstop').onclick=()=>{stop=true};
+  openSheet(mini(I_FOLD,t('scT'),t('scLooking'),'sctx',`<div class="wvbar on"><i id="scbar" style="width:3%"></i></div>
+    <div class="btns mbtns"><button type="button" class="btn" id="scstop">${t('pgStop')}</button></div>`));
+  const bar=n=>{const e=$('#scbar');if(e)e.style.width=Math.max(3,Math.min(100,n))+'%'};
+  $('#scstop').onclick=()=>{stop=true;FS.scanCancel()};
   let files;
   try{files=await FS.scanTree(tree.uri)}
   catch(e){closeSheet();toast(t(String(e&&e.message)==='oldapk'?'scOld':'scFail'));return}
   if(stop){closeSheet();return}
   if(!files.length){closeSheet();toast(t('scNone'));return}
+  if(files.cut)setTimeout(()=>toast(t('scCut')),1200);
   const items=[];let done=0;
+  /* lo que ya está enlazado a un libro tuyo no se vuelve a leer; y una copia idéntica (mismo nombre y tamaño) usa lo leído de la otra */
+  const lk=new Map();S.books.forEach(b=>[b.file,b.file2].forEach(x=>{if(x&&x.uri)lk.set(x.uri,b)}));
+  const twins=new Map();
   const one=async f=>{
     const ref=FS.treeRef(f);
     const base=String(f.name||'').replace(/\.\w+$/,'').replace(/[_]+/g,' ').trim();
-    const meta=await scanRead(ref,+f.size||0,true);
-    items.push({ref,file:f,base,meta:meta&&meta.title?meta:Object.assign({title:base},meta||{})});
-    done++;const tx=$('#sctx');if(tx)tx.textContent=t('scWork',done,files.length);
+    const lb=lk.get(f.uri);
+    if(lb){items.push({ref,file:f,base,linked:lb,meta:{title:lb.title,author:lb.author||'',lang:''}});
+      done++;const tx=$('#sctx');if(tx)tx.textContent=t('scWork',done,files.length);bar(done/files.length*100);return}
+    const tk=(f.name||'')+'|'+(+f.size||0);
+    if(!twins.has(tk))twins.set(tk,scanRead(ref,+f.size||0,true));
+    const meta0=await twins.get(tk),meta=meta0?Object.assign({},meta0):null;
+    items.push({ref,file:f,base,meta:meta&&meta.title?meta:Object.assign({},meta||{},{title:base})});
+    done++;const tx=$('#sctx');if(tx)tx.textContent=t('scWork',done,files.length);bar(done/files.length*100);
   };
   /* de tres en tres: aprovecha la espera del disco sin ahogar un teléfono lento */
   for(let i=0;i<files.length&&!stop;i+=3)await Promise.all(files.slice(i,i+3).map(one));
   if(!items.length){closeSheet();toast(t('scNone'));return}
   const rows0=scanRows(items);
-  {const tx=$('#sctx');if(tx)tx.textContent=t('scCheck');}
+  {const tx=$('#sctx');if(tx)tx.textContent=t('scCheck');bar(100)}
   await scanTargetLangs(rows0);
   if(stop){closeSheet();return}
   SCAN={folder:tree.name||'',rows:rows0,mrg:null};
@@ -1498,10 +1677,10 @@ const I_LINK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 /* Enlazar a mano una fila con un libro de tu lista (para lo que la app no pudo reconocer por sí sola) */
 function scanPicker(r,done){
   const p=r.items[0];
-  openSheet(`${hero(medal(I_LINK.replace('width="16" height="16"','width="26" height="26"')),t('scPkT'),esc(p.title||p.name))}
+  openSheet(mini(I_LINK.replace('width="16" height="16"','width="26" height="26"'),t('scPkT'),esc(p.title||p.name),null,`
     <div class="f"><input type="text" id="scpq" placeholder="${t('scPkSearch')}" autocomplete="off"></div>
     <div class="group" id="scpl" style="max-height:46vh;overflow:auto"></div>
-    ${r.target?`<div class="btns"><button type="button" class="btn" id="scpn">${t('scPkNone')}</button></div>`:''}`);
+    ${r.target?`<div class="btns mbtns"><button type="button" class="btn" id="scpn">${t('scPkNone')}</button></div>`:''}`));
   const paint=()=>{
     const toks=skey($('#scpq').value).split(' ').filter(Boolean);
     const bs=S.books.filter(b=>{const hay=skey(b.title+' '+b.author);return toks.every(x=>hay.includes(x))});
@@ -1562,6 +1741,8 @@ function scanForm(){
   scanNet();
 }
 async function scanImport(){
+  /* lo que el lector haya guardado y aún no esté en la lista se aplica antes, para no pisarlo después */
+  try{rdrPatchApply()}catch(e){}
   const rows=SCAN.rows.filter(r=>!scanOff(r));
   if(!rows.length){toast(t('scNothing'));return}
   const btns=$('#view').querySelector('.btns');
@@ -1580,6 +1761,12 @@ async function scanImport(){
         if(p.meta&&p.meta.isbn&&p.meta.isbn!==b.isbn)b.isbn=p.meta.isbn;
         if(q&&!b.file2){b.file2=q.ref;bi++}
       }else if(st==='link2'){b.file2=(q||p).ref;bi++;li++}
+      else if(st==='swap'){
+        /* lo leído y subrayado en el PDF no sirve en el EPUB (otras páginas): se guarda aparte por si vuelves al PDF */
+        const old={file:b.file};['pos','marks','hl','looks'].forEach(k=>{if(b[k]!==undefined){old[k]=b[k];delete b[k]}});
+        b.pdfOld=old;b.file=p.ref;BROKEN.delete(b.id);li++;
+        if(p.meta&&p.meta.isbn&&!b.isbn)b.isbn=p.meta.isbn;
+      }
       /* al enlazar un archivo, si el libro no tiene portada se toma la del archivo (la que ya tenía no se toca) */
       if(!b.cover){try{const full=await scanRead(p.ref,p.size,false);if(full&&full.cover)b.cover=full.cover}catch(e){}}
       continue;
@@ -3824,6 +4011,7 @@ document.addEventListener('click',e=>{
   if(a==='new-book'){closeMenu();return bookForm(null)}
   if(a==='new-saga'){closeMenu();return sagaForm(null)}
   if(a==='new-uni'){closeMenu();return uniForm(null)}
+  if(a==='scan-folder'){closeMenu();return scanStart()}
   if(a==='import'){setTimeout(closeMenu,50)}
 });
 if(CAP&&CAP.App)CAP.App.addListener('backButton',()=>{if(window.__LECTOR__&&window.__LECTOR__.isOpen()){if(!(window.__LECTOR__.back&&window.__LECTOR__.back()))window.__LECTOR__.close()}else if($('#scan').classList.contains('on'))closeScanner();else if($('#covv'))closeCovView();else if(document.querySelector('.cfm'))document.querySelector('.cfm').click();else if($('#sheet').classList.contains('on'))dismissSheet();else if(viewOpen())dismissView();else if($('#menu').classList.contains('on'))closeMenu();else CAP.App.exitApp()});

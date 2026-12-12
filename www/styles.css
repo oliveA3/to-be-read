@@ -148,6 +148,7 @@ body.nostrike .read .btitle,body.nostrike .read .bauth{text-decoration:none}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
 .menu button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 10px;font-size:16px;border-radius:8px}
 .menu button:active{background:var(--parch3)}
+.menu .msep{height:1px;background:var(--line);margin:5px 8px}
 .menu .ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}
 
 /* Hoja inferior */
@@ -294,7 +295,7 @@ body.vpg .app,body.vpg .nav{display:none}
 .scbs{display:flex;gap:5px;flex:none;align-self:center}.scb svg{display:block}.scbs .scb{min-width:34px;padding:6px 7px;display:grid;place-items:center}
 .sctag{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:600;color:var(--ink2);vertical-align:2px}
 .sctag.scq{color:var(--danger);border-color:#e2b4c6}
-.sclk{display:block;color:var(--plum2);font-weight:600}.sclk.nw{color:var(--ink2);font-weight:500}.scnet{font-size:12.5px;margin:-6px 0 8px}.scnet .scb{padding:2px 8px;margin-left:6px}
+.sclk{display:block;color:var(--plum2);font-weight:600}.sclk.nw{color:var(--ink2);font-weight:500}.scnet{font-size:12.5px;margin:2px 0 8px}.scnet .scb{padding:2px 8px;margin-left:6px}
 .scoff{opacity:.45}
 .ssel{flex:none;width:176px;max-width:55%;text-overflow:ellipsis;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-size:15px;outline:0}
 .switch{flex:none;width:46px;height:28px;border-radius:999px;background:var(--star0);position:relative;transition:background .2s}
